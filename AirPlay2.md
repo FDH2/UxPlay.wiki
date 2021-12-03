@@ -56,7 +56,7 @@ Start capturing packets before opening the app, until the end of the screen, and
 
 The server released the mDNS broadcast as shown below:
 
-![fig1](Fig1.JPEG)
+[[images/Fig1.JPEG]]
 
 Here are 4 DNS records:
 
@@ -84,7 +84,7 @@ so you need to see what services the client ultimately uses.
 
 Filter condition changed to ```src==172.18.145.3 && mdns```, look at the client side query service
 
-![fig2](Fig2.JPEG)
+[[images/Fig2.JPEG]]
 
 Here you can see that the client only uses raop and airplay two services, query ```SRV record``` Content can be
 
@@ -92,7 +92,7 @@ known ```airplay``` used ```52233``` port, raop used ```52244``` port
 
 In frame 146, the server sent the replied multicast packet.
 
-![fig3](Fig3.JPEG)
+[[images/Fig3.JPEG]]
 
 
 It can be known that the client and server implement zero-configuration network through mDNS and DNS-SD. After
@@ -106,7 +106,7 @@ Filter condition changed to
 ```(ip.src==172.18.145.2 && ip.dst==172.18.145.3) || (ip.src==172.18.145.3 && ip.dst==172.18.145.2)``` ,
 the filtering results are as shown:
 
-![fig4](Fig4.JPEG)
+[[images/Fig4.JPEG]]
 
 The first is the three-way handshake, from ``frame230`` Start sending requests, you can find that the server port
 
@@ -116,7 +116,7 @@ filter ```52233``` The port found no result, indicating that the client is not u
 
 The following can be seen for the selected 230, Analyze->Follow->TCP Stream.
 
-![fig5](Fig5.JPEG)
+[[images/Fig5.JPEG]]
 
 
 The details are as follows
