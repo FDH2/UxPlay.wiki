@@ -7,13 +7,13 @@ AirPlay2 protocol and implements the screen demo.
 
 Here are some of the knowledge points covered in this article:
 
-## 1. Protocol: RTP, RTSP, DNS, DNS-SD, mDNS, NTP
+### 1. Protocol: RTP, RTSP, DNS, DNS-SD, mDNS, NTP
 
-## 2. Encryption and decryption algorithm: curve25519, ed25519, AES (cbc&ctr)
+### 2. Encryption and decryption algorithm: curve25519, ed25519, AES (cbc&ctr)
 
-## 3. Audio and video foundation: h264, aac
+### 3. Audio and video foundation: h264, aac
 
-## 4. Reverse of dex format and so in Android
+### 4. Reverse of dex format and so in Android
 
 # App selection
 
@@ -2167,7 +2167,7 @@ According to type=96, it can be concluded that the audio service is destroyed.
 According to type=110, it can be concluded that the image service is destroyed.
 
 
-<---#achieve--->
+<!---#achieve--->
 
 <!---Currently open source, you can see the source directly. --->
 
