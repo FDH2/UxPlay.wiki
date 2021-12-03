@@ -2167,15 +2167,15 @@ According to type=96, it can be concluded that the audio service is destroyed.
 According to type=110, it can be concluded that the image service is destroyed.
 
 
-[](#achieve)
+<---#achieve--->
 
-[]( Currently open source, you can see the source directly. )
+<---Currently open source, you can see the source directly. --->
 
-[]([Github](https://github.com/dsafa22/AirplayServer) )
+<---[Github](https://github.com/dsafa22/AirplayServer)--->
 
-[](Below is a demo of the screen)
+<---Below is a demo of the screen--->
 
-[]([fig22](Fig22.JPEG))
+<---[fig22](Fig22.JPEG)--->
 
 # Reference link
 
