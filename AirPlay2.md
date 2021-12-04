@@ -2116,19 +2116,19 @@ bplist00...Wstreams.....Ttype.n......................................
 
 ```
 
-## 1. GET_PARAMETER
+ * 1. GET_PARAMETER
 
 Get volume data
 
-## 2. SET_PARAMETER
+ * 2. SET_PARAMETER
 
 Adjust volume data
 
-## 3. feedback
+ * 3. feedback
 
 Heartbeat
 
-## 4. TEARDOWN-1
+ * 4. TEARDOWN-1
 
 client->server
 
