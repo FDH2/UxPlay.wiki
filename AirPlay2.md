@@ -1267,7 +1267,7 @@ sha512_final -> sha512_2
     * The sixth parameter input string
     * 7th parameter output string
 
-##4. The second pair-verify
+## 4. The second pair-verify
 
 Client sends 68 bytes (the first 4 bytes are 00 00 00 00) <-> server replies 0 bytes
 is the same as the first pair-verifyFdkDecodeAudioFun9Function
@@ -1287,7 +1287,7 @@ int ed25519_verify(const unsigned char *signature, const unsigned char *message,
 
     According to the verification result, the correct is continued, and the error is disconnected.
 
-##5. Two fp-setup
+## 5. Two fp-setup
 
    * First fp-setup
 
@@ -1481,7 +1481,7 @@ server->client
 
 ```
 
-##3. Mirror data transmission analysis
+## 3. Mirror data transmission analysis
 
 After the second setup, start sending data and add filters. 
 
@@ -1542,7 +1542,7 @@ according to the mirror data, the format is as follows
 
 payloadsize is the mirrored data. According to the analysis, the data here is encrypted.
 
-**4. Mirror data decryption**
+## 4. Mirror data decryption
 
 We see ```GeneralMirrorService```  In the middle
 
