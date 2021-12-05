@@ -1365,7 +1365,7 @@ bplist00..l.n.....YeventPort...ZtimingPortWstreamsXdataPort....cTtype...
 2.@....=...............................L
 ```
 
-## 5. First SETUP
+## 6. First SETUP
 
 client -> server
 
@@ -1416,7 +1416,7 @@ server->client
 Empty
 ```
 
-## 6. Second SETUP
+## 7. Second SETUP
 
 
 
@@ -1723,7 +1723,7 @@ Related to audio is udp protocol, here found several ports
 
 The client needs to know that the server port must have an interaction. Go ahead and find the third SETUP.
 
-## 6. The third SETUP
+## 8. The third SETUP
 
 ```
 
@@ -1853,7 +1853,7 @@ class C07971 extends Thread {
 }
 ```
 
-##4. timingPort interaction
+### timingPort interaction
 
 server 46440 <-> client 59593
 
@@ -1984,7 +1984,7 @@ It should be noted here that if the audio data is 4 bytes and is {0x0, 0x68, 0x3
 
 data and it will not be processed.
 
-##7. Audio data decryption
+### Audio data decryption
 
 Continue to analyze the AudioBuffer's putAacEldPacketInBuffer method, the audio data is AES encryption, but this time
 
