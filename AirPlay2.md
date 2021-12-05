@@ -121,7 +121,7 @@ The following can be seen for the selected 230, Analyze->Follow->TCP Stream.
 
 The details are as follows
 
-### get INFO
+## get INFO
 
 ```
 GET /info RTSP/1.0
