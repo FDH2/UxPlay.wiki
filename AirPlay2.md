@@ -121,6 +121,8 @@ The following can be seen for the selected 230, Analyze->Follow->TCP Stream.
 
 The details are as follows
 
+## 1. get INFO
+
 ```
 GET /info RTSP/1.0
 X-Apple-ProtocolVersion: 1
@@ -1363,7 +1365,7 @@ bplist00..l.n.....YeventPort...ZtimingPortWstreamsXdataPort....cTtype...
 2.@....=...............................L
 ```
 
-## 1. First SETUP
+## 5. First SETUP
 
 client -> server
 
@@ -1414,7 +1416,7 @@ server->client
 Empty
 ```
 
-## 2. Second SETUP
+## 6. Second SETUP
 
 
 
@@ -1481,7 +1483,7 @@ server->client
 
 ```
 
-## 3. Mirror data transmission analysis
+###  Mirror data transmission analysis
 
 After the second setup, start sending data and add filters. 
 
@@ -1721,7 +1723,7 @@ Related to audio is udp protocol, here found several ports
 
 The client needs to know that the server port must have an interaction. Go ahead and find the third SETUP.
 
-## 2. The third SETUP
+## 6. The third SETUP
 
 ```
 
@@ -1806,7 +1808,7 @@ server->client
 ```
 
 
-##3. Code analysis
+###  Code analysis
 
 Since the code is written in java, using udp, the relationship between the code is confirmed by searching the
 
@@ -1881,7 +1883,7 @@ The last 32 bytes are Origin_Timestamp ，Receive_Timestamp with Transmit_Timest
 So timingPort is used as an ntp pair.
 
 
-**5. controlPort interaction**
+** controlPort interaction**
 
 server 46440 <-> client 63658
 
@@ -1894,7 +1896,7 @@ The value is 0x7F, type_tc The values are available in two 84 and 86
 
 package will contain the audio package
 
-##6. Audio data transmission analysis
+### Audio data transmission analysis
 
 
 The port that the server receives audio data is 42820
