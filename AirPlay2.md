@@ -84,7 +84,7 @@ so you need to see what services the client ultimately uses.
 
 Filter condition changed to ```src==172.18.145.3 && mdns```, look at the client side query service
 
-![fig2]Fig2.JPEG)
+![fig2](Fig2.JPEG)
 
 Here you can see that the client only uses raop and airplay two services, query ```SRV record``` Content can be
 
