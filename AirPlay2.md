@@ -1363,7 +1363,7 @@ bplist00..l.n.....YeventPort...ZtimingPortWstreamsXdataPort....cTtype...
 2.@....=...............................L
 ```
 
-**First SETUP**
+## First SETUP
 
 client -> server
 
@@ -1414,7 +1414,7 @@ server->client
 Empty
 ```
 
-**2. Second SETUP**
+## 2. Second SETUP
 
 
 
