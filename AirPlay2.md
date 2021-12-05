@@ -1557,7 +1557,7 @@ mReturn = mainServer.this.decryptAES(vstreamdata_in, 0, payloadsize, mainServer.
 
 ```
 
-Pay attention to the initAESUseRAOPKey and decryptAES functions in mainServer, you can confirm that this is also aes
+Pay attention to the ```initAESUseRAOPKey``` and ```decryptAES``` functions in mainServer, you can confirm that this is also aes
 
 encrypted data.
 
@@ -1629,17 +1629,17 @@ L_0x69ba:
     r6 = 1;
 ```
 
-Analysis shows that both key and iv come from FdkDecodeAudioFun10
+Analysis shows that both key and iv come from ```FdkDecodeAudioFun10```
 
 First clear the meaning of several parameters
 
   *  aesekey
 
-The first SETUP ekey is 72 bytes, aesekey is ekey decrypted by FdkDecodeAudioFun3 and output to 16 bytes,
+The first SETUP ```ekey``` is 72 bytes, ```aesekey``` is ```ekey``` decrypted by ```FdkDecodeAudioFun3``` and output to 16 bytes,
 
-FdkDecodeAudioFun3 and FirePlay related, the complexity is similar to FdkDecodeAudioFun1 and
+```FdkDecodeAudioFun3``` and FirePlay related, the complexity is similar to ```FdkDecodeAudioFun1``` and
 
-FdkDecodeAudioFun2. This function and twice ```fp-setup``` The same, in ```shairplay``` Found related implementation
+```FdkDecodeAudioFun2```. This function and twice ```fp-setup``` The same, in ```shairplay``` Found related implementation
 
    * ver_signal
 
