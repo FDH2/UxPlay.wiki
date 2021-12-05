@@ -121,7 +121,7 @@ The following can be seen for the selected 230, Analyze->Follow->TCP Stream.
 
 The details are as follows
 
-## 1. get INFO
+### get INFO
 
 ```
 GET /info RTSP/1.0
@@ -251,7 +251,7 @@ FPLY............L........C.....%
 
 Next one to see related requests
 
-##1. info
+## 1. info
 
 The contents of the request package are as shown below:
 
