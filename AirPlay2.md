@@ -1544,7 +1544,7 @@ according to the mirror data, the format is as follows
 
 payloadsize is the mirrored data. According to the analysis, the data here is encrypted.
 
-## 4. Mirror data decryption
+### Mirror data decryption
 
 We see ```GeneralMirrorService```  In the middle
 
