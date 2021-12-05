@@ -1655,7 +1655,7 @@ Session ID, can be ignored
 
  *  Out is a 32-byte output
 
-```FdkDecodeAudioFun10```s the native layer code, according to the previous analysis, this function is relatively simple, no
+```FdkDecodeAudioFun10``` is the native layer code, according to the previous analysis, this function is relatively simple, no
 longer do analysis, interested can read it yourself, the following is the key code:
 
 ```
