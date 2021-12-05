@@ -119,9 +119,7 @@ The following can be seen for the selected 230, Analyze->Follow->TCP Stream.
 ![fig5](Fig5.JPEG)
 
 
-The details are as follows
-
-## get INFO
+The details are as follows:
 
 ```
 GET /info RTSP/1.0
