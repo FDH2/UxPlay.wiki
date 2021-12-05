@@ -382,7 +382,7 @@ Here is basically a reply to the characteristics supported by the server, specif
 
 not analyze here
 
-##2. pair-setup
+## 2. pair-setup
 
 Client sends 32 bytes <-> server replies 32 bytes
 
@@ -1363,7 +1363,7 @@ bplist00..l.n.....YeventPort...ZtimingPortWstreamsXdataPort....cTtype...
 2.@....=...............................L
 ```
 
-## First SETUP
+## 1. First SETUP
 
 client -> server
 
