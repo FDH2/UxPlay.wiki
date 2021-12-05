@@ -1287,7 +1287,7 @@ int ed25519_verify(const unsigned char *signature, const unsigned char *message,
    * The third parameter, the length of the signature message
    * The fourth parameter, the public key of the client
 
-    According to the verification result, the correct is continued, and the error is disconnected.
+According to the verification result, the correct is continued, and the error is disconnected.
 
 ## 5. Two fp-setup
 
