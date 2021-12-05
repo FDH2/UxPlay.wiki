@@ -2040,7 +2040,7 @@ times and needs to be filtered.
 
 Filtered, the duration is normal
 
-    * Question 2: pcm playback is murmur, abnormal music
+  * Question 2: pcm playback is murmur, abnormal music
 
 The log found that fdk-aac returned error 0x4006, indicating a data source error. After various possible methods to find
 
