@@ -1881,7 +1881,7 @@ The last 32 bytes are Origin_Timestamp ，Receive_Timestamp with Transmit_Timest
 So timingPort is used as an ntp pair.
 
 
-** controlPort interaction**
+### controlPort interaction
 
 server 46440 <-> client 63658
 
