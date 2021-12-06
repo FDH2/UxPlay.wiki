@@ -1,5 +1,5 @@
 
-# AirPlay2 (notes by dsafa22)
+# AirPlay2 (notes by dsafa22, c. 2018)
 ## Foreword
 
 For the AirPlay2 protocol, this paper selects an online app and performs reverse analysis to achieve the crack of the
