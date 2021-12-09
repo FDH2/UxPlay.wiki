@@ -1,5 +1,5 @@
 
-# AirPlay2 (notes by dsafa22, c. 2018)
+# Analysis of AirPlay2 Technology (notes by dsafa22, from early 2019)
 ## Foreword
 
 For the AirPlay2 protocol, this paper selects an online app and performs reverse analysis to achieve the crack of the
@@ -2168,11 +2168,9 @@ According to type=96, it can be concluded that the audio service is destroyed.
 According to type=110, it can be concluded that the image service is destroyed.
 
 
-<!---#achieve--->
+#achieve
 
-<!---Currently open source, you can see the source directly. --->
-
-<!---[Github](https://github.com/dsafa22/AirplayServer)--->
+Currently open source, you can see the source directly: [Github](https://github.com/FD-/RPiPlay/tree/d68110a7eaa63840c06fe2b187726cc640d76706) .
 
 <!---Below is a demo of the screen--->
 
