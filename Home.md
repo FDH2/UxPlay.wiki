@@ -1,4 +1,4 @@
-[uxplay_debug_output.txt](https://github.com/FDH2/UxPlay/files/7805869/uxplay_debug_output.txt) is the full debug output of a successful start-up of AirPlay Mirroring by uxplay
+Here is the full debug output of a successful start-up of AirPlay Mirroring by uxplay: [uxplay_debug_output.txt](https://github.com/FDH2/UxPlay/files/7805869/uxplay_debug_output.txt).  Compare with your own debug output to see where any problem is shown.
 
 
 
