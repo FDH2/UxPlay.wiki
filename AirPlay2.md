@@ -38,7 +38,7 @@ Packet capture analysis
 
 ## packet capture
 
-Took root here too millet, millet root is relatively simple, you can brush a development version, installing the latest version ```tcpdump``` to start capture
+The rooted xiaomi is used here, xiaomi root is relatively simple, just flash the development version, install the latest version of tcpdump and start capturing packets
 
 ```./data/local/tmp/tcpdump -i any -p -s 0 -w /sdcard/airplay.pcapng```
 Start capturing packets before opening the app until the end of screen projection, and use WireShark to analyze data packets
