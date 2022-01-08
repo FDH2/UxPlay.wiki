@@ -375,7 +375,7 @@ Argument analysis
  * The second argument is the  client request packet length
  * The third argument jg server->client returns the package content
  * The fourth argument out_size returns the  packet length
- * The fifth argiment is 1
+ * The fifth argument is 1
  * The sixth argument pairSessionId is the connection context, we see the code supports up to 16 device
     connections
 
@@ -1156,15 +1156,18 @@ The second part is (64 bytes) is the ed25519 signature of (ecdh_ours + ecdh_thei
 
    *  Key code 1, generate ecdh_ours and ecdh_private
 
-```curve25519_donna``` Seeing this key function, Curve25519 currently uses a wide range of Diffie-Hellman functions to exchange the public data to enable the communication parties to calculate the key algorithm.
-or Soso ```curve25519_donna``` Find the source code for this function
+```curve25519_donna``` Seeing this key function, Curve25519 is a currently widely-used  Diffie-Hellman function, an algorithm 
+that allows both parties to calculate the key by exchanging public information
+
+We still have  ```curve25519_donna```: Find this function in the source code
 
 ```
 int curve25519_donna(unsigned char *mypublic, const unsigned char *secret, const unsigned char *basepoint);
 ```
 
-Whether it is consistent with our guess, or what pit, we continue to analyze
-ida unk_1FDE68 A 9 31 0 and basepoint are consistent, then compare the relevant call function can confirm that it is corresponding
+  Whether or not it is consistent with our guess, we will continue to analyze.
+
+  In ida,  unk_1FDE68 A 9 31 0 are consistent with the basepoint, then compare the relevant call functions to confirm that they correspond to our guess.
 
    *  Key code 2, generate ed25519 signature
 
