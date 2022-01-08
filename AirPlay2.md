@@ -1943,17 +1943,17 @@ The audio package format is shown
 
 ![fig20a](Fig20a.JPEG)
 
-``` Type = 2nd byte & 0x7F``` , only processing data of type 86 (__edited: this is incorrect: most data is type 96 (not retransmitted)__
+``Type = 2nd byte & 0x7F`` , only processing data of type 86 (_edited: this is incorrect: most data is type 96 (not retransmitted)_
 )
 It should be noted here that if the audio data is 4 bytes and is {0x0, 0x68, 0x34, 0x0}, it means that there is no audio
 
 data and it will not be processed.
 
-### Audio data decryption
+### 7. Audio data decryption
 
-Continue to analyze the AudioBuffer's ```putAacEldPacketInBuffer``` method, the audio data is AES encryption, but this time
+Continue to analyze the AudioBuffer's ``putAacEldPacketInBuffer`` method, the audio data is AES encrypted, but this time
 
-the decryption is CBC mode decryption, the key code is as follows
+the decryption is by CBC. The key code is as follows
 
 ```
 public void initAES() {
@@ -1978,9 +1978,9 @@ private int decryptAES(byte[] array, int inputOffset, int inputLen, byte[] outpu
 
 Again, we need to know the key and iv.
 
-Through analysis, the key is a native function. ```FdkDecodeAudioFun11```  Output, analysis code can be derived
+Through analysis, the key is a native function. ``FdkDecodeAudioFun11``  Output, analysis code can be derived
 
-```eaeskey``` The 16-byte ekey decrypted for 72 bytes, the hash is used as the key, the key code is as follows
+``eaeskey`` The 16-byte ekey decrypted for 72 bytes, the hash is used as the key, the key code is as follows
 
 ```
 sha512_init
@@ -1991,31 +1991,29 @@ sha512_final->eaeskey
 
 
 
-Take the first 16 bytes of eaeskey as the key, iv is the first time ```SETUP``` When the client sends the eiv in the data bplist
+   Take the first 16 bytes of eaeskey as the key, iv is from the first ``SETUP``, when the client sends the eiv in the data bplist
 
-After getting the key and iv, you can decrypt it.
+   After getting the key and iv, you can decrypt it.
 
-Here is the AAC bare stream, access fdk-aac decoding to pcm, here encountered two problems
+   Here is the AAC bare stream, access fdk-aac decoding to pcm, here encountered two problems
 
-  * Question 1: The length of pcm is 3 times the original length
+  * Problem 1: The length of pcm is 3 times the original length
 
-By printing the serial number, and then looking at the received package, I found that each serial number will be sent 3
+   By printing the serial number, and then looking at the received package, it is found that each serial number will be sent 3
 
-times and needs to be filtered.
+   times and needs to be filtered.
 
 ![fig21](Fig21.JPEG)
 
-Filtered, the duration is normal
+   After being Filtered, the duration is normal
 
-  * Question 2: pcm playback is murmur, abnormal music
+  * Problem 2: pcm playback is noise, abnormal music
+   Through the log, it is found that fdk-aac returns error 0x4006, indicating that the data source is wrong. After inquiring about the
+   problem through various possible methods, it was finally confirmed that it was the problem of the aes library selected in C by using 
+   the java layer decryption method. In each decryption, the aes_context needs to be re-initialized and then decrypted. Before, the 
+   aes_context was cached, which caused the error.
 
-The log found that fdk-aac returned error 0x4006, indicating a data source error. After various possible methods to find
-
-the problem, the final use of the java layer decryption method is confirmed to be the problem of the aes library selected
-
-in C. Each decryption needs to re-initialize aes_context and then decrypt, before caching aes_context causes an error.
-
-## 10. Other requests
+##  Other requests
 
 ```
 GET_PARAMETER rtsp://172.18.145.2/16274097868445272520 RTSP/1.0
@@ -2083,19 +2081,19 @@ bplist00...Wstreams.....Ttype.n......................................
 
 ```
 
- #### 1. GET_PARAMETER
+ ### 1. GET_PARAMETER
 
 Get volume data
 
- #### 2. SET_PARAMETER
+ ### 2. SET_PARAMETER
 
 Adjust volume data
 
- #### 3. FEEDBACK
+ ### 3. FEEDBACK
 
 Heartbeat
 
- #### 4. TEARDOWN-1
+ ### 4. TEARDOWN-1
 
 client->server
 
@@ -2115,7 +2113,7 @@ client->server
 
 According to type=96, it can be concluded that the audio service is destroyed.
 
- #### 5.TEARDOWN-2
+ ### 5.TEARDOWN-2
 
 ```
 <plist version="1.0">
@@ -2156,11 +2154,11 @@ Currently open source, you can see the source directly: [Github](https://github.
 
 ## 6. [Multicast DNS](https://datatracker.ietf.org/doc/html/rfc6762)
 
-## 7. Bonjour protocol discovered by LAN devices
+## 7. [Bonjour protocol discovered by LAN devices](https://blog.csdn.net/yueqian_scut/article/details/52694411)
 
 ## 8. [Unofficial AirPlay Protocol Specification](https://nto.github.io/AirPlay.html)
 
-## 9. Time synchronization via NTP protocol
+## 9. [Time synchronization via NTP protocol](https://www.cnblogs.com/sheng1255blog/p/5121979.html)
 
 ## 10. [Detailed rtsp protocol](https://www.rfc-editor.org/rfc/rfc2326.html)
 
