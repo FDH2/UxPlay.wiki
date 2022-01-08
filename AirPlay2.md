@@ -1165,7 +1165,7 @@ We still have  ```curve25519_donna```: Find this function in the source code
 int curve25519_donna(unsigned char *mypublic, const unsigned char *secret, const unsigned char *basepoint);
 ```
 
-  Whether or not it is consistent with our guess, we will continue to analyze.
+  Whether or not it is consistent with our guess, or if there are pitfalls, we will continue to analyze.
 
   In ida,  unk_1FDE68 A 9 31 0 are consistent with the basepoint, then compare the relevant call functions to confirm that they correspond to our guess.
 
@@ -1283,8 +1283,8 @@ It looks very complicated and it takes time and effort to analyze
 Here are two ideas:
 
    *  Export this part of the assembly code, directly call the function to run
-   *  Directly call the function in so
-      Although both methods can achieve the goal, the code becomes uncontrollable, and after searching I by chance  find an airplay1 project ``shairplay`` with these two functions implemented, but the code is older, it is a project seven years ago.
+   *  Directly call the function in the .so file
+      Although both methods can achieve the goal, the code becomes uncontrollable, and after searching  by chance  find an airplay1 project ``shairplay`` with these two functions implemented, but the code is older, it is a project from seven years ago.
       By trying it out, I found that it can be used normally. This demo is also based on this open source code and has been extensively modified.
 
 
@@ -1338,7 +1338,7 @@ bplist00..l.n.....YeventPort...ZtimingPortWstreamsXdataPort....cTtype...
 2.@....=...............................L
 ```
 
-## 6. First SETUP
+### 1. First SETUP
 
 client -> server
 
@@ -1389,7 +1389,7 @@ server->client
 Empty
 ```
 
-## 7. Second SETUP
+### 2. Second SETUP
 
 
 
@@ -1456,7 +1456,7 @@ server->client
 
 ```
 
-###  Mirror data transmission analysis
+### 3  Image data transmission analysis
 
 After the second setup, start sending data and add filters. 
 
@@ -1496,30 +1496,30 @@ Looked at the code, is the ntp protocol, sent every 3 seconds
 
 Right-click udp package in wireshark, decode as, select ntp to see the parsing, this is relatively simple, we directly enter
 
-the parsing mirror data analysis
+the image data parsing  analysis
 
 - 7020 (tcp) port analysis
 
-Find multiple mirror services through port information, mainly including the following classes
+Find multiple image services through port information, mainly including the following classes
 
 
 ![fig17](Fig17.JPEG)
 
-Modify the sLevel of LeLog to 0, re-package, according to the printed log-assisted positioning, confirm that it is
+Modify the sLevel of LeLog to 0, re-package, locate it according to the printed log to confirm that it is
 
-processed by GeneralMirrorService (requires attachment)
+handled by GeneralMirrorService (requires accessories)
 
-After the analysis, we know that there are two data types, first judge the first 4 bytes is GET / POST, if not processed
+After the analysis, we know that there are two data types, first determine that the first 4 bytes are GET / POST, if it is not processed
 
-according to the mirror data, the format is as follows
+according to the image data, the format is as follows
 
 ![fig18](Fig18.JPEG)
 
-payloadsize is the mirrored data. According to the analysis, the data here is encrypted.
+The payloadsize is the image data. According to the analysis, the data here is encrypted.
 
-### Mirror data decryption
+### 4. Mirror data decryption
 
-We see ```GeneralMirrorService```  In the middle
+We see ``GeneralMirrorService``  in this
 
 ```
 if (!this.mIsAesInited) {
@@ -1530,7 +1530,7 @@ mReturn = mainServer.this.decryptAES(vstreamdata_in, 0, payloadsize, mainServer.
 
 ```
 
-Pay attention to the ```initAESUseRAOPKey``` and ```decryptAES``` functions in mainServer, you can confirm that this is also aes
+Pay attention to the  two functions ``initAESUseRAOPKey`` and ``decryptAES`` in mainServer, you can confirm that this is also aes
 
 encrypted data.
 
@@ -1550,7 +1550,7 @@ encrypted data.
 
 Among them, we look at it again, using CTR decryption, we need to know the key and iv to decrypt,
 
-Through ```mainServer``` Search in class ```mkey`` Find the following code
+Through ``mainServer`` Search in class ``mkey`` Find the following code
 
 ```
 
@@ -1602,17 +1602,13 @@ L_0x69ba:
     r6 = 1;
 ```
 
-Analysis shows that both key and iv come from ```FdkDecodeAudioFun10```
+Analysis shows that both key and iv come from ``FdkDecodeAudioFun10``
 
-First clear the meaning of several parameters
+First clarify the meaning of several parameters
 
   *  aesekey
 
-The first SETUP ```ekey``` is 72 bytes, ```aesekey``` is ```ekey``` decrypted by ```FdkDecodeAudioFun3``` and output to 16 bytes,
-
-```FdkDecodeAudioFun3``` and FirePlay related, the complexity is similar to ```FdkDecodeAudioFun1``` and
-
-```FdkDecodeAudioFun2```. This function and twice ```fp-setup``` The same, in ```shairplay``` Found related implementation
+The ekey in the first SETUP is a 72-byte byte, and aesekey is a 16-bit byte after decrypting the ekey through FdkDecodeAudioFun3. FdkDecodeAudioFun3 is related to FirePlay, and its complexity is similar to FdkDecodeAudioFun1 and FdkDecodeAudioFun2. Call this function and twice-call ``fp-setup``, as in ``shairplay`` to find the associated implementation
 
    * ver_signal
 
@@ -1628,8 +1624,8 @@ Session ID, can be ignored
 
  *  Out is a 32-byte output
 
-```FdkDecodeAudioFun10``` is the native layer code, according to the previous analysis, this function is relatively simple, no
-longer do analysis, interested can read it yourself, the following is the key code:
+``FdkDecodeAudioFun10`` is the native layer code, according to the previous analysis, this function is relatively simple. No
+analysis is required, if you are interested, you can read it yourself. The following is the key code:
 
 ```
 
@@ -1655,20 +1651,17 @@ The key in AES is the first 16 bytes of hash1
 
 Iv in AES is the first 16 bytes of hash2
 
-After the key and iv can be decrypted, the decrypted data is the H264 bare stream in avcc format.
+After you have  the key and iv, you can decrypt it.  The decrypted data is the H264 bare stream in avcc format.
 
-At this point, the screen image data is parsed.
+At this point, the analysis of the screen image data is completer
 
-Tips: When the code is here, the streamConnectionID is converted to %lld format, which will cause the correct image to
-
-be displayed at the time of projection. All of them will be wrong data. Later, the log will find that the output
-
-streamConnectionID is negative, resulting in decryption error. In %llu format
+Tips: When writing the code is here, the streamConnectionID was converted to %lld format, which will cause the correct image to
+be displayed for a while when the screen is projected, but then incorrect data for a while. Looking at the log afterwards, it was found that the output streamConnectionID was a negative value, resulting in decryption error. The correct format is %llu.
 
 
-### Audio data
+## Audio data
 
-  * Packet capture analysis 
+  ### 1. Packet capture analysis 
 
 When the image package is captured, the audio package is not captured. Here, the package containing the audio is re-
 
