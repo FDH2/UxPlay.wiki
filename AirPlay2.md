@@ -18,36 +18,28 @@ Here are some of the knowledge points covered in this article:
 
 # App selection
 
-For AirPlay cracking, there are related App implementations at home and abroad. The purpose of paying attention is to
+For the cracking of AirPlay, there are related App implementations at home and abroad. Note that the purpose is to project the content of the iPhone device to the TV or PC.
 
-screen the content of iPhone devices to TV or PC.
-
-Here I selected a lot of X-cast screens for domestic screencasting. I downloaded the latest version and found that it was
-
-packed, so I found the old version. Fortunately, I found that the 7.1.0 version is not packed. It can be tested with IOS12.
-
-Screencast, this article for the reverse analysis of this version of the App.
-
-## Screen test
-
-Open the screencast app, then find the screencast device in the iPhone slide->screen image, click to see the iPhone
-
-screen on the app.
+Here, I selected the most widely used X-casting screen projection in China. I downloaded the latest version and found that it was packed, so I searched for the old version. Fortunately, I found the 7.1.0 version without packing. It is normal to test with IOS12. Screencasting, this article conducts a reverse analysis of this version of the App.
 
 
-How does IOS discover devices? What is the connection process? How is the data transmitted? With these questions
+## Screen casting test
 
-we analyze
+Open the screen mirroring app, then swipe up in the iPhone -> screen image to find the screen mirroring device, click to see the iPhone screen on the app.
 
-**The following will use the server to represent the Android device, and the client to represent the IOS device.**
+How does IOS discover devices? How is the connection process? How is the data transferred? With these questions, let's analyze
 
-# Packet capture analysis
 
-## Capture
 
-Here is the root millet, the millet root is relatively simple, brush a development version, install the latest
 
-version tcpdump Start capturing packets
+
+**The following will use server to represent Android devices, and client to represent IOS devices
+Packet capture analysis
+
+## packet capture
+
+Took root here too millet, millet root is relatively simple, you can brush a development version, installing the latest version tcpdumpto start capture
+Took root here too millet, millet root is relatively simple, you can brush a development version, installing the latest version ```tcpdump``` to start capture
 
 ```./data/local/tmp/tcpdump -i any -p -s 0 -w /sdcard/airplay.pcapng```
 
