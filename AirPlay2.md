@@ -1517,7 +1517,7 @@ according to the image data, the format is as follows
 
 The payloadsize is the image data. According to the analysis, the data here is encrypted.
 
-### 4. Mirror data decryption
+### 4.Image data decryption
 
 We see ``GeneralMirrorService``  in this
 
@@ -1665,31 +1665,30 @@ be displayed for a while when the screen is projected, but then incorrect data f
 
 When the image package is captured, the audio package is not captured. Here, the package containing the audio is re-
 
-crawled.
+captured.
 
 Filter the port information and see the audio interaction
 
 ![fig19](Fig19.JPEG)
 
 
-Related to audio is udp protocol, here found several ports
+It is udp protocal related to audio, and several ports are found
 
    * Server side
 
+    42820 audio port
 
-  42820 audio port
-
-  46440 controlport && timeport (actually two ports, X broadcasts the same one)
+    46440 controlport && timeport (actually two ports, the same one is used for X broadcasts)
 
  *  Client side
 
-63658 controlport
+    63658 controlport
 
-59593 timeport
+    59593 timeport
 
-The client needs to know that the server port must have an interaction. Go ahead and find the third SETUP.
+The client needs to know that server ports it must interact with. Go ahead and find the third SETUP.
 
-## 8. The third SETUP
+### 2. The third SETUP
 
 ```
 
