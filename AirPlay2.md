@@ -38,28 +38,27 @@ Packet capture analysis
 
 ## packet capture
 
-Took root here too millet, millet root is relatively simple, you can brush a development version, installing the latest version tcpdumpto start capture
 Took root here too millet, millet root is relatively simple, you can brush a development version, installing the latest version ```tcpdump``` to start capture
 
 ```./data/local/tmp/tcpdump -i any -p -s 0 -w /sdcard/airplay.pcapng```
-
-Start capturing packets before opening the app, until the end of the screen, and using WireShark for packet analysis
+Start capturing packets before opening the app until the end of screen projection, and use WireShark to analyze data packets
 
 ## mDNS analysis
 
-The server released the mDNS broadcast as shown below:
+The server releases the mDNS broadcast as shown in the following figure:
+
 
 ![fig1](Fig1.JPEG)
 
-Here are 4 DNS records:
+There are 4 DNS records here:
 
-- An A record
+ *  An A record
 
 ```
 MIX2S-xiaomishouji.local: type A
 ```
 
-- 3 SRV records: representing three services for DNS-SD
+  * 3 SRV records: representing three services for DNS-SD
 
 
 ```
@@ -69,46 +68,36 @@ aa5401afc3c1@\344\271\220\346\212\225V2._raop._tcp.local
 
 \344\271\220\346\212\225V2._leboremote
 ```
+Because there are not only iPhone screen projections and other screen projections in X broadcast, these services need to be screened, so here we need to see which services the client finally uses.
 
-
-Because X-casting is not only for iPhone screencasting, but also for other screencasts, you need to filter these services,
-
-so you need to see what services the client ultimately uses.
-
-Filter condition changed to ```src==172.18.145.3 && mdns```, look at the client side query service
+The filter condition is modified to ```src==172.18.145.3 && mdns```, look at the service queried by the client
 
 ![fig2](Fig2.JPEG)
 
-Here you can see that the client only uses raop and airplay two services, query ```SRV record``` Content can be
+Here you can see that the client only uses raop and airplay two services, query ```SRV record```, the content 
+that can ```airplay``` uses port ```52233```port, raop uses port ```52244```
 
-known ```airplay``` used ```52233``` port, raop used ```52244``` port
-
-In frame 146, the server sent the replied multicast packet.
+In frame146, the server sends the reply multicast packet
 
 ![fig3](Fig3.JPEG)
 
+From this, it can be seen that the client and the server implement a zero-configuration network through mDNS and DNS-SD. After finding the server, the interaction between the client and the server occurs.
 
-It can be known that the client and server implement zero-configuration network through mDNS and DNS-SD. After
 
-finding the server, it is the interaction between client and server.
+## Handshake protocol
 
-**Handshake agreement**
-
-Filter condition changed to
+The filter condition is modified to
 
 ```(ip.src==172.18.145.2 && ip.dst==172.18.145.3) || (ip.src==172.18.145.3 && ip.dst==172.18.145.2)``` ,
 the filtering results are as shown:
 
 ![fig4](Fig4.JPEG)
 
-The first is the three-way handshake, from ``frame230`` Start sending requests, you can find that the server port
+The first is the three-way handshake, from ``frame230``, the beginning of the transfer request, the server port ``52244``
+is where you can find the use of the ``raop`` service.
+The filter on port ``52233`` found no results, indicating that the client is not using the  ``airplay`` service.
 
-is ```52244``` That is used ```raop``` service
-
-filter ```52233``` The port found no result, indicating that the client is not used. ```airplay``` service.
-
-The following can be seen for the selected 230, Analyze->Follow->TCP Stream.
-
+Below for the selected frame 230, Analyze->Follow->TCP Stream shows the entire interaction process
 ![fig5](Fig5.JPEG)
 
 
@@ -239,16 +228,14 @@ Content-Type: application/octet-stream
 FPLY............L........C.....%
 
 ```
-
-Next one to see related requests
+Next, look at the related requests one by one
 
 ## 1. info
-
-The contents of the request package are as shown below:
+The content of the request package is shown in the following figure:
 
 ![fig6](Fig6.JPEG)
 
-Requests and return packets are in bplist format, parsing out
+The request and the return packet are in bplist format, parse it out and see
 
 client->server
 
@@ -371,9 +358,7 @@ server->client
 
 ```
 
-Here is basically a reply to the characteristics supported by the server, specifically can be seen **Reference link [8]** , do
-
-not analyze here
+Here is a reply listing properties supported by the server, not analysed here: see **Reference link [8]**.
 
 ## 2. pair-setup
 
@@ -383,28 +368,24 @@ Search for the string "pair-setup" and find the following code
 
 ![fig7](Fig7.JPEG)
 
-FdkDecodeAudioFun8 Parameter analysis
+``FdkDecodeAudioFun8`` 
+Argument analysis
 
-- The first parameter client request packet
-- The second parameter client request packet length
-- The third parameter jg server->client return package content
-- The fourth parameter out_size back packet length
-- The fifth parameter 1
-- The 6th parameter pairSessionId connects to the context, see the code is supporting up to 16 device
+ * The first argument is the  client request packet
+ * The second argument is the  client request packet length
+ * The third argument jg server->client returns the package content
+ * The fourth argument out_size returns the  packet length
+ * The fifth argiment is 1
+ * The sixth argument pairSessionId is the connection context, we see the code supports up to 16 device
     connections
 
-Further analysis of so, use ida to open libhpplayaudio.so to find ```FdkDecodeAudioFun```
-
-Check the calling relationship of this function, as shown below
+Further analysis: open libhpplayaudio.so, use ida to find ```FdkDecodeAudioFun8```, search function relation of this call, as shown below
 
 ![fig8](Fig8.JPEG)
 
-It seems quite complicated. In the analysis, the keyword ed25519 is found. It is a search algorithm that finds an existing
+It seems very complicated. It seems very complicated. The keyword ed25519 was found in the analysis. It is an existing algorithm. After finding the source code, it can be matched with the assembly code.
 
-algorithm. After finding the source code, it can be matched with the assembly code.
-
-
- Now only need to pay attention ```FdkDecodeAudioFun8``` Implementation
+Now we only need to focus on the ``FdkDecodeAudioFun8`` implementation.
 
 ```
 .text:000C7BF8 ; signed int __fastcall Java_com_hpplay_happyplay_aaceld_FdkDecodeAudioFun8(_JNIEnv *a1, int a2, int a3, int a4, int a5, int a6, int a7, unsigned int a8)
@@ -547,7 +528,7 @@ According to the analysis, draw the current data in the memory
 
 ![fig8a](Fig8a.JPEG)
 
-Focus on observation ```ed25519_create_keypair``` function
+Focus on the observed ```ed25519_create_keypair``` function
 
 ```
 void ed25519_create_keypair(unsigned char *public_key, unsigned char *private_key, const unsigned char *seed) {
@@ -563,31 +544,31 @@ void ed25519_create_keypair(unsigned char *public_key, unsigned char *private_ke
 }
 ```
 
-according to ```.text:000C7CB4 BL _ZN7_JNIEnv18SetByteArrayRegionEP11_jbyteArrayiiPKa ;```  It can be found that
+From the ``.text:000C7CB4 BL _ZN7_JNIEnv18SetByteArrayRegionEP11_jbyteArrayiiPKa ;``  it can be found that
 
-the 32 bytes sent by the server to the client is the publickey generated by ed25519.
+the 32 bytes sent by the server to the client is the public key generated by ed25519.
 
 ## 3. pair-verify
 
-Client sends 68 bytes (the first 4 bytes are 01 00 00 00) <-> server replies 96 bytes
+Client sends 68 bytes (the first 4 bytes are 01 00 00 00) <-> server replies with 96 bytes
 
-client request packet remaining 64 bytes of content
+The client requests the remaining 64 bytes of content in the packet
 
 ![fig9](Fig9.JPEG)
 
-The same, find ```FdkDecodeAudioFun9``` function
+Similarly, find ``FdkDecodeAudioFun9`` function
 
-```FdkDecodeAudioFun9```rameter analysis
+``FdkDecodeAudioFun9`` Argument analysis
 
-- The first parameter client request packet
-- The second parameter client request packet length (68)
-- The third parameter jg server->client return package content
-- The fourth parameter out_size back packet length
-- The fifth parameter 1
-- The 6th parameter pairSessionId connects to the context, see the code is supporting up to 16 device
+* The first argument client requests packet
+* The second argument client requests packet length (68)
+* The third argument jg server->client returns the package content
+* The fourth argument out_size returns the packet length
+* The fifth argument is 1
+* The sixth argument pairSessionId is the connection context, we  see the code supports up to 16 device
     connections
 
-View down ```FdkDecodeAudioFun9``` The function call diagram is as follows
+  The ```FdkDecodeAudioFun9``` function call diagram is as follows
 
 
 ![fig10](Fig10.JPEG)
