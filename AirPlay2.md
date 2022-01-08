@@ -1773,7 +1773,7 @@ server->client
 ```
 
 
-## 9. Code analysis
+### 3. Code analysis
 
 Since the code is written in java, using udp, the relationship between the code is confirmed by searching the
 
@@ -1818,11 +1818,11 @@ class C07971 extends Thread {
 }
 ```
 
-### timingPort interaction
+### 4. timingPort interaction
 
-server 46440 <-> client 59593
+    server 46440 <-> client 59593
 
-The data content is as follows
+    The data content is as follows
 
 ```
 server->client
@@ -1831,42 +1831,42 @@ client->server
 80 d3 00 07 00 00 00 00 83 aa 7e 80 00 00 00 f3 83 b7 bc e9 3b d6 ea c8 83 b7 bc e9 3b e1 ae 70
 ```
 
-46440 first sent 32 bytes of data to 59593, corresponding
+   46440 first sent 32 bytes of data to 59593, corresponding to:
 
-The first 24 bytes are fixed as
+   The first 24 bytes are fixed as
 
 ```
 0x80,0xd2,0x00,0x07,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x0
 ```
 
-The last 8 bytes are the transmission time of the ntp time.
+   The last 8 bytes are the transmission time of the ntp time.
 
-Received is also 32 bytes, the first 8 bytes are fixed 80,d3,00,07,00,00,00,00
+   Also received are 32 bytes, the first 8 bytes are fixed ``80,d3,00,07,00,00,00,00``
 
-The last 32 bytes are Origin_Timestamp ，Receive_Timestamp with Transmit_Timestamp
+   The last 32 bytes are ``Origin_Timestamp`` ，``Receive_Timestamp`` and ``Transmit_Timestamp``
 
-So timingPort is used as an ntp pair.
+   So timingPort is used for ntp pairing.
 
 
-### controlPort interaction
+### 5. controlPort interaction
 
-server 46440 <-> client 63658
+   server 46440 <-> client 63658
 
-Look at this line of code 
+   Look at this line of code 
 
 ``` this.type_tc = packet[1] & TransportMediator.KEYCODE_MEDIA_PAUSE;```, ```TransportMediator.KEYCODE_MEDIA_PAUSE``` 
-The value is 0x7F, type_tc The values are available in two 84 and 86
+    The value is 0x7F, and ``type_tc`` has two possible values, 84 and 86
 
-84 does not see any effect in the code, you can leave it first, 86 in the code is to retransmit the data audio data, the
+   84 does have any effect in the code, you can ignore it.  86 is the retransmitted audio data code, the
 
-package will contain the audio package
+   package will contain the audio package
 
-### Audio data transmission analysis
+### 6.Audio data transmission analysis
 
 
-The port that the server receives audio data is 42820
+The port where the server receives audio data is 42820
 
-Video data is encrypted, so audio encryption is very likely, continue to analyze the code
+Video data is encrypted, so audio encryption is very likely, and continue to analyze the code
 
 ```
 public void packetReceived(byte[] packet, int len) {
@@ -1943,8 +1943,8 @@ The audio package format is shown
 
 ![fig20a](Fig20a.JPEG)
 
-``` Type = 2nd byte & 0x7F``` , only processing data of type 86
-
+``` Type = 2nd byte & 0x7F``` , only processing data of type 86 (__edited: this is incorrect: most data is type 96 (not retransmitted)__
+)
 It should be noted here that if the audio data is 4 bytes and is {0x0, 0x68, 0x34, 0x0}, it means that there is no audio
 
 data and it will not be processed.
