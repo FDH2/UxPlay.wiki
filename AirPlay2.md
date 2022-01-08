@@ -1175,7 +1175,7 @@ int curve25519_donna(unsigned char *mypublic, const unsigned char *secret, const
 void ed25519_sign(unsigned char *signature, const unsigned char *message, size_t message_len, const unsigned char *public_key, const unsigned char *private_key)
 ```
 
-Function parameter
+Function arguments
 
 ```
 sig_msg = ecdh_ours + ecdh_theirs
@@ -1185,7 +1185,7 @@ public_key = ed_ours
 
    *  Key code 3, generate AES encryption key
 
-Generate key
+      generate key
 
 ```
 sha512_init
@@ -1195,7 +1195,7 @@ sha512_final -> sha512_1
 ```
    * Key code 4, generate AES encryption iv
 
-Generate iv
+     generate iv
 
 ```
 sha512_init
@@ -1208,46 +1208,45 @@ sha512_final -> sha512_2
 
    With key and iv then encryption
 
-   Need to pay attention to ```f1116c0``` with ```f1117b0``` Function, I don't know what these two functions are doing at first, but the algorithm is more complicated, 
+   Need to focus on ``f1116c0`` with ``f1117b0`` function, I don't know what these two functions are doing at first, but the algorithm is more complicated, 
    it should be an existing algorithm, we follow up and find
-   f1117b0 is used ```unk_118FE8Go```  in and see
+   f1117b0 uses ``unk_118FE8Go`` to see inside
 
    ![fig12](Fig12.JPEG)
 
 
 
-   According to this clue we google down ```0xC3 0x72 0x16 0x1D``` turn up ```https://gnupg.org/ftp/gcrypt/historic/rijndael.c```,  
-   so this is the aes encryption algorithm, so it is relatively simple, continue to search and found 
-   ```https://www.ghostscript.com/doc/base/aes.c``` 
-   Corresponding to this function is more corresponding, ```f1117b0``` For initializing the 
-   key function ```aes_setkey_enc``` function
+   Based on this clue we google  ``0xC3 0x72 0x16 0x1D`` and find ``https://gnupg.org/ftp/gcrypt/historic/rijndael.c``,  
+   so this is the aes encryption algorithm, which is relatively simple, continue to search and found 
+   ``https://www.ghostscript.com/doc/base/aes.c`` . This function is corresponding to  ``f1117b0`` for initializing the 
+   key function ``aes_setkey_enc`` function
 
 
 
-   ```f11117b0``` Parameter analysis
+   ``f11117b0`` Argument analysis
 
 
 
-  * The first parameter 304 base address ()
-  * The second parameter sha512_1 the first 16 bytes as the key
-  * The third parameter 128
+  * The first argument 304 base address ()
+  * The second argument sha512_1 the first 16 bytes as the key
+  * The third argument is 128
 
-     ```f1116c0``` Is the final encryption function, confirmed by CTR encryption by comparison with several encryption methods of AES
+     ``f1116c0`` Is the final encryption function, confirmed to be CTR encryption by comparison with several encryption methods of AES
 
-     ```f1116c0```Parameter analysis
+     ``f1116c0``  Argument analysis
 
-    * 1st parameter 304 base address
-    * The second parameter 64
-    * The third parameter iv_off
-    * The fourth parameter sha512_2 the first 16 bytes as the initial iv
-    * 5th parameter 16b byte address
-    * The sixth parameter input string
-    * 7th parameter output string
+    * The first argument 304 base address
+    * The second argument 64
+    * The third argument iv_off
+    * The fourth argument sha512_2 the first 16 bytes as the initial iv
+    * The fifth argument 16b byte address
+    * The sixth argument input string
+    * The seventh output string
 
 ## 4. The second pair-verify
 
-Client sends 68 bytes (the first 4 bytes are 00 00 00 00) <-> server replies 0 bytes
-is the same as the first pair-verifyFdkDecodeAudioFun9Function
+Client sends 68 bytes (the first 4 bytes are 00 00 00 00) <-> server replies with 0 bytes
+is the same as the first pair-verify ``FdkDecodeAudioFun9``Function
 
   * Key function
 
@@ -1255,14 +1254,14 @@ is the same as the first pair-verifyFdkDecodeAudioFun9Function
 int ed25519_verify(const unsigned char *signature, const unsigned char *message, size_t message_len, const unsigned char *public_key)
 ```
 
-```ed25519_verify``` Parameter analysis
+```ed25519_verify``` Argument analysis
 
-   * The first parameter is the 64-byte signature sent by the client, used as a checksum.
-   * The second parameter is the signed message.
-   * The third parameter, the length of the signature message
-   * The fourth parameter, the public key of the client
+   * The first argument is the 64-byte signature sent by the client, used as a checksum.
+   * The second argument is the signed message.
+   * The third argument, the length of the signature message
+   * The fourth argument, the public key of the client
 
-According to the verification result, the correct is continued, and the error is disconnected.
+According to the verification result: if  correct  continue, it in error,  disconnect.
 
 ## 5. Two fp-setup
 
@@ -1274,7 +1273,7 @@ Client sends 16 bytes <-> server replies 142 bytes
 
 Client sends 164 <->server reply 32
 
-The two fp-setups correspond to FdkDecodeAudioFun1 and FdkDecodeAudioFun2 respectively. The calling relationship between the two functions is as follows.
+The two fp-setups correspond to ``FdkDecodeAudioFun1`` and ``FdkDecodeAudioFun2`` respectively. The calling relationship between the two functions is as follows.
 
 ![fig13](Fig13.JPEG)
 
@@ -1285,9 +1284,8 @@ Here are two ideas:
 
    *  Export this part of the assembly code, directly call the function to run
    *  Directly call the function in so
-      Although both methods can achieve the goal, the code becomes uncontrollable, and after accidentally find an airplay1 project through various searches.```shairplay``` 
-      There are two functions implemented, but the code is older, it is a project seven years ago.
-      With the mentality of trying it out, I found that it can be used normally. This demo is also based on this open source code and has been extensively modified.
+      Although both methods can achieve the goal, the code becomes uncontrollable, and after searching I by chance  find an airplay1 project ``shairplay`` with these two functions implemented, but the code is older, it is a project seven years ago.
+      By trying it out, I found that it can be used normally. This demo is also based on this open source code and has been extensively modified.
 
 
 ## Mirror data
