@@ -29,11 +29,8 @@ Open the screen mirroring app, then swipe up in the iPhone -> screen image to fi
 
 How does IOS discover devices? How is the connection process? How is the data transferred? With these questions, let's analyze
 
-
-
-
-
 **The following will use server to represent Android devices, and client to represent IOS devices
+
 Packet capture analysis
 
 ## packet capture
