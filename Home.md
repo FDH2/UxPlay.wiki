@@ -5,4 +5,4 @@ Here is the full debug output of a successful start-up of AirPlay Mirroring by u
 ---------------------------------------------------------------------------------------
 Here is the [analysis of the AirPlay2 Mirror protocol](https://github.com/FDH2/UxPlay/wiki/AirPlay2) by the author 
 of [AirplayServer](https://github.com/KqSMea8/AirplayServer), translated from 
-https://www.itread01.com/hkeyxif.html
+https://www.itread01.com/hkeyxif.html  (The original can also be easily read in english using the translation feature of Google Chrome browser.)
