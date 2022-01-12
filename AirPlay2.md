@@ -1607,7 +1607,7 @@ First clarify the meaning of several parameters
 
   *  aesekey
 
-The ekey in the first SETUP is a 72-byte byte, and aesekey is a 16-bit byte after decrypting the ekey through FdkDecodeAudioFun3. FdkDecodeAudioFun3 is related to FirePlay, and its complexity is similar to FdkDecodeAudioFun1 and FdkDecodeAudioFun2. Call this function and twice-call ``fp-setup``, as in ``shairplay`` to find the associated implementation
+The ekey in the first SETUP is a 72-byte byte, and aesekey is a 16-bit byte after decrypting the ekey through FdkDecodeAudioFun3. FdkDecodeAudioFun3 is related to FairPlay, and its complexity is similar to FdkDecodeAudioFun1 and FdkDecodeAudioFun2. Call this function and twice-call ``fp-setup``, as in ``shairplay`` to find the associated implementation
 
    * ver_signal
 
@@ -1652,7 +1652,7 @@ Iv in AES is the first 16 bytes of hash2
 
 After you have  the key and iv, you can decrypt it.  The decrypted data is the H264 bare stream in avcc format.
 
-At this point, the analysis of the screen image data is completer
+At this point, the analysis of the screen image data is completed.
 
 Tips: When writing the code is here, the streamConnectionID was converted to %lld format, which will cause the correct image to
 be displayed for a while when the screen is projected, but then incorrect data for a while. Looking at the log afterwards, it was found that the output streamConnectionID was a negative value, resulting in decryption error. The correct format is %llu.
