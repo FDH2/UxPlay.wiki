@@ -382,7 +382,7 @@ Further analysis: open libhpplayaudio.so, use ida to find ```FdkDecodeAudioFun8`
 
 ![fig8](Fig8.JPEG)
 
-It seems very complicated. It seems very complicated. The keyword ed25519 was found in the analysis. It is an existing algorithm. After finding the source code, it can be matched with the assembly code.
+It seems very complicated. The keyword ed25519 was found in the analysis. It is an existing algorithm. After finding the source code, it can be matched with the assembly code.
 
 Now we only need to focus on the ``FdkDecodeAudioFun8`` implementation.
 
