@@ -20,9 +20,9 @@ Here are some of the knowledge points covered in this article:
 
 For the cracking of AirPlay, there are related App implementations at home and abroad. Note that the purpose is to project the content of the iPhone device to the TV or PC.
 
-Here, I selected the most widely used X-casting screen projection in China. I downloaded the latest version and found that it was packed, so I searched for the old version. Fortunately, I found the 7.1.0 version without packing. It is normal to test with IOS12. Screencasting, this article conducts a reverse analysis of this version of the App.   
+Here, I selected the most widely used X-casting screen projection in China. I downloaded the latest version and found that it was packed, so I searched for the old version. Fortunately, I found the 7.1.0 version without packing\*. It is normal to test with IOS12. Screencasting, this article conducts a reverse analysis of this version of the App.   
 
-(_Added: [this](https://aapks.com/apk/happycast/version/35810679/dl/) may be what is being analysed in this article._)
+(_\*Added: [this](https://aapks.com/apk/happycast/version/35810679/dl/) may be what is being analysed in this article._)
 
 
 ## Screen casting test
