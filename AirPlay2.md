@@ -1502,13 +1502,9 @@ Find multiple image services through port information, mainly including the foll
 
 ![fig17](Fig17.JPEG)
 
-Modify the sLevel of LeLog to 0, re-package, locate it according to the printed log to confirm that it is
+Modify the sLevel of LeLog to 0, re-package, locate it according to the printed log to confirm that it is handled by GeneralMirrorService (requires accessories)
 
-handled by GeneralMirrorService (requires accessories)
-
-After the analysis, we know that there are two data types, first determine that the first 4 bytes are GET / POST, if it is not processed
-
-according to the image data, the format is as follows
+After the analysis, we know that there are two data types, first determine that the first 4 bytes are GET / POST, if it is not processed according to the image data, the format is as follows
 
 ![fig18](Fig18.JPEG)
 
@@ -1527,9 +1523,7 @@ mReturn = mainServer.this.decryptAES(vstreamdata_in, 0, payloadsize, mainServer.
 
 ```
 
-Pay attention to the  two functions ``initAESUseRAOPKey`` and ``decryptAES`` in mainServer, you can confirm that this is also aes
-
-encrypted data.
+Pay attention to the  two functions ``initAESUseRAOPKey`` and ``decryptAES`` in mainServer, you can confirm that this is also aes encrypted data.
 
 ```
     public void initAESUseRAOPKey() {
@@ -1660,9 +1654,7 @@ be displayed for a while when the screen is projected, but then incorrect data f
 
   ### 1. Packet capture analysis 
 
-When the image package is captured, the audio package is not captured. Here, the package containing the audio is re-
-
-captured.
+When the image package is captured, the audio package is not captured. Here, the package containing the audio is re-captured.
 
 Filter the port information and see the audio interaction
 
@@ -1772,9 +1764,7 @@ server->client
 
 ### 3. Code analysis
 
-Since the code is written in java, using udp, the relationship between the code is confirmed by searching the
-
-DatagramSocket and related logs.
+Since the code is written in java, using udp, the relationship between the code is confirmed by searching the DatagramSocket and related logs.
 
 ![fig20](Fig20.JPEG)
 
@@ -1854,9 +1844,7 @@ client->server
 ``` this.type_tc = packet[1] & TransportMediator.KEYCODE_MEDIA_PAUSE;```, ```TransportMediator.KEYCODE_MEDIA_PAUSE``` 
     The value is 0x7F, and ``type_tc`` has two possible values, 84 and 86
 
-   84 does have any effect in the code, you can ignore it.  86 is the retransmitted audio data code, the
-
-   package will contain the audio package
+   84 does have any effect in the code, you can ignore it.  86 is the retransmitted audio data code, the package will contain the audio package
 
 ### 6.Audio data transmission analysis
 
@@ -1940,17 +1928,13 @@ The audio package format is shown
 
 ![fig20a](Fig20a.JPEG)
 
-``Type = 2nd byte & 0x7F`` , only processing data of type 86 (_edited: this is incorrect, both types 86 and 96 are processed: most data is type 96 (not retransmitted)_
-)
-It should be noted here that if the audio data is 4 bytes and is {0x0, 0x68, 0x34, 0x0}, it means that there is no audio
+``Type = 2nd byte & 0x7F`` , only processing data of type 86 (_edited: this is incorrect, both types 86 and 96 are processed: most data is type 96 (not retransmitted)_)
 
-data and it will not be processed.
+It should be noted here that if the audio data is 4 bytes and is {0x0, 0x68, 0x34, 0x0}, it means that there is no audio data and it will not be processed.
 
 ### 7. Audio data decryption
 
-Continue to analyze the AudioBuffer's ``putAacEldPacketInBuffer`` method, the audio data is AES encrypted, but this time
-
-the decryption is by CBC. The key code is as follows
+Continue to analyze the AudioBuffer's ``putAacEldPacketInBuffer`` method, the audio data is AES encrypted, but this time the decryption is by CBC. The key code is as follows
 
 ```
 public void initAES() {
@@ -1996,9 +1980,7 @@ sha512_final->eaeskey
 
   * Problem 1: The length of pcm is 3 times the original length
 
-   By printing the serial number, and then looking at the received package, it is found that each serial number will be sent 3
-
-   times and needs to be filtered.
+   By printing the serial number, and then looking at the received package, it is found that each serial number will be sent 3 times and needs to be filtered.
 
 ![fig21](Fig21.JPEG)
 
