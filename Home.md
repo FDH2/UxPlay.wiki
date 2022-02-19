@@ -1,5 +1,5 @@
-Here is the full debug output of a successful start-up of AirPlay Mirroring by uxplay: [uxplay_debug_output.txt](https://github.com/FDH2/UxPlay/files/7805869/uxplay_debug_output.txt).  Compare with your own debug output to see where any problem is shown.
-
+Here is the full debug output of a successful start-up of AirPlay Mirroring by uxplay: [uxplay_debug_output.txt](https://github.com/FDH2/UxPlay/files/8102988/uxplay_debug_2022-02-19.txt) Compare with your own debug output to see where any problem is shown.
+(from uxplay in git_master, 2022-02-19)
 
 
 ---------------------------------------------------------------------------------------
