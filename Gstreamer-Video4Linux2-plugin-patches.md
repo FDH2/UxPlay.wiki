@@ -1,7 +1,7 @@
 
 # GStreamer Video4Linux2 issues are  now solved by backports from GStreamer-1.21.0.1
 
-Recipes for patching The GStreamer Video4Linux2 plugin from gstreamer1.0-plugins-good are given here for (1) GStreamer-1.18.4 as used on Debian Bullseye-based systems such as Rapberry Pi OS (2) GStreamer-1.18.5 systems such as Ubuntu 21.20, and (3) GStreamer-1.20.0 systems such as Manjaro-Arm-RPi4 (These are for use until your distribution provides these updates).
+Recipes for patching The GStreamer Video4Linux2 plugin from gstreamer1.0-plugins-good are given here for (1) GStreamer-1.18.4 as used on Debian Bullseye-based systems such as Rapberry Pi OS (2) GStreamer-1.18.5 systems such as Ubuntu 21.20, and (3) GStreamer-1.20.0 systems such as Manjaro-Arm-RPi4. (These are for use until your distribution provides these updates.)
 
 **Note: the patched version of libgstvideo4linux2.so that you will create here will get overwritten by reinstallation or installation of updates of the gstreamer1.0-plugins-good package, so you should save a copy somewhere, so that you can put it back (if necessary) after the update.**
 
