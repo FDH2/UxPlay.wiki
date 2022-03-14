@@ -55,7 +55,7 @@ ninja
 cd sys/v4l2
 strip libgstvideo4linux2.so
 ```
-_(This is on 64-bit Ubuntu; on the 32-bit variant, the build directory is probably (?) `obj_arm-linux-gnueabihf`)._
+(_This is on 64-bit Ubuntu; on the 32-bit variant, the build directory is probably (?)_ `obj_arm-linux-gnueabihf` .)
 Install as for 1.18.4 above. Note that on Ubuntu 20.10, the Wayland display manager is used by default: use the UxPlay options 
 `uxplay -rpi -vs waylandsink`.
 
