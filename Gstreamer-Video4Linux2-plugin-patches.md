@@ -49,7 +49,7 @@ debuild
 This rebuilds the unpatched package. When all has finished:
 
 ```
-cd obj-aarch64-linux-gnu                                                   (64-bit Ubuntu, probably obj-arm-linux-gnueabihf on 32-bit?)
+cd obj-aarch64-linux-gnu                                    (on 64-bit Ubuntu; probably obj-arm-linux-gnueabihf on 32-bit?)
 patch -p1 < _(path to the patch)_/v4l2_1_18_5_diff.txt
 ninja
 cd sys/v4l2
