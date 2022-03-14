@@ -49,12 +49,13 @@ debuild
 This rebuilds the unpatched package. When all has finished:
 
 ```
-cd obj-aarch64-linux-gnu                  (on 64-bit Ubuntu; probably obj-arm-linux-gnueabihf on 32-bit?)
+cd obj-aarch64-linux-gnu          
 patch -p1 < _(path to the patch)_/v4l2_1_18_5_diff.txt
 ninja
 cd sys/v4l2
 strip libgstvideo4linux2.so
 ```
+__(This is on 64-bit Ubuntu; on the 32-bit variant, the build directory is probably `arm-linux-gnueabihf` (?).__
 Install as for 1.18.4 above. Note that on Ubuntu 20.10, the Wayland display manager is used by default: use the UxPlay options 
 `uxplay -rpi -vs waylandsink`.
 
