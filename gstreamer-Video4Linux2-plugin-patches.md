@@ -31,7 +31,7 @@ with UxPlay's -p option.
 
 ## GStreamer-1.18.5 (e.g. Ubuntu 20.10 aarch64)
 
-Download the patch v4l2_1_18_5_diff.txt
+Download the patch [v4l2_1_18_5_diff.txt](https://github.com/FDH2/UxPlay/files/8238576/v4l2_1_18_5_diff.txt)
 
 ### (a) patch the Ubuntu souce (even though the Ubuntu source is itself patched, the above patch applies cleanly)
 
