@@ -2,7 +2,7 @@ Here is the full debug output of a successful start-up of AirPlay Mirroring by u
 (from uxplay in git_master, 2022-02-19)
 
 ---------------------------------------------------------------------------------------
-Here are [instructions](https://github.com/FDH2/UxPlay/files/8246694/v4l2.md)for patching the Video4Linux2 plugin from gstreamer1.0-plugins-good v 1.18.4, 1.18.5, 1.20.0:
+Here are [instructions](https://github.com/FDH2/UxPlay/files/8246694/v4l2.md) for patching the Video4Linux2 plugin from gstreamer1.0-plugins-good v 1.18.4, 1.18.5, 1.20.0:
 
 ---------------------------------------------------------------------------------------
 Here is the [analysis of the AirPlay2 Mirror protocol](https://github.com/FDH2/UxPlay/wiki/AirPlay2) by the author 
