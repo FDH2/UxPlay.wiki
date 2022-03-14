@@ -1,1 +1,75 @@
-a
+GStreamer Video4Linux2 issues are now solved by backports from
+GStreamer-1.21.0.1 
+Recipes for patching The GStreamer Video4Linux2 plugin from gstreamer1.0-plugins-good are given here for (1) GStreamer-1.18.4 as used on
+Debian Bullseye-based systems such as Rapberry Pi OS (2) GStreamer-1.18.5 systems such as Ubuntu 21.20, and (3) GStreamer-1.20.0 systems
+such as Manjaro-Arm-RPi4 (These are for use until your distribution provides these updates). 
+GStreamer-1.18.4 (Debian-Bullseye-based: Raspbery Pi OS, Ubuntu, etc.). 
+Before you begin, install the GStreamer packages libgstreamer1.0-dev, libgstreamer-plugins-base1.0-dev, which are needed in the build process.
+(If you have already built UxPlay, these will be already be installed.) Also install gstreamer1.0-plugins-good. 
+(install package) = sudo apt-get install 
+(install package) build-essential meson flex bison pkg-config cmake git
+git clone https://github.com/6by9/gst-plugins-good (This will be in a future Raspberry Pi OS update)
+cd gst-plugins-good
+git checkout 1_18_res_change
+meson build
+cd build
+ninja
+cd sys/v4l2
+strip libgstvideo4linux2.so
+
+Hopefully “ls -l *.so” will now report something like -rwxr-xr-x 1 pi pi 329224 Mar 10 17:59 libgstvideo4linux2.so. The GStreamer plugins are found
+in (location)/gstreamer-1.0/ where (location) is /usr/lib/aarch64-linux-gnu on 64-bit Raspberry Pi OS, and /usr/lib/arm-linux-gnueabihf on the 32
+bit version. Using sudo, rename the installed libgstvideo4linux2.so in this directory to (say) libgstvideo4linux2.so.orig, and replace it with the one
+from 8. above. (It is possible you may need to reboot before it works.) Remember to start avahi-daemon before testing, and if the PI is running a
+firewall, open up the network ports you will use with UxPlay’s -p option. 
+If you are using the "Lite" version of Raspberry Pi OS without X11, use uxplay -rpi -vs kmssink. In the test of "Lite",
+GStreamer-1.18.5 (e.g. Ubuntu 20.10 aarch64) 
+Download the patch v4l2_1_18_5_diff.txt 
+sound through hdmi was got to work by installing pulseaudio, but only for the "pi" user.
+(a) patch the Ubuntu souce (even though the Ubuntu source is itself patched, the above patch applies cleanly) 
+First download the Ubuntu 20.10 gstreamer1.0-plugins-good source package: edit /etc/apt/sources.list to uncomment the deb-src entries and run
+sudo apt-get update. Then (in a directory where you will rebuild the package): 
+sudo apt-get install devscripts
+sudo apt-get build-dep gstreamer1.0-plugins-good
+apt-get source gstreamer1.0-plugins-good
+cd gst-plugins-good1.0-1.18.5
+debuild
+
+This rebuilds the unpatched package. When all has finished: 
+cd obj-aarch64-linux-gnu (this is on 64-bit Ubuntu)
+patch -p1 < _(path to the patch)_/v4l2_1_18_5_diff.txt
+ninja
+cd sys/v4l2
+strip libgstvideo4linux2.so
+
+Install as for 1.18.4 above. Note that on Ubuntu 20.10, the Wayland display manager is used by default: use the UxPlay options uxplay -rpi -vs
+waylandsink. 
+(b) To build from the pure GStreamer-1.18.5 source, make sure that git, cmake, pkg-config, patch, gcc, make, etc. are
+installed. 
+(install package) meson flex bison
+git clone https://gitlab.freedesktop.org/gstreamer/gst-build.git
+cd gst-build
+git checkout 1.18.5
+meson buildpatch -p1 < (path to the patch)/v4l2_1_18_5_diff.txt
+cd build
+ninja
+cd sys/v4l2
+strip libgstvideo4linux.so
+
+GStreamer-1.20.0 (e.g., Manjaro-Arm 64bit Linux for R Pi 4)Download the patch v4l2_1_20_0_diff.txt 
+(install package) = pacman -S 
+
+(install package) meson ninja flex bison pkgconf cmake git
+git clone https://gitlab.freedesktop.org/gstreamer/gstreamer.git
+cd gstreamer
+git checkout 1.20.0
+meson build
+patch -p1 < (path to the patch)/v4l2_1_20_0_diff.txt
+cd build
+ninja devenv
+ninja
+exit
+cd subprojects/gst-plugins-good/sys/v4l2
+strip libgstvideo4linux.so
+
+Install as for Raspberry Pi OS (above). On Manjaro, (location) = /usr/lib/
