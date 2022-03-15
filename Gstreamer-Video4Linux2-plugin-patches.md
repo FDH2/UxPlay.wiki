@@ -16,7 +16,7 @@ Before you begin, install the GStreamer packages libgstreamer1.0-dev, libgstream
 which are needed in the build process. (If you have already built UxPlay, these will be already be installed.) Also install gstreamer1.0-plugins-good.
 
 
- * (deleted): the Raspberry Pi OS official updated now have the backport*
+ * (deleted): the Raspberry Pi OS official updates now have the backport*
 
 Hopefully "ls -l *.so" will now report something like -rwxr-xr-x 1 pi pi 329224 Mar 10 17:59 libgstvideo4linux2.so.
 The GStreamer plugins are found in (location)/gstreamer-1.0/ where (location) is /usr/lib/aarch64-linux-gnu on 64-bit Raspberry Pi OS, 
