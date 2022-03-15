@@ -30,7 +30,7 @@ with UxPlay's -p option.
 
 *  If you are using the "Lite" version of Raspberry Pi OS without X11, use uxplay -rpi -vs kmssink. In the test on a clean install of "Lite", sound through hdmi   was got to work by installing pulseaudio
 
-*  Until some further (not known) configuration is done, sound (through hdmi)  in RPi OS  seems only to  work for the "pi" user.
+*  Some further (unknown) configuration is needed: without it,  sound (through hdmi)  in RPi OS  was only working for the "pi" user.
 
 ## GStreamer-1.18.5 (e.g. Ubuntu 20.10 aarch64)
 
