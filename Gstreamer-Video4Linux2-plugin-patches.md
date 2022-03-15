@@ -2,7 +2,7 @@
 
 
 
-**patches updated  *diff.txt -> *diff1.txt 2022-03-15**
+# patches updated `v4l2_1_xx_diff.txt -> v4l2_1_xx_x.diff1.txt` 2022-03-15**
 
 
 # GStreamer Video4Linux2 issues are  now solved by backports from GStreamer-1.21.0.1
