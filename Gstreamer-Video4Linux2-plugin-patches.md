@@ -47,8 +47,8 @@ debuild
 This rebuilds the unpatched package. When all has finished:
 
 ```
+patch -p1 < _(path to the patch)_/v4l2_1_18_5_diff1.txt`
 cd obj-aarch64-linux-gnu          
-patch -p1 < _(path to the patch)_/v4l2_1_18_5_diff1.txt
 ninja
 cd sys/v4l2
 strip libgstvideo4linux2.so
