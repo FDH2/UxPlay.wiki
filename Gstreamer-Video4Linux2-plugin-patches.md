@@ -28,7 +28,9 @@ and /usr/lib/arm-linux-gnueabihf on the 32 bit version. Using sudo, rename the i
 (say) libgstvideo4linux2.so.orig, and replace it with the one from 8. above. (It is possible you may need to reboot before it works.) Remember to start avahi-daemon before testing, and if the PI is running a firewall, open up the network ports you will use 
 with UxPlay's -p option.
 
-*  If you are using the "Lite" version of Raspberry Pi OS without X11, use uxplay -rpi -vs kmssink. In the test on a clean install of "Lite", sound through hdmi   was got to work by installing pulseaudio, but only for the "pi" user.
+*  If you are using the "Lite" version of Raspberry Pi OS without X11, use uxplay -rpi -vs kmssink. In the test on a clean install of "Lite", sound through hdmi   was got to work by installing pulseaudio
+
+*  Until some further (not known) configuration is done, sound (through hdmi)  in RPi OS  seems only to  work for the "pi" user.
 
 ## GStreamer-1.18.5 (e.g. Ubuntu 20.10 aarch64)
 
