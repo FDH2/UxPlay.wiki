@@ -83,11 +83,9 @@ Download the patch [v4l2_1_20_0_diff1.txt](https://github.com/FDH2/UxPlay/files/
 4.    meson build
 5.    patch -p1 < (path to the patch)/v4l2_1_20_0_diff1.txt
 6.    cd build
-7.    ninja devenv
-8.    ninja
-9.    exit
-10.    cd subprojects/gst-plugins-good/sys/v4l2
-11.    strip libgstvideo4linux.so
+7.    ninja
+8.    cd subprojects/gst-plugins-good/sys/v4l2
+9.    strip libgstvideo4linux.so
 
 Install as for Raspberry Pi OS (above). On Manjaro, (location) = /usr/lib/.
 
