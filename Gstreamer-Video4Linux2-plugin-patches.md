@@ -30,7 +30,7 @@ with UxPlay's -p option.
 
 ## GStreamer-1.18.5 (e.g. Ubuntu 20.10 aarch64)
 
-Download the patch [v4l2_1_18_5_diff1.txt](https://github.com/FDH2/UxPlay/files/8257000/v4l2_1_18_5_diff1.txt)
+Download the patch [v4l2_1_18_5_diff2.txt](https://github.com/FDH2/UxPlay/files/8260134/v4l2_1_18_5_diff2.txt)
 
 ### (a) patch the Ubuntu souce (even though the Ubuntu source is itself patched, the above patch applies cleanly)
 
@@ -47,7 +47,7 @@ debuild
 This rebuilds the unpatched package. When all has finished:
 
 ```
-patch -p1 < _(path to the patch)_/v4l2_1_18_5_diff1.txt`
+patch -p1 < _(path to the patch)_/v4l2_1_18_5_diff2.txt`
 cd obj-aarch64-linux-gnu          
 ninja
 cd sys/v4l2
@@ -64,7 +64,7 @@ Install as for 1.18.4 above. Note that on Ubuntu 20.10, the Wayland display mana
    2. cd gst-build
    3. git checkout 1.18.5
    4. meson build
-   5. patch -p1 < (path to the patch)/v4l2_1_18_5_diff1.txt
+   5. patch -p1 < (path to the patch)/v4l2_1_18_5_diff2.txt
    6. cd build
    7. ninja
    8. cd sys/v4l2
@@ -83,7 +83,7 @@ Download the patch [v4l2_1_20_0_diff2.txt](https://github.com/FDH2/UxPlay/files/
 2.    cd gstreamer
 3.    git checkout 1.20.0
 4.    meson build
-5.    patch -p1 < (path to the patch)/v4l2_1_20_0_diff1.txt
+5.    patch -p1 < (path to the patch)/v4l2_1_20_0_diff2.txt
 6.    cd build
 7.    ninja
 8.    cd subprojects/gst-plugins-good/sys/v4l2
