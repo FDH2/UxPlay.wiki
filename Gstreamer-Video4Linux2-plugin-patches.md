@@ -22,7 +22,7 @@ which are needed in the build process. (If you have already built UxPlay, these 
 
 
  0. (install package) meson ninja flex bison pkgconf cmake git gcc make
- 1. git clone https://github.com/6by9/gst-plugin-good   
+ 1. git clone https://github.com/6by9/gst-plugins-good   
  2. cd gst-plugins-good
  3. git checkout 1_18_res_change
  4. meson build
