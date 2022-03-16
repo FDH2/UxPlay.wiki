@@ -95,7 +95,7 @@ Download the patch [v4l2_1_20_0_diff2.txt](https://github.com/FDH2/UxPlay/files/
 0.    (install package) meson ninja flex bison pkgconf cmake git
 1.    git clone https://gitlab.freedesktop.org/gstreamer/gstreamer.git
 2.    cd gstreamer
-3.    git checkout 1.20.0         _(or 1.20.1, if that is the current release)_
+3.    git checkout 1.20.0         _(or 1.20.1, if that is your distribution's current release)_
 4.    meson build
 5.    patch -p1 < (path to the patch)/v4l2_1_20_0_diff2.txt
 6.    cd build
