@@ -20,8 +20,7 @@ which are needed in the build process. (If you have already built UxPlay, these 
 
  *  **(may not be needed): the Raspberry Pi OS official updates may now have the complete backport**
 
-
- 0. (install package) meson ninja flex bison pkgconf cmake git gcc make
+ 0. sudo apt-get install meson ninja flex bison pkgconf cmake git gcc make
  1. git clone https://github.com/6by9/gst-plugins-good   
  2. cd gst-plugins-good
  3. git checkout 1_18_res_change
