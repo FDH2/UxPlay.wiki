@@ -86,6 +86,8 @@ Install as for 1.18.4 above. Note that on Ubuntu 20.10, the Wayland display mana
 
 ## GStreamer-1.20.0 (e.g., Manjaro-Arm 64bit Linux for RPi 4)
 
+* **Note: this patch can also be applied to GStreamer-1.20.1**
+
 Download the patch [v4l2_1_20_0_diff2.txt](https://github.com/FDH2/UxPlay/files/8259865/v4l2_1_20_0_diff2.txt)
 
 (install package) = pacman -S
