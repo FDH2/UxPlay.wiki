@@ -12,11 +12,26 @@ Recipes for patching The GStreamer Video4Linux2 plugin from gstreamer1.0-plugins
 
 ## GStreamer-1.18.4 (Debian-Bullseye-based: Raspbery Pi OS, Ubuntu, etc.).
 
+Download the patch: [v4l2_6by9_diff.txt]()
+
 Before you begin, install the GStreamer packages libgstreamer1.0-dev, libgstreamer-plugins-base1.0-dev,
 which are needed in the build process. (If you have already built UxPlay, these will be already be installed.) Also install gstreamer1.0-plugins-good.
 
 
  * (deleted): the Raspberry Pi OS official updates now have the backport*
+
+
+    0. (install package) meson ninja flex bison pkgconf cmake git gcc make
+    1. git clone https://github.com/6by9/gst-plugin-good   
+    2. cd gst-plugins-good
+    3. git checkout 1_18_res_change
+    4. meson build
+    5. patch -p1 < (path to the patch)/v4l2_6by9_diff.txt
+    6. cd build
+    7. ninja
+    8. cd sys/v4l2
+    9. strip libgstvideo4linux.so
+
 
 Hopefully "ls -l *.so" will now report something like -rwxr-xr-x 1 pi pi 329224 Mar 10 17:59 libgstvideo4linux2.so.
 The GStreamer plugins are found in (location)/gstreamer-1.0/ where (location) is /usr/lib/aarch64-linux-gnu on 64-bit Raspberry Pi OS, 
