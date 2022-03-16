@@ -2,7 +2,7 @@
 
 
 
-## 2022-03-15 patches updated: `v4l2_1_xx_x_diff.txt` replaced by ``v4l2_1_xx_x.diff1.txt`` 
+## 2022-03-15 patches updated: `v4l2_1_xx_x_diff.txt` replaced by ``v4l2_1_xx_x.diff2.txt`` 
 
 # GStreamer Video4Linux2 issues are  now solved by backports from GStreamer-1.21.0.1
 
@@ -70,9 +70,11 @@ Install as for 1.18.4 above. Note that on Ubuntu 20.10, the Wayland display mana
    8. cd sys/v4l2
    9. strip libgstvideo4linux.so
 
-## GStreamer-1.20.0 (e.g., Manjaro-Arm 64bit Linux for R Pi 4)
+## GStreamer-1.20.0 (e.g., Manj
 
-Download the patch [v4l2_1_20_0_diff1.txt](https://github.com/FDH2/UxPlay/files/8257006/v4l2_1_20_0_diff1.txt)
+aro-Arm 64bit Linux for R Pi 4)
+
+Download the patch [v4l2_1_20_0_diff2.txt](https://github.com/FDH2/UxPlay/files/8259865/v4l2_1_20_0_diff2.txt)
 
 (install package) = pacman -S
 
