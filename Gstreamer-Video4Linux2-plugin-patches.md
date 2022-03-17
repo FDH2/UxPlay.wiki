@@ -38,7 +38,7 @@ and /usr/lib/arm-linux-gnueabihf on the 32 bit version.  Then for the 32-bit OS
 ```
 sudo cp libgstvideo4linux2.so /usr/lib/aarch64-linux-gnu/gstreamer-1.0/
 ```
-and for th4 64-bit OS
+and for the 64-bit OS
 ```
 sudo cp libgstvideo4linux2.so /usr/lib/arm-linux-gnueabihf/gstreamer-1.0/
 ```
