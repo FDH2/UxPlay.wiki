@@ -18,7 +18,8 @@ Before you begin, install the GStreamer packages libgstreamer1.0-dev, libgstream
 which are needed in the build process. (If you have already built UxPlay, these will be already be installed.) Also install gstreamer1.0-plugins-good.
 
 
- *  **(may not be needed): the Raspberry Pi OS official updates may now have the complete backport**
+ * This is a patch
+**
 
  0. sudo apt-get install meson ninja flex bison pkgconf cmake git gcc make
  1. git clone https://github.com/6by9/gst-plugins-good   
