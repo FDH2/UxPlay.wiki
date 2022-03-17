@@ -41,6 +41,7 @@ sudo cp libgstvideo4linux2.so /usr/lib/aarch64-linux-gnu/gstreamer-1.0/
 and for th4 64-bit OS
 ```
 sudo cp libgstvideo4linux2.so /usr/lib/arm-linux-gnueabihf/gstreamer-1.0/
+```
 
 (It is possible you may need to reboot before the patch works.) Remember to start avahi-daemon before testing, and if the PI is running a firewall, open up the network ports you will use 
 with UxPlay's -p option.
