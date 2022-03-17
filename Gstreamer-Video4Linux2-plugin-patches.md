@@ -33,12 +33,12 @@ which are needed in the build process. (If you have already built UxPlay, these 
 
 Hopefully "ls -l *.so" will now report something like -rwxr-xr-x 1 pi pi 329224 Mar 10 17:59 libgstvideo4linux2.so.
 The GStreamer plugins are found in (location)/gstreamer-1.0/ where (location) is /usr/lib/aarch64-linux-gnu on 64-bit Raspberry Pi OS, 
-and /usr/lib/arm-linux-gnueabihf on the 32 bit version.  Then for the 32-bit OS
+and /usr/lib/arm-linux-gnueabihf on the 32 bit version.  Then for the 64-bit OS
 
 ```
 sudo cp libgstvideo4linux2.so /usr/lib/aarch64-linux-gnu/gstreamer-1.0/
 ```
-and for the 64-bit OS
+and for the 32-bit OS
 ```
 sudo cp libgstvideo4linux2.so /usr/lib/arm-linux-gnueabihf/gstreamer-1.0/
 ```
