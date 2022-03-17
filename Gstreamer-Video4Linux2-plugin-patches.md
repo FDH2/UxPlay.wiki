@@ -31,11 +31,18 @@ which are needed in the build process. (If you have already built UxPlay, these 
  8. cd sys/v4l2
  9. strip libgstvideo4linux.so
 
-
 Hopefully "ls -l *.so" will now report something like -rwxr-xr-x 1 pi pi 329224 Mar 10 17:59 libgstvideo4linux2.so.
 The GStreamer plugins are found in (location)/gstreamer-1.0/ where (location) is /usr/lib/aarch64-linux-gnu on 64-bit Raspberry Pi OS, 
-and /usr/lib/arm-linux-gnueabihf on the 32 bit version. Using sudo, rename the installed libgstvideo4linux2.so in this directory to
-(say) libgstvideo4linux2.so.orig, and replace it with the one from 8. above. (It is possible you may need to reboot before it works.) Remember to start avahi-daemon before testing, and if the PI is running a firewall, open up the network ports you will use 
+and /usr/lib/arm-linux-gnueabihf on the 32 bit version.  Then for the 32-bit OS
+
+```
+sudo cp libgstvideo4linux2.so /usr/lib/aarch64-linux-gnu/gstreamer-1.0/
+```
+and for th4 64-bit OS
+```
+sudo cp libgstvideo4linux2.so /usr/lib/arm-linux-gnueabihf/gstreamer-1.0/
+
+(It is possible you may need to reboot before the patch works.) Remember to start avahi-daemon before testing, and if the PI is running a firewall, open up the network ports you will use 
 with UxPlay's -p option.
 
 *  If you are using the "Lite" version of Raspberry Pi OS without X11, use uxplay -rpi -vs kmssink. In the test on a clean install of "Lite", sound through hdmi   was got to work by installing pulseaudio
