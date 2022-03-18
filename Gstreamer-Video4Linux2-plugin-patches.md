@@ -51,7 +51,8 @@ with UxPlay's -p option.
 
 ## GStreamer-1.18.5 (for Ububntu 21.10)
 
-patch is:
+patch is: [v4l2_1_18_5_diff2.txt](https://github.com/FDH2/UxPlay/files/8301914/v4l2_1_18_5_diff2.txt)
+
 
 Build is same as above, except replace 1.18.4 with 1.18.5, 1_18_4 with 1_18_5
 
