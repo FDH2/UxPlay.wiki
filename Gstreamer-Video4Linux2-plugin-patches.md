@@ -73,7 +73,7 @@ Install libgstvideo4linux.so as for Raspberry Pi OS (above). On Manjaro, (locati
 
 To build for 1.20.1, you can use the 1_20_0 patch.  On other systems, the build tool ninja may come packaged with meson, or as a separate package. pkgconf might be called pkgconfig or pkg-config.
 
-To build 1.18.x , e.g. x=4, from gitlab.freedesktop.org source:
+## To build 1.18.x , e.g. x=4, from gitlab.freedesktop.org source:
 
 1.    git clone https://gitlab.freedesktop.org/gstreamer/gst-build.git
 2.    cd gst-build
