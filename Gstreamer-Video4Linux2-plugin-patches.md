@@ -49,6 +49,12 @@ with UxPlay's -p option.
 
 *  Some further (unknown) configuration is needed: without it,  sound (through hdmi)  in RPi OS only seems to work for the special "pi" user.
 
+## GStreamer-1.18.5 (for Ububntu 21.10)
+
+patch is:
+
+Build is same as above, except replace 1.18.4 with 1.18.5, 1_18_4 with 1_18_5
+
 ## Non-Debian systems (e.g., Manjaro-Arm 64bit Linux for RPi 4, with GStreamer-1.20.0)
 
 The source can be taken from the Official GStreamer site.
