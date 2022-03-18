@@ -76,7 +76,6 @@ On Manjaro, (install package) = pacman -S
 9.    strip libgstvideo4linux.so
 
 Install libgstvideo4linux.so as for Raspberry Pi OS (above). On Manjaro, (location) = /usr/lib/.
-* **Note: this patch can also be applied to GStreamer-1.20.1**
 
 To build for 1.20.1, you can use the 1_20_0 patch.  On other systems, the build tool ninja may come packaged with meson, or as a separate package. pkgconf might be called pkgconfig or pkg-config.
 
