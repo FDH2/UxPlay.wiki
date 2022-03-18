@@ -54,7 +54,7 @@ with UxPlay's -p option.
 patch is: [v4l2_1_18_5_diff2.txt](https://github.com/FDH2/UxPlay/files/8301914/v4l2_1_18_5_diff2.txt)
 
 
-Build is same as above, except replace 1.18.4 with 1.18.5, 1_18_4 with 1_18_5
+Build is same as above, except replace 1.18.4 with 1.18.5, 1_18_4 with 1_18_5 .
 
 ## Non-Debian systems (e.g., Manjaro-Arm 64bit Linux for RPi 4, with GStreamer-1.20.0)
 
