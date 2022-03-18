@@ -31,7 +31,7 @@ ninja
 cd sys/v4l2
 strip libgstvideo4linux2.so
 ```
-This is on the 64-bit OS; on the 32-bit variant, the build directory is  (??) `obj_arm-linux-gnueabihf` .)
+This is on the 64-bit OS; on the 32-bit variant, the build directory is  (??) `obj_arm-linux-gnueabihf` .
 The GStreamer plugins are found in (location)/gstreamer-1.0/ where (location) is /usr/lib/aarch64-linux-gnu on 64-bit Raspberry Pi OS, 
 and /usr/lib/arm-linux-gnueabihf on the 32 bit version.  Then for the 64-bit OS
 
