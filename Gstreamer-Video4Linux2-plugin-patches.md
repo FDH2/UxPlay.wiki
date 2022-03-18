@@ -79,6 +79,6 @@ To build 1.18.x , e.g. x=4, from gitlab.freedesktop.org source:
 2.    cd gst-build
 3.    git checkout 1.18.4   
 4.    meson build
-5.    patch -p1 < (path to the patch)/v4l2_1_18__diff2.txt
+5.    patch -p1 < (path to the patch)/v4l2_1_18_4_diff2.txt
 6.    _(rest is same as for 1.20.0)_
 
