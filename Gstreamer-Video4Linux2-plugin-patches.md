@@ -49,7 +49,7 @@ with UxPlay's -p option.
 
 *  Some further (unknown) configuration is needed: without it,  sound (through hdmi)  in RPi OS only seems to work for the special "pi" user.
 
-## GStreamer-1.18.5 (for Ububntu 21.10)
+## GStreamer-1.18.5 (for Ubuntu 21.10)
 
 patch is: [v4l2_1_18_5_diff2.txt](https://github.com/FDH2/UxPlay/files/8301914/v4l2_1_18_5_diff2.txt)
 
