@@ -2,7 +2,7 @@ Here is the full debug output of a successful start-up of AirPlay Mirroring by u
 (from uxplay in git_master, 2022-02-19)
 
 ----------------------------------------------------------------------------------
-Here are [instructions](https://github.com/FDH2/UxPlay/files/8310294/nvdec.md) for building the (missing)  NVIDIA  nvdec (and nvenc) plugins in  gstreamer1.0-plugins-bad using the NVIDIA Video_Codec_SDK.   They are are not supplied by Linux distributions because proprietary NVIDIA hear files must be added to the source by the user in order that they can be built.
+Here are [instructions](https://github.com/FDH2/UxPlay/files/8310294/nvdec.md) for building the (missing)  NVIDIA  nvdec (and nvenc) plugins in  gstreamer1.0-plugins-bad using the NVIDIA Video_Codec_SDK.   They are are not supplied by Linux distributions because three proprietary NVIDIA header files must be added to the source by the user in order that they can be built.
 
 ---------------------------------------------------------------------------------------
 Here are [instructions](https://github.com/FDH2/UxPlay/wiki/Gstreamer-Video4Linux2-plugin-patches) for 
