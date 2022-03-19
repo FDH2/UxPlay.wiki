@@ -1,9 +1,7 @@
 # Installation of nvdec (and nvenc) plugins from gstreamer1.0-plugins-bad.
 
 
-The NVIDIA plugins require three proprietary-header files from NVIDIA to be copied into the gst-plugins-bad source in \
-order to be build.    Because fo this, they are not usually included in gstreamer1.0-plugins-bad packages, and the end\
- user must build them.
+The NVIDIA plugins require three proprietary-header files from NVIDIA to be copied into the gst-plugins-bad source in order to be built.    Because of this, they are not usually included in gstreamer1.0-plugins-bad packages, and end-users must build these plugins themselves.
 
 The CUDA packages from NVIDIA must first be installed, (check that /usr/local/cuda exists).
 
