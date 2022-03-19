@@ -1,0 +1,76 @@
+# Installation of nvdec (and nvenc) plugins from gstreamer1.0-plugins-bad.
+
+
+The NVIDIA plugins require three proprietary-header files from NVIDIA to be copied into the gst-plugins-bad source in \
+order to be build.    Because fo this, they are not usually included in gstreamer1.0-plugins-bad packages, and the end\
+ user must build them.
+
+The CUDA packages from NVIDIA must first be installed, (check that /usr/local/cuda exists).
+
+
+1.   Download the appropriate Video_Codec_SDK from NVIDIA.  It is free
+(of charge),  but "non-free" on the software sense: you
+have to register to access it, and promise to repect NVIDIA's
+ intellectual property.
+
+2.  These instructions are based on Video_Codec_SDK_11.1.5.  A version of this (and CUDA)  compatible with your NVIDIA\
+ graphics card shoudl be used, see
+the NVIDIA site for the [NVIDIA GPU Support Matrix](https://developer.nvidia.com/video-encode-and-decode-gpu-support-m\
+atrix-new).
+
+The header files needed are in Video_Codec_SDK_xx.x.x/Interface/: they are
+
+ * cuviddec.h, nvcuvid.h      (needed for nvdec plugin)
+ * nvEncodeAPI.h       (needed for nvenc plugin).
+
+
+## For GStreamer 1.18.x or earlier:
+
+See also [GStreamer's  buld instuctions](https://gitlab.freedesktop.org/gstreamer/gst-build/blob/master/README.md).
+
+First determine where the GStreamer plugins are installed on your system:
+
+```
+find / -name gstreamer-1.0
+```
+They will be in (path to)/gstreamer-1.0, where (path to) is something like /usr/lib  (it is /usr/lib64 on OpenSUSE15.3\
+).
+
+You should also  make sure pkg-config is installed:
+
+```
+which pkg-config
+```
+
+If you need to install it, the package for  may also be called pkgconf,
+or  pkgconfig (as on OpenSuse 15.3).
+
+0. _(install required packages)_ meson flex bison
+1. git clone https://gitlab.freedesktop.org/gstreamer/gst-build.git
+2. cd gst-build
+3. git checkout 1.16.3
+4. meson build
+5. cp _(path to)_/Video_Codec_SDK_11.1.5/Interface/*.h gst-plugins-bad/sys/nvdec
+6. meson build-bad  gst-plugins-bad
+7. cd build-bad
+8. ninja
+9. cd sys/nvdec
+10. strip libgstnvdec.so
+11. cp libgstnvdec.so  (path to)/gstreamer-1.0
+
+
+If step 7 fails because of missing wayland*.h files   (these are expected to be in /usr/include but could be installed\
+ elsewhere,
+as in /usr/include/wayland on OpenSUSE15.3), find them and copy them to
+gst-build/gst-plugins-bad/gst-libs/gst/wayland/.
+
+If you want to also build the nvenc plugin, repeat step 6 with "nvenc" replacing "nvdec" before proceding to step 7, a\
+nd similarly repeat steps 10-12.
+
+
+## For GStreamer 1.20.0 or later:
+
+Replace "gst-build" in steps 1-2 by "gstreamer".
+
+
+
