@@ -3,7 +3,7 @@
 
 The NVIDIA plugins require three proprietary-header files from NVIDIA to be copied into the gst-plugins-bad source in order to be built.    Because of this, they are not usually included in gstreamer1.0-plugins-bad packages, and end-users must build these plugins themselves.
 
-The CUDA packages from NVIDIA must first be installed, (check that /usr/local/cuda exists).
+The CUDA packages from NVIDIA must first be installed (after they are installed,  /usr/local/cuda will exist).
 
 
 1.   Download the appropriate Video_Codec_SDK from NVIDIA.  It is free
