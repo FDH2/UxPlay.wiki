@@ -9,9 +9,7 @@ The CUDA packages from NVIDIA must first be installed (after they are installed,
 1.   Download the appropriate Video_Codec_SDK from NVIDIA.  It is free
 (of charge),  but "non-free" in the free-software sense: you have to register to access it, and promise to respect NVIDIA's intellectual property.
 
-2.  These instructions are based on Video_Codec_SDK_11.1.5.  A version of this (and CUDA)  compatible with your NVIDIA\
- graphics card should be used, see
-the NVIDIA site for the [NVIDIA GPU Support Matrix](https://developer.nvidia.com/video-encode-and-decode-gpu-support-matrix-new).
+2.  These instructions are based on Video_Codec_SDK_11.1.5.  A version of this (and CUDA)  compatible with your NVIDIA graphics card should be used, see the NVIDIA site for the [NVIDIA GPU Support Matrix](https://developer.nvidia.com/video-encode-and-decode-gpu-support-matrix-new).
 
 The header files needed are in Video_Codec_SDK_xx.x.x/Interface/: they are
 
