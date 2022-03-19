@@ -48,7 +48,7 @@ or  pkgconfig (as on OpenSuse 15.3).
 8. ninja
 9. cd sys/nvdec
 10. strip libgstnvdec.so
-11. cp libgstnvdec.so  (path to)/gstreamer-1.0
+11. cp libgstnvdec.so  _(path to)_/gstreamer-1.0
 
 
 If step 7 fails because of missing wayland*.h files   (these are expected to be in /usr/include but could be installed elsewhere, as in /usr/include/wayland on OpenSUSE15.3), find them and copy them to
