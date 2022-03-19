@@ -54,7 +54,7 @@ or  pkgconfig (as on OpenSuse 15.3).
 If step 7 fails because of missing wayland*.h files   (these are expected to be in /usr/include but could be installed elsewhere, as in /usr/include/wayland on OpenSUSE15.3), find them and copy them to
 gst-build/gst-plugins-bad/gst-libs/gst/wayland/.
 
-If you want to also build the nvenc plugin, repeat step 6 with "nvenc" replacing "nvdec" before proceding to step 7, and similarly repeat steps 10-12.
+If you want to also build the nvenc plugin for encoding video, repeat step 6 with "nvenc" replacing "nvdec" before proceding to step 7, and similarly repeat steps 10-12.
 
 
 ## For GStreamer 1.20.0 or later:
