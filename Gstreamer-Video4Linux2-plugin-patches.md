@@ -91,7 +91,7 @@ To build for 1.20.1, you can use the 1_20_0 patch.
 3.    git checkout 1.18.5   
 4.    meson build
 5.    cd subprojects/gst-plugins-good
-6.    patch -p1 _(path to patch)_/v4l2_1_18_5_diff2.txt
+6.    patch -p1 < _(path to patch)_/v4l2_1_18_5_diff2.txt
 7.    meson build
 8.    cd build
 9.    ninja
