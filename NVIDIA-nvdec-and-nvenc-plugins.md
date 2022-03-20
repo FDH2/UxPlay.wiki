@@ -25,8 +25,8 @@ installed at runtime, which is likely to be the most recent update from NVIDIA, 
 ```
 find / -name gstreamer-1.0
 ```
-They will be in _(path to)_/gstreamer-1.0, 
-where _(path to)_ is something like /usr/lib  (it is /usr/lib64 on OpenSUSE15.3).
+   They will be in _(path to)_/gstreamer-1.0, 
+   where _(path to)_ is something like /usr/lib  (it is /usr/lib64 on OpenSUSE15.3).
 
 4. You should also  make sure pkg-config is installed:
 
@@ -34,11 +34,11 @@ where _(path to)_ is something like /usr/lib  (it is /usr/lib64 on OpenSUSE15.3)
 which pkg-config
 ```
 
-If you need to install it, the package that supplies it  may also be called pkgconf,
-or  pkgconfig (as in OpenSuse 15.3).
+   If you need to install it, the package that supplies it  may also be called pkgconf,
+   or  pkgconfig (as in OpenSuse 15.3).
 
 5. Also install the cuda driver development files in the version range cuda-6.5 to 
-cuda-10.1 (use cuda-driver-devel-10.1 on OpenSUSE-15.3);
+   cuda-10.1 (use cuda-driver-devel-10.1 on OpenSUSE-15.3);
 
 0. _(install required packages)_ meson flex bison 
 1. git clone https://gitlab.freedesktop.org/gstreamer/gst-build.git
