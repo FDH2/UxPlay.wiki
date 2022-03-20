@@ -36,8 +36,8 @@ which pkg-config
 If you need to install it, the package that supplies it  may also be called pkgconf,
 or  pkgconfig (as in OpenSuse 15.3).
 
-Also install the cuda-10.1 driver development files (cuda-driver-devel-10.1 on OpenSUSE-15.3;
-GStreamer-1.16.3 tests for cuda versions 6.5 to 10.1).
+Also install the cuda driver development files in the version range cuda-6.5 to 
+cuda-10.1 (use cuda-driver-devel-10.1 on OpenSUSE-15.3);
 The latest Video_Codec_SDK_11.1.5 is used below as the source of the NVIDIA header files
 
 0. _(install required packages)_ meson flex bison 
