@@ -1,7 +1,8 @@
 # Installation of nvdec (and nvenc) plugins from gstreamer1.0-plugins-bad, for GStreamer-1.16.x or earlier.
 
 Since GStreamer-1.18.0, the NVIDIA nvcodec plugins have been shipped with GStreamer, but
-before then, these NVIDIA plugins require three proprietary-header files from NVIDIA to be copied into the gst-plugins-bad source in order for the nvdec and nvenc plugins to be built.    Because of this, they were not included in binary distributions of gstreamer1.0-plugins-bad packages, and end-users had to build these plugins themselves.
+before then, the NVIDIA plugins were named nvdec and nvenc, and 
+require three proprietary-header files from NVIDIA to be copied into the gst-plugins-bad source in order to be built.    Because of this, they were not included in binary distributions of gstreamer1.0-plugins-bad packages, and end-users had to build these plugins themselves.
 
 If you are using GStreamer-1.16.3 or earlier (e.g. OpenSUSE-15.3) here is the build procedure:
 
