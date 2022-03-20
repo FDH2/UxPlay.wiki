@@ -6,7 +6,7 @@ require three proprietary-header files from NVIDIA to be copied into the gst-plu
 
 If you are using GStreamer-1.16.3 or earlier (e.g. OpenSUSE-15.3) here is the build procedure:
 
-The CUDA packages from NVIDIA must first be installed (after they are installed,  /usr/local/cuda will exist as a symbolic link pointing to the installation).   GStreamer-1.16.3  needs to find that  CUDA-10.1 or earlier is installed, in order to build (but will build against a more recent version of libcuda.so if that is also installed).
+The CUDA packages from NVIDIA must first be installed (after they are installed,  /usr/local/cuda will exist as a symbolic link pointing to the installation).   GStreamer-1.16.3  tests to see that that  CUDA-10.1 or earlier is installed, in order to build (but seems to build against a more recent version of libcuda.so if that is also installed; the example below used Video_Codec_SDK_11.5.1 and build against ).
 
 
 1.   Download the appropriate [NVIDIA Video_Codec_SDK](https://developer.nvidia.com/nvidia-video-codec-sdk/download) from NVIDIA.  It is free (of charge),  but "non-free" in the free-software sense: you have to register to access it, and agree to respect NVIDIA's intellectual property.
@@ -42,7 +42,7 @@ or  pkgconfig (as in OpenSuse 15.3).
 3. git checkout 1.16.3
 4. meson build
 5. cd gst-plugins-bad
-5. cp _(path to)_/Video_Codec_SDK_11.1.5/Interface/*.h sys/nvdec
+5. cp _(path to)_/Video_Codec_SDK_10*/Interface/*.h sys/nvdec
 6. meson build
 7. cd build
 8. ninja
