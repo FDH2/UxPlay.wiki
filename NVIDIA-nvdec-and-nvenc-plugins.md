@@ -20,14 +20,15 @@ The header files needed are in Video_Codec_SDK_xx.x.x/Interface/: they are
 
 
 
-First determine where the GStreamer plugins are installed on your system:
+3. determine where the GStreamer plugins are installed on your system:
 
 ```
 find / -name gstreamer-1.0
 ```
 They will be in _(path to)_/gstreamer-1.0, 
 where _(path to)_ is something like /usr/lib  (it is /usr/lib64 on OpenSUSE15.3).
-You should also  make sure pkg-config is installed:
+
+4. You should also  make sure pkg-config is installed:
 
 ```
 which pkg-config
@@ -36,7 +37,7 @@ which pkg-config
 If you need to install it, the package that supplies it  may also be called pkgconf,
 or  pkgconfig (as in OpenSuse 15.3).
 
-Also install the cuda driver development files in the version range cuda-6.5 to 
+5. Also install the cuda driver development files in the version range cuda-6.5 to 
 cuda-10.1 (use cuda-driver-devel-10.1 on OpenSUSE-15.3);
 The latest Video_Codec_SDK_11.1.5 is used below as the source of the NVIDIA header files
 
