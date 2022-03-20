@@ -56,7 +56,7 @@ which pkg-config
 
 
 If step 12 fails because of missing wayland*.h files   (these are expected to be in /usr/include but could be installed elsewhere, as in /usr/include/wayland on OpenSUSE15.3), find them and copy them to
-gst-build/gst-plugins-bad/gst-libs/gst/wayland/.
+gst-build/gst-plugins-bad/gst-libs/gst/wayland/.  Then remove build (`rm -rf build`) and repeat 12.  
 
 If you want to also build the nvenc plugin for encoding video, repeat step 11,with "nvenc" replacing "nvdec" before proceding to step 12, and similarly repeat steps 15-17.
 
