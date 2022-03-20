@@ -11,7 +11,7 @@ installed at runtime, which is likely to be the most recent update from NVIDIA, 
 
 1.   Download the appropriate [NVIDIA Video_Codec_SDK](https://developer.nvidia.com/nvidia-video-codec-sdk/download) from NVIDIA.  It is free      (of charge),  but "non-free" in the free-software sense: you have to register to access it, and agree to respect NVIDIA's intellectual property.
 
-2.  These instructions are based on Video_Codec_SDK_11.1.5, which requires CUDA  11.1 or later.  A version of the SDK (and CUDA)  compatible with your NVIDIA graphics card should be used: see the NVIDIA site for the [NVIDIA GPU Support Matrix](https://developer.nvidia.com/video-encode-and-decode-gpu-support-matrix-new).
+    These instructions are based on Video_Codec_SDK_11.1.5, which requires CUDA  11.1 or later.  A version of the SDK (and CUDA)  compatible with your NVIDIA graphics card should be used: see the NVIDIA site for the [NVIDIA GPU Support Matrix](https://developer.nvidia.com/video-encode-and-decode-gpu-support-matrix-new).
 
     The header files needed are in Video_Codec_SDK_xx.x.x/Interface/: they are
 
@@ -20,7 +20,7 @@ installed at runtime, which is likely to be the most recent update from NVIDIA, 
 
 
 
-3. determine where the GStreamer plugins are installed on your system:
+2. determine where the GStreamer plugins are installed on your system:
 
 ```
 find / -name gstreamer-1.0
@@ -28,7 +28,7 @@ find / -name gstreamer-1.0
    They will be in _(path to)_/gstreamer-1.0, 
    where _(path to)_ is something like /usr/lib  (it is /usr/lib64 on OpenSUSE15.3).
 
-4. You should also  make sure pkg-config is installed:
+3. You should also  make sure pkg-config is installed:
 
 ```
 which pkg-config
@@ -37,7 +37,7 @@ which pkg-config
    If you need to install it, the package that supplies it  may also be called pkgconf,
    or  pkgconfig (as in OpenSuse 15.3).
 
-5. Also install the cuda driver development files in the version range cuda-6.5 to 
+4. Also install the cuda driver development files in the version range cuda-6.5 to 
    cuda-10.1 (use cuda-driver-devel-10.1 on OpenSUSE-15.3);
 
 0. _(install required packages)_ meson flex bison 
