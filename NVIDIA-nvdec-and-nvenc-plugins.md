@@ -18,7 +18,7 @@ The header files needed are in Video_Codec_SDK_xx.x.x/Interface/: they are
 
 ## For GStreamer 1.18.x or earlier:
 
-See also [GStreamer's  buld instuctions](https://gitlab.freedesktop.org/gstreamer/gst-build/blob/master/README.md).
+See also GStreamer's gst-build [build instructions](https://gitlab.freedesktop.org/gstreamer/gst-build/blob/master/README.md).
 
 First determine where the GStreamer plugins are installed on your system:
 
