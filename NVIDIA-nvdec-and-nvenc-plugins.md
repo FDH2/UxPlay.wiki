@@ -33,7 +33,7 @@ You should also  make sure pkg-config is installed:
 which pkg-config
 ```
 
-If you need to install it, the package for  may also be called pkgconf,
+If you need to install it, the package that supplies it  may also be called pkgconf,
 or  pkgconfig (as on OpenSuse 15.3).
 
 0. _(install required packages)_ meson flex bison
