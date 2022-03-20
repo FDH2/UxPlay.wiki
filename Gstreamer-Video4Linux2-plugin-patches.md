@@ -60,7 +60,7 @@ Build is same as above, except replace 1.18.4 with 1.18.5, 1_18_4 with 1_18_5 .
 
 The source can be taken from the Official GStreamer site.
 
-Download the patch [v4l2_1_20_0_diff2.txt](https://github.com/FDH2/UxPlay/files/8259865/v4l2_1_20_0_diff2.txt)
+Download the patch [v4l2_1_20_0_diff2.txt](https://github.com/FDH2/UxPlay/files/8310588/v4l2_1_20_0_diff2.txt)
 
 On Manjaro, (install package) = pacman -S
 
@@ -68,14 +68,13 @@ On Manjaro, (install package) = pacman -S
 1.    git clone https://gitlab.freedesktop.org/gstreamer/gstreamer.git
 2.    cd gstreamer
 3.    git checkout 1.20.0    
-4.    meson build
-5.    cd subprojects/gst-plugins-good
-6.    patch -p1 < (path to the patch)/v4l2_1_20_0_diff2.txt
-7.    meson build
-8.    cd build
-9.    ninja
-10.    cd sys/v4l2
-11.    strip libgstvideo4linux.so
+4.    cd subprojects/gst-plugins-good
+5.    patch -p1 < (path to the patch)/v4l2_1_20_0_diff2.txt
+6.    meson build
+7.    cd build
+8.    ninja
+9.    cd sys/v4l2
+10.    strip libgstvideo4linux.so
 
 Install libgstvideo4linux.so as for Raspberry Pi OS (above). On Manjaro, (location) = /usr/lib/.
 
