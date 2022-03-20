@@ -15,8 +15,8 @@ installed at runtime, which is likely to be the most recent update from NVIDIA, 
 
     The header files needed are in Video_Codec_SDK_xx.x.x/Interface/: they are
 
-    * cuviddec.h, nvcuvid.h      (needed for nvdec plugin)
-    * nvEncodeAPI.h       (needed for nvenc plugin).
+ * cuviddec.h, nvcuvid.h      (needed for nvdec plugin)
+ * nvEncodeAPI.h       (needed for nvenc plugin).
 
 
 
