@@ -34,7 +34,7 @@ which pkg-config
 ```
 
 If you need to install it, the package that supplies it  may also be called pkgconf,
-or  pkgconfig (as on OpenSuse 15.3).
+or  pkgconfig (as in OpenSuse 15.3).
 
 0. _(install required packages)_ meson flex bison
 1. git clone https://gitlab.freedesktop.org/gstreamer/gst-build.git
