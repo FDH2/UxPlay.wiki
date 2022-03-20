@@ -34,8 +34,8 @@ find / -name gstreamer-1.0
 which pkg-config
 ```
 
-   If you need to install it, the package that supplies it  may also be called pkgconf,
-   or  pkgconfig (as in OpenSuse 15.3).
+    If you need to install it, the package that supplies it  may also be called pkgconf,
+    or  pkgconfig (as in OpenSuse 15.3).
 
 5. Also install the cuda driver development files in the version range cuda-6.5 to 
    cuda-10.1 (use cuda-driver-devel-10.1 on OpenSUSE-15.3);
