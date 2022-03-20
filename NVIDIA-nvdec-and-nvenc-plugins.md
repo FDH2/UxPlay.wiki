@@ -39,7 +39,6 @@ or  pkgconfig (as in OpenSuse 15.3).
 
 5. Also install the cuda driver development files in the version range cuda-6.5 to 
 cuda-10.1 (use cuda-driver-devel-10.1 on OpenSUSE-15.3);
-The latest Video_Codec_SDK_11.1.5 is used below as the source of the NVIDIA header files
 
 0. _(install required packages)_ meson flex bison 
 1. git clone https://gitlab.freedesktop.org/gstreamer/gst-build.git
