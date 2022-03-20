@@ -58,18 +58,21 @@ Build is same as above, except replace 1.18.4 with 1.18.5, 1_18_4 with 1_18_5 .
 
 ## Non-Debian systems (e.g., Manjaro-Arm 64bit Linux for RPi 4, with GStreamer-1.20.0)
 
-The source can be taken from the Official GStreamer site.
+First make sure build tools such as git, gcc, cmake, patch and  pkg-config  are installed
+(packages for pkg-config can also have names  like "pkgconfig" or "pkgconf").
+
+The GStreamer source will be taken from the Official GStreamer site.
 
 Download the patch [v4l2_1_20_0_diff2.txt](https://github.com/FDH2/UxPlay/files/8310588/v4l2_1_20_0_diff2.txt)
 
-On Manjaro, (install package) = pacman -S
+On Manjaro, _(install package)_ = pacman -S
 
-0.    (install package) meson ninja flex bison pkgconf cmake git gcc
+0.    _(install package)_ meson flex bison 
 1.    git clone https://gitlab.freedesktop.org/gstreamer/gstreamer.git
 2.    cd gstreamer
 3.    git checkout 1.20.0    
 4.    cd subprojects/gst-plugins-good
-5.    patch -p1 < (path to the patch)/v4l2_1_20_0_diff2.txt
+5.    patch -p1 < _(path to the patch)_/v4l2_1_20_0_diff2.txt
 6.    meson build
 7.    cd build
 8.    ninja
@@ -80,12 +83,19 @@ Install libgstvideo4linux.so as for Raspberry Pi OS (above). On Manjaro, (locati
 
 To build for 1.20.1, you can use the 1_20_0 patch.  On other systems, the build tool ninja may come packaged with meson, or as a separate package. pkgconf might be called pkgconfig or pkg-config.
 
-## To build 1.18.x , e.g. x=4, from gitlab.freedesktop.org source:
+## To build 1.18.x , e.g. x=5, from gitlab.freedesktop.org source:
 
+0.    _(install package)_ meson flex bison
 1.    git clone https://gitlab.freedesktop.org/gstreamer/gst-build.git
 2.    cd gst-build
-3.    git checkout 1.18.4   
+3.    git checkout 1.18.5   
 4.    meson build
-5.    patch -p1 < (path to the patch)/v4l2_1_18_4_diff2.txt
-6.    _(rest is same as for 1.20.0)_
+5.    cd subprojects/gst-plugins-good
+6.    patch -p1 _(path to patch)_/v4l2_1_18_5_diff2.txt
+7.    meson build
+8.    cd build
+9.    ninja
+10.    cd sys/v4l2
+11.    strip libgstv4l2videodec.so
+
 
