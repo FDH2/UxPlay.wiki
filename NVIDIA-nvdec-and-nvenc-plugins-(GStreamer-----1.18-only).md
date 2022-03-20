@@ -40,9 +40,10 @@ or  pkgconfig (as in OpenSuse 15.3).
 2. cd gst-build
 3. git checkout 1.16.3
 4. meson build
-5. cp _(path to)_/Video_Codec_SDK_11.1.5/Interface/*.h gst-plugins-bad/sys/nvdec
-6. meson build-bad  gst-plugins-bad
-7. cd build-bad
+5. cd gst-plugins-bad
+5. cp _(path to)_/Video_Codec_SDK_11.1.5/Interface/*.h sys/nvdec
+6. meson build
+7. cd build
 8. ninja
 9. cd sys/nvdec
 10. strip libgstnvdec.so
