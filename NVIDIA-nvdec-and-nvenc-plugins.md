@@ -6,7 +6,16 @@ require three proprietary-header files from NVIDIA to be copied into the gst-plu
 
 If you are using GStreamer-1.16.3 or earlier (e.g. OpenSUSE-15.3) here is the build procedure:
 
-The CUDA packages from NVIDIA must first be installed (after they are installed,  /usr/local/cuda will exist as a symbolic link pointing to the installation).   GStreamer-1.16.3  tests to see that that  CUDA-10.1 or earlier is installed, in order to build (but seems to build against a more recent version of libcuda.so if that is also installed; the example below used Video_Codec_SDK_11.5.1 and build against ).
+GStreamer-1.16.3  tests to see that that development files from CUDA-10.1 or earlier are installed, in order to build (it builds against a "stub" (dummy) version of libcuda.so in /usr/local/cuda-10.1/targets/x86_64-linux/lib/stubs/); on OpenSUSE-15.3, this required that the package cuda-driver-dev-10.1 was installed.     This allows the plugin to be build without have the real libcuda.do installed at build time, and allows the plugin to run with the version of libcuda.so that is actually 
+installed at runtime, which is likely to be the most recent update from NVIDIA, with CUDA > 10.1, such as CUDA-11.6. 
+
+
+
+
+in /usr/local/cuda-10.x/targets/x86_64-linux/lib/stubs/libcuda.so), but the plugin will use later versions of libcuda.so that 
+
+
+against a more recent version of libcuda.so if that is also installed; the example below used Video_Codec_SDK_11.5.1 and build against ).
 
 
 1.   Download the appropriate [NVIDIA Video_Codec_SDK](https://developer.nvidia.com/nvidia-video-codec-sdk/download) from NVIDIA.  It is free (of charge),  but "non-free" in the free-software sense: you have to register to access it, and agree to respect NVIDIA's intellectual property.
@@ -36,13 +45,16 @@ which pkg-config
 If you need to install it, the package that supplies it  may also be called pkgconf,
 or  pkgconfig (as in OpenSuse 15.3).
 
-0. _(install required packages)_ meson flex bison
+Also install the cuda-10.1 driver development files (cuda-driver-devel-10.1 on OpenSUSE-15.3).
+The latest Video_Codec_SDK_11.1.5 is used below as the source of the NVIDIA header files
+
+0. _(install required packages)_ meson flex bison 
 1. git clone https://gitlab.freedesktop.org/gstreamer/gst-build.git
 2. cd gst-build
 3. git checkout 1.16.3
 4. meson build
 5. cd gst-plugins-bad
-5. cp _(path to)_/Video_Codec_SDK_10*/Interface/*.h sys/nvdec
+5. cp _(path to)_/Video_Codec_SDK_11.1.5/Interface/*.h sys/nvdec
 6. meson build
 7. cd build
 8. ninja
