@@ -18,7 +18,6 @@ The header files needed are in Video_Codec_SDK_xx.x.x/Interface/: they are
  * nvEncodeAPI.h       (needed for nvenc plugin).
 
 
-## For GStreamer 1.18.x or earlier:
 
 See also GStreamer's gst-build [build instructions](https://gitlab.freedesktop.org/gstreamer/gst-build/blob/master/README.md).
 
@@ -56,11 +55,6 @@ If step 7 fails because of missing wayland*.h files   (these are expected to be 
 gst-build/gst-plugins-bad/gst-libs/gst/wayland/.
 
 If you want to also build the nvenc plugin for encoding video, repeat step 6 with "nvenc" replacing "nvdec" before proceding to step 7, and similarly repeat steps 10-12.
-
-
-## For GStreamer 1.20.0 or later:
-
-Replace "gst-build" in steps 1-2 by "gstreamer".
 
 
 
