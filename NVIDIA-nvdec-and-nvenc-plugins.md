@@ -40,22 +40,22 @@ which pkg-config
 4. Also install the cuda driver development files in the version range cuda-6.5 to 
    cuda-10.1 (use cuda-driver-devel-10.1 on OpenSUSE-15.3);
 
-4. _(install required packages)_ meson flex bison 
-5. git clone https://gitlab.freedesktop.org/gstreamer/gst-build.git
-6. cd gst-build
-7. git checkout 1.16.3
-8. meson build
-9. cd gst-plugins-bad
-10. cp _(path to)_/Video_Codec_SDK_11.1.5/Interface/*.h sys/nvdec
-11. meson build
-12. cd build
-13. ninja
-14. cd sys/nvdec
-15. strip libgstnvdec.so
-16. cp libgstnvdec.so  _(path to)_/gstreamer-1.0
+5. _(install required packages)_ meson flex bison 
+6. git clone https://gitlab.freedesktop.org/gstreamer/gst-build.git
+7. cd gst-build
+8. git checkout 1.16.3
+9. meson build
+10. cd gst-plugins-bad
+11. cp _(path to)_/Video_Codec_SDK_11.1.5/Interface/*.h sys/nvdec
+12. meson build
+13. cd build
+14. ninja
+15. cd sys/nvdec
+16. strip libgstnvdec.so
+17. cp libgstnvdec.so  _(path to)_/gstreamer-1.0
 
 
-If step 11 fails because of missing wayland*.h files   (these are expected to be in /usr/include but could be installed elsewhere, as in /usr/include/wayland on OpenSUSE15.3), find them and copy them to
+If step 12 fails because of missing wayland*.h files   (these are expected to be in /usr/include but could be installed elsewhere, as in /usr/include/wayland on OpenSUSE15.3), find them and copy them to
 gst-build/gst-plugins-bad/gst-libs/gst/wayland/.
 
 If you want to also build the nvenc plugin for encoding video, repeat step 6 with "nvenc" replacing "nvdec" before proceding to step 7, and similarly repeat steps 10-12.
