@@ -69,8 +69,9 @@ On Manjaro, (install package) = pacman -S
 2.    cd gstreamer
 3.    git checkout 1.20.0    
 4.    meson build
-5.    patch -p1 < (path to the patch)/v4l2_1_20_0_diff2.txt
-6.    cd build
+5.    cd subprojects/gst-plugins-good
+6.    patch -p1 < (path to the patch)/v4l2_1_20_0_diff2.txt
+
 7.    ninja
 8.    cd subprojects/gst-plugins-good/sys/v4l2
 9.    strip libgstvideo4linux.so
