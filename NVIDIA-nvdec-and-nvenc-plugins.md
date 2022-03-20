@@ -13,7 +13,7 @@ installed at runtime, which is likely to be the most recent update from NVIDIA, 
 
   These instructions are based on Video_Codec_SDK_11.1.5, which requires CUDA  11.1 or later.  A version of the SDK (and CUDA)  compatible  with your NVIDIA graphics card should be used: see the NVIDIA site for the [NVIDIA GPU Support Matrix](https://developer.nvidia.com/video-encode-and-decode-gpu-support-matrix-new).
 
-    The header files needed are in Video_Codec_SDK_xx.x.x/Interface/: they are
+  The header files needed are in Video_Codec_SDK_xx.x.x/Interface/: they are
 
  * cuviddec.h, nvcuvid.h      (needed for nvdec plugin)
  * nvEncodeAPI.h       (needed for nvenc plugin).
