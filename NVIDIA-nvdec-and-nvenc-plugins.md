@@ -10,7 +10,7 @@ These files
 
 are now released with a free -software license, and are now included with the gst-plugins-bad-1.16.x source code in 
 gst-build/subprojects/gst-plugins-bad/sys/nvdec/ and gst-build/subprojects/gst-plugins-bad/sys/nvenc./.
-You can find them there if you need to add them to these directories when building the plugins for older releases of GStreamer.
+You can find them there in the 1.16.x release if you need to add them to these directories when building the plugins for older releases of GStreamer.
 
 
 Because of this  history, users of GStreamer-1.16.3 and earlier must build these plugins themselves.
