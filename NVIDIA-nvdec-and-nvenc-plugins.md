@@ -15,7 +15,7 @@ You can find them there if you need to add them to these directories when buildi
 
 Because of this  history, users of GStreamer-1.16.3 and earlier must build these plugins themselves.
 Here is the build procedure for 1.16.3; it may be more complicated for earlier versions.
-OpenSUSE-15.3 or Ubuntu-16.04LTS are examples of current distributions still using v 1.16.3.
+OpenSUSE-15.3 (1.16.3) or Ubuntu-16.04LTS (1.16.2) are examples of current distributions still using v 1.16.x.
 
 2. determine where the GStreamer plugins are installed on your system:
 
@@ -23,7 +23,7 @@ OpenSUSE-15.3 or Ubuntu-16.04LTS are examples of current distributions still usi
 find / -name gstreamer-1.0
 ```
    They will be in _(path to)_/gstreamer-1.0, 
-   where _(path to)_ is something like /usr/lib  (it is /usr/lib64 on OpenSUSE15.3).
+   where _(path to)_ is something like /usr/lib  (it is /usr/lib64 on OpenSUSE, /usr/lib/x86_64-gnu-linux on Debian/Ubuntu, etc.)
 
 3. You should also  make sure pkg-config is installed:
 
@@ -34,8 +34,16 @@ which pkg-config
    If you need to install it, the package that supplies it  may also be called pkgconf,
    or  pkgconfig (as in OpenSuse 15.3).
 
-4. Install NVIDIA's CUDA packages  GStreamer-1.16.3 requires a CUDA version in the range 6.6 to 10.1 (Install CUDA-10.1).
-    The GStreamer build process  checks to see a CUDA with a version in this range is installed.
+4. Install NVIDIA's CUDA packages  GStreamer-1.16.x requires a CUDA version in the range 6.6 to 10.1 (Install CUDA-10.1).
+    The GStreamer build process  checks to see a CUDA with a version in this range is installed, using pkgconfig.
+
+*  if the CUDA pkgconfig files (cuda-10.1.pc, cudart-10.1.pc) are missing (as in a number of distributions. e.g. see [here](https://bugs.archlinux.org/task/63134, where links to download the missing files are given), 
+GStreamer will not find CUDA: this seems to be the case in Ubuntu-20.04LTS, where placing the these files in the
+pkgconfig directory  /usr/lib/x86_64-linux-gnu/pkgconfig solve d the problem.
+
+
+
+
 
 5. _(install required packages)_ meson flex bison 
 6. git clone https://gitlab.freedesktop.org/gstreamer/gst-build.git
