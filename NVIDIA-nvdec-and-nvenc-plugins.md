@@ -59,7 +59,7 @@ If step 9 fails because CUDA is not found,  check that a required version is ins
 If step 9 fails because of missing wayland*.h files   (these are expected to be in /usr/include but could be installed elsewhere, as in /usr/include/wayland on OpenSUSE15.3) , repeat step 8, with `-Dwayland=disabled`. Alternatively,
  find the wayland include files  and copy them to either /usr/include, or gst-build/gst-plugins-bad/gst-libs/gst/wayland/.  Then continue.  
 
-If you want to also build the nvenc plugin for encoding video,also add `-Dnvenc=enabled` at step 13, and repeat steps 15-17 with "nvenc" replacing "nvdec".
+If you want to also build the nvenc plugin for encoding video,also add `-Dnvenc=enabled` at step 8, and repeat steps 15-17 with "nvenc" replacing "nvdec".
 
-For GStreamer-1.14 and earlier, the -D option at step 13 is not valid, and the maximum required version of CUDA is lower; you also need to obtain cuviddec.h and nvcuvid.h from GStreamer-1.16 or later and copy them into gst-build/subprojects/gst-plugins-bad/sys/nvdec/ (also copy nvEncodeAPI.h into gst-build/subprojects/gst-plugins-bad/sys/nvenc/ if you wish to build nvenc); this needs to be done after step 5.
+For GStreamer-1.14 and earlier, the -D option at step 8 is not valid, and the maximum required version of CUDA is lower; you also need to obtain cuviddec.h and nvcuvid.h from GStreamer-1.16 or later and copy them into gst-build/subprojects/gst-plugins-bad/sys/nvdec/ (also copy nvEncodeAPI.h into gst-build/subprojects/gst-plugins-bad/sys/nvenc/ if you wish to build nvenc); this needs to be done after step 5.
 
