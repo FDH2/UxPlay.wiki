@@ -17,53 +17,48 @@ Because of this  history, users of GStreamer-1.16.3 and earlier must build these
 Here is the build procedure for 1.16.x; it may be more complicated for earlier versions.
 OpenSUSE-15.3 (1.16.3) or Ubuntu-16.04LTS (1.16.2) are examples of current distributions still using v 1.16.x.
 
-2. determine where the GStreamer plugins are installed on your system:
+First determine where the GStreamer plugins are installed on your system:
 
 ```
 find / -name gstreamer-1.0
 ```
-   They will be in _(path to)_/gstreamer-1.0, 
-   where _(path to)_ is something like /usr/lib  (it is /usr/lib64 on OpenSUSE, /usr/lib/x86_64-gnu-linux on Debian/Ubuntu, etc.)
+They will be in _(path to)_/gstreamer-1.0, 
+where _(path to)_ is something like /usr/lib  (it is /usr/lib64 on OpenSUSE, /usr/lib/x86_64-gnu-linux on Debian/Ubuntu, etc.)
 
-3. You should also  make sure pkg-config is installed:
+You should also  make sure pkg-config is installed:
 
 ```
 which pkg-config
 ```
 
-   If you need to install it, the package that supplies it  may also be called pkgconf,
-   or  pkgconfig (as in OpenSuse 15.3).
+If you need to install it, the package that supplies it  may also be called pkgconf,
+or  pkgconfig (as in OpenSuse 15.3).
 
-4. Install NVIDIA's CUDA packages  GStreamer-1.16.x requires a CUDA version 10.1 or earlier (Install CUDA-10.1).
-    The GStreamer build process  checks to see a CUDA with a version in this range is installed, using pkgconfig.
+Next Install NVIDIA's CUDA packages  GStreamer-1.16.x requires a CUDA version 10.1 or earlier (Install CUDA-10.1). The GStreamer build process  checks to see a CUDA with a version in this range is installed, using pkgconfig.
 
 *  if the CUDA pkgconfig files (cuda-10.1.pc, cudart-10.1.pc) are missing (as in a number of distributions. e.g. see [here](https://bugs.archlinux.org/task/63134), where links to download the missing files are given), GStreamer will not find CUDA: this seems to be the case in Ubuntu-20.04LTS, where downloading and placing these files in the pkgconfig directory  /usr/lib/x86_64-linux-gnu/pkgconfig solves the problem.
 
 
+The GStreamer build process with _(version)_ = 1.16.2 or 1.16.3, etc., is:
+1. _(install required packages)_ meson flex bison 
+2. git clone https://gitlab.freedesktop.org/gstreamer/gst-build.git
+3. cd gst-build
+4. git checkout _(version)_
+5. meson build
+6. cd gst-plugins-bad
+7. meson build
+8. meson configure build -Dnvdec=enabled
+9. cd build
+10. ninja
+11. cd sys/nvdec
+12. strip libgstnvdec.so
+13. cp libgstnvdec.so  _(path to)_/gstreamer-1.0
 
 
+If step 9 fails because of missing wayland*.h files   (these are expected to be in /usr/include but could be installed elsewhere, as in /usr/include/wayland on OpenSUSE15.3) , repeat step 8, with `-Dwayland=disabled`. Alternatively,
+ find the wayland include files  and copy them to either /usr/include, or gst-build/gst-plugins-bad/gst-libs/gst/wayland/.  Then continue.  
 
-5. _(install required packages)_ meson flex bison 
-6. git clone https://gitlab.freedesktop.org/gstreamer/gst-build.git
-7. cd gst-build11. cp _(path to)_/Video_Codec_SDK_11.1.5/Interface/*.h sys/nvdec
-8. git checkout 1.16.3
-9. meson build
-10. cd gst-plugins-bad
-12. meson build
-13. meson configure build -Dnvdec=enabled
-14. cd build
-15. ninja
-15. cd sys/nvdec
-16. strip libgstnvdec.so
-17. cp libgstnvdec.so  _(path to)_/gstreamer-1.0
+If you want to also build the nvenc plugin for encoding video,also add `-Dnvenc=enabled` at step 13, and repeat steps 15-17 with "nvenc" replacing "nvdec".
 
-
-If step 14 fails because of missing wayland*.h files   (these are expected to be in /usr/include but could be installed elsewhere, as in /usr/include/wayland on OpenSUSE15.3) , repeat step 13, but with `-Dwayland=disabled`. Altenatively,
- find the wayland include files  and copy them to either /usr/include, or 
-gst-build/gst-plugins-bad/gst-libs/gst/wayland/.  Then continue.  
-
-If you want to also build the nvenc plugin for encoding video,also add '-Dnvenc==enabled` at step 13, and repeat steps 15-17 with
-,with "nvenc" replacing "nvdec".
-
-For GStreamer-1.14 and earlier, the -D option at step 13 is not valid, and the maximum required version of CUDA is lower; you also need to obtain cuviddec.h and nvcuvid.h from GStreamer-1.16 or later and copy them into gst-build/subprojects/gst-plugins-bad/sys/nvdec/ (also copy nvEncodeAPI.h into gst-build/subprojects/gst-plugins-bad/sys/nvenc/ if you wish to build nvenc).
+For GStreamer-1.14 and earlier, the -D option at step 13 is not valid, and the maximum required version of CUDA is lower; you also need to obtain cuviddec.h and nvcuvid.h from GStreamer-1.16 or later and copy them into gst-build/subprojects/gst-plugins-bad/sys/nvdec/ (also copy nvEncodeAPI.h into gst-build/subprojects/gst-plugins-bad/sys/nvenc/ if you wish to build nvenc); this needs to be done after step 5..
 
