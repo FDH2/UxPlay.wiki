@@ -34,12 +34,10 @@ which pkg-config
    If you need to install it, the package that supplies it  may also be called pkgconf,
    or  pkgconfig (as in OpenSuse 15.3).
 
-4. Install NVIDIA's CUDA packages  GStreamer-1.16.x requires a CUDA version in the range 6.6 to 10.1 (Install CUDA-10.1).
+4. Install NVIDIA's CUDA packages  GStreamer-1.16.x requires a CUDA version 10.1 or earlier (Install CUDA-10.1).
     The GStreamer build process  checks to see a CUDA with a version in this range is installed, using pkgconfig.
 
-*  if the CUDA pkgconfig files (cuda-10.1.pc, cudart-10.1.pc) are missing (as in a number of distributions. e.g. see [here](https://bugs.archlinux.org/task/63134, where links to download the missing files are given), 
-GStreamer will not find CUDA: this seems to be the case in Ubuntu-20.04LTS, where placing the these files in the
-pkgconfig directory  /usr/lib/x86_64-linux-gnu/pkgconfig solve d the problem.
+*  if the CUDA pkgconfig files (cuda-10.1.pc, cudart-10.1.pc) are missing (as in a number of distributions. e.g. see [here](https://bugs.archlinux.org/task/63134), where links to download the missing files are given), GStreamer will not find CUDA: this seems to be the case in Ubuntu-20.04LTS, where placing the these files in the pkgconfig directory  /usr/lib/x86_64-linux-gnu/pkgconfig solve d the problem.
 
 
 
