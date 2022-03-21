@@ -54,7 +54,7 @@ The GStreamer build process with _(version)_ = 1.16.2 or 1.16.3, etc., is:
 12. strip libgstnvdec.so
 13. cp libgstnvdec.so  _(path to)_/gstreamer-1.0
 
-If step 10 fails because CUDA is not found,  check that a required version is installed; also check that the pkgconfig files for CUDA are not missing (see earlier).
+If step 8 fails because CUDA is not found,  check that a required version is installed; also check that the pkgconfig files for CUDA are not missing (see earlier).
  
 If step 10 fails because of missing wayland*.h files   (these are expected to be in /usr/include but could be installed elsewhere, as in /usr/include/wayland on OpenSUSE15.3) , repeat step 8, with `-Dwayland=disabled`. Alternatively,
  find the wayland include files  and copy them to either /usr/include, or gst-build/gst-plugins-bad/gst-libs/gst/wayland/.  Then continue.  
