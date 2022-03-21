@@ -2,22 +2,19 @@
 
 Since GStreamer-1.18.0, the NVIDIA nvcodec plugins have been shipped with GStreamer, but
 before then, the NVIDIA plugins were named nvdec and nvenc, and 
-require three proprietary-header files from NVIDIA to be copied into the gst-plugins-bad source in order to be built.    Because of this, they were not included in binary distributions of gstreamer1.0-plugins-bad packages, and end-users had to build these plugins themselves.
-
-If you are using GStreamer-1.16.3 or earlier (e.g. OpenSUSE-15.3) here is the build procedure:
-
-GStreamer-1.16.3  tests to see that that development files from CUDA-10.1 or earlier are installed, in order to build (it builds against a "stub" (dummy) version of NVIDIA's CUDA library libcuda.so in /usr/local/cuda-10.1/targets/x86_64-linux/lib/stubs/); on OpenSUSE-15.3, this required that the package cuda-driver-dev-10.1 was installed.     This allows the plugin to be build without having the real libcuda.so installed at build time.   The plugin can later work with whatever version of libcuda.so is actually 
-installed at runtime, which is likely to be the most recent update from NVIDIA, with CUDA > 10.1, such as CUDA-11.6.1. 
-
-1.   Download the appropriate [NVIDIA Video_Codec_SDK](https://developer.nvidia.com/nvidia-video-codec-sdk/download) from NVIDIA.  It is free      (of charge),  but "non-free" in the free-software sense: you have to register to access it, and agree to respect NVIDIA's intellectual property.
-
-  These instructions are based on Video_Codec_SDK_11.1.5, which requires CUDA  11.1 or later.  A version of the SDK (and CUDA)  compatible  with your NVIDIA graphics card should be used: see the NVIDIA site for the [NVIDIA GPU Support Matrix](https://developer.nvidia.com/video-encode-and-decode-gpu-support-matrix-new).
-
-  The header files needed are in Video_Codec_SDK_xx.x.x/Interface/: they are
+required three proprietary-header files from NVIDIA to be copied into the gst-plugins-bad source in order to be built.  
+These files
 
  * cuviddec.h, nvcuvid.h      (needed for nvdec plugin)
  * nvEncodeAPI.h       (needed for nvenc plugin).
 
+are now released with a free -software license, and now included with the gst-plugins-bad-1.16.3 source code in 
+gst-build/subprojects/gst-plugins-bad/sys/nvdec/ and gst-build/subprojects/gst-plugins-bad/sys/nvenc./.
+You can find them there if you need to add them to these directories when building the plugins for older releases of GStreamer.
+
+
+Because of this  history, users of GStreamer-1.16.3 and earlier must build these plugins themselves.
+Here is the build procedure for 1.16.3; it may be more complicated for earlier versions.
 
 
 2. determine where the GStreamer plugins are installed on your system:
@@ -37,28 +34,29 @@ which pkg-config
    If you need to install it, the package that supplies it  may also be called pkgconf,
    or  pkgconfig (as in OpenSuse 15.3).
 
-4. Also install the cuda driver development files in the version range cuda-6.5 to 
-   cuda-10.1 (use cuda-driver-devel-10.1 on OpenSUSE-15.3);
+4. Install NVIDIA's CUDA packages  GStreamer-1.16.3 requires a CUDA version in the range 6.6 to 10.1 (Install CUDA-10.1).
+    The GStreamer build process  checks to see a CUDA with a version in this range is installed.
 
 5. _(install required packages)_ meson flex bison 
 6. git clone https://gitlab.freedesktop.org/gstreamer/gst-build.git
-7. cd gst-build
+7. cd gst-build11. cp _(path to)_/Video_Codec_SDK_11.1.5/Interface/*.h sys/nvdec
 8. git checkout 1.16.3
 9. meson build
 10. cd gst-plugins-bad
-11. cp _(path to)_/Video_Codec_SDK_11.1.5/Interface/*.h sys/nvdec
 12. meson build
-13. cd build
-14. ninja
+13. meson configure build -Dnvdec=enabled
+14. cd build
+15. ninja
 15. cd sys/nvdec
 16. strip libgstnvdec.so
 17. cp libgstnvdec.so  _(path to)_/gstreamer-1.0
 
 
-If step 12 fails because of missing wayland*.h files   (these are expected to be in /usr/include but could be installed elsewhere, as in /usr/include/wayland on OpenSUSE15.3), find them and copy them to
-gst-build/gst-plugins-bad/gst-libs/gst/wayland/.  Then remove build (`rm -rf build`) and repeat 12.  
+If step 14 fails because of missing wayland*.h files   (these are expected to be in /usr/include but could be installed elsewhere, as in /usr/include/wayland on OpenSUSE15.3) , repeat step 13, but with `-Dwayland=disabled`. Altenatively,
+ find the wayland incude files  and copy them to either /usr/include, or 
+gst-build/gst-plugins-bad/gst-libs/gst/wayland/.  Then continue.  
 
-If you want to also build the nvenc plugin for encoding video, repeat step 11,with "nvenc" replacing "nvdec" before proceding to step 12, and similarly repeat steps 15-17.
+If you want to also build the nvenc plugin for encoding video, repeat step 13,with "nvenc" replacing "nvdec" before proceding to step 14, and similarly repeat steps 15-17.
 
-
+For GStreamer-1.14 and earlier, the -D option at step 13 is not valid, and the maximum required version of CUDA is lower; you also need to obtain cuviddec.h and nvcuvid.h from GStreamer-1.16 or later and copy them into gst-build/subprojects/gst-plugins-bad/sys/nvdec/.
 
