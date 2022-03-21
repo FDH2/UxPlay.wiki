@@ -31,8 +31,8 @@ You should also  make sure pkg-config is installed:
 which pkg-config
 ```
 
-If you need to install it, the package that supplies it  may also be called pkgconf,
-or  pkgconfig (as in OpenSuse 15.3).
+If you need to install it, the package that supplies it  may be called pkgconf,
+or  pkgconfig.
 
 Next Install NVIDIA's CUDA packages.  GStreamer-1.16.x requires a CUDA version 10.1 or earlier (Install CUDA-10.1). The GStreamer build process  checks to see if CUDA with a version in this range is installed, using pkgconfig.
 
