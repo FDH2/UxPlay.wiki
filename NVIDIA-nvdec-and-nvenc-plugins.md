@@ -15,7 +15,7 @@ You can find them there if you need to add them to these directories when buildi
 
 Because of this  history, users of GStreamer-1.16.3 and earlier must build these plugins themselves.
 Here is the build procedure for 1.16.3; it may be more complicated for earlier versions.
-
+OpenSUSE-15.3 or Ubuntu-16.04LTS are examples of current distributions still using v 1.16.3.
 
 2. determine where the GStreamer plugins are installed on your system:
 
