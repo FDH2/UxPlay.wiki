@@ -23,8 +23,7 @@ First determine where the GStreamer plugins are installed on your system:
 find / -name gstreamer-1.0
 ```
 They will be in _(path to)_/gstreamer-1.0, 
-where _(path to)_ is something like /usr/lib  (e.g., for 64-bit OS, /usr/lib64 on OpenSUSE, /usr/lib/x86_64-gnu-linux on Debian/Ubuntu, etc.)
-The Gstreamer development files may also need to be installed.
+where _(path to)_ is something like /usr/lib  (e.g., for 64-bit OS, /usr/lib64 on OpenSUSE, /usr/lib/x86_64-gnu-linux on Debian/Ubuntu, etc.). The Gstreamer development files may also need to be installed.
 
 You should also  make sure pkg-config is installed:
 
