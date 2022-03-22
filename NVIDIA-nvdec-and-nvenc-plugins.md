@@ -56,7 +56,7 @@ The GStreamer build process with _(version)_ = 1.16.2 or 1.16.3, etc., is:
 
 If step 8 fails because CUDA is not found,  check that a required version is installed; also check that the pkgconfig files cuda-10.1.pc, cudart-10.1.pc (for CUDA-10.1) are not missing (see earlier).   (They should be in a directory "pkgconfig" in the `PKG_CONFIG_PATH`.)
  
-If step 10 fails because of missing wayland*.h files   (these are expected to be in /usr/include but could be installed elsewhere, as in /usr/include/wayland on OpenSUSE15.3) , repeat step 8, with `-Dwayland=disabled`. Alternatively,
+If step 10 fails because of missing wayland*.h files   (these are expected to be in /usr/include but could be installed elsewhere, as in /usr/include/wayland on OpenSUSE15.3), repeat step 8, with `-Dwayland=disabled`. Alternatively,
  find the wayland include files  and copy them to either /usr/include, or gst-build/gst-plugins-bad/gst-libs/gst/wayland/.  Then continue.  
 
 If you want to also build the nvenc plugin for encoding video, also add `-Dnvenc=enabled` at step 8, and repeat steps 15-17 with "nvenc" replacing "nvdec".
