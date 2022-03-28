@@ -8,7 +8,7 @@ pps size = 4
 28 ee 37 27       
 ```                
 This is h264 Profile@level = High@4.2
-The Intel Macs successfully stream AirPlay to GStreamer with h264 High@4.1
+(The Intel Macs successfully stream AirPlay to GStreamer with h264 High@4.1)
 
 The error message from GST_DEBUG=2 is
 ```
