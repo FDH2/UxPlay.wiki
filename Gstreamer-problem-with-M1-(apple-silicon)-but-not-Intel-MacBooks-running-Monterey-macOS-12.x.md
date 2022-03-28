@@ -19,7 +19,7 @@ gsth264parse.c:1349:gst_h264_parse_handle_frame:<h264parse0>[00m broken/invalid
 0:00:23.381896351 [332m14971[00m 0x55d87b575300 [33;01mWARN   [00m [00m           h264parse gsth264parse.c:1349:gst_h264_parse_handle_frame:<h264parse0>[00m broken/invalid nal Type: 1 Slice, Size: 530 will be dropped
 0:00:23.408719253 [332m14971[00m 0x55d87b575300 [33;01mWARN   [00m [00m           h264parse gsth264parse.c:1349:gst_h264_parse_handle_frame:<h264parse0>[00m broken/invalid nal Type: 1 Slice, Size: 361 will be dropped
 <snip>
-
+```
 The Intel macs which have no problem have
 Sequence Parameter Set:
 ```
