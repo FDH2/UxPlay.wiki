@@ -10,7 +10,7 @@ pps size = 4
 This is h264 Profile@level = High@4.2
 (The Intel Macs successfully stream AirPlay to GStreamer with h264 High@4.1)
 
-The error message from GST_DEBUG=2 is
+The error message from GST_DEBUG=2 is  (tested only on 1.18.x and earlier).
 ```
 <snip>
 0:00:23.297281325 [332m14971[00m 0x55d87b575300 [33;01mWARN   [00m [00m           h264parse gsth264parse.c:1349:gst_h264_parse_handle_frame:<h264parse0>[00m broken/invalid nal Type: 1 Slice, Size: 2310 will be dropped
