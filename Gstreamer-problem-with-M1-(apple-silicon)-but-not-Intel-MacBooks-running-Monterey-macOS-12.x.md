@@ -3,9 +3,9 @@ X sps NAL X pps NAL X video NAL X video NAL X video NAL.....     where X = 0x00 
 
 ```
 sps size = 21
-27 64 00 2a ac 56 50 1e 00 89 f9 66 e0 20 20 c0 da 08 84 65 80 =  (base64)   J2QAKqxWUB4Aiflm4CAgwNoIhGWA
+27 64 00 2a ac 56 50 1e 00 89 f9 66 e0 20 20 c0 da 08 84 65 80
 pps size = 4
-28 ee 37 27       = (base64)   KO43Jw==
+28 ee 37 27       
 ```                
 This is h264 Profile@level = High@4.2
 The Intel Macs successfully stream AirPlay to GStreamer with h264 High@4.1
