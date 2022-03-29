@@ -27,7 +27,7 @@ SPS
 PPS
 28 ee 1f 2c 
 ```
-The analysis given by h264_analyze from h264bitstream package, commened to show the differences is
+The analysis given by h264_analyze from h264bitstream package, commented to show the differences is
 
 From the new M1 Macbook client ( broken GStreamer)
 ```
