@@ -1,6 +1,6 @@
 ## 2022-03-15 patches updated: `v4l2_1_xx_x_diff.txt` replaced by ``v4l2_1_xx_x.diff2.txt`` 
 
-## **After patching the GStreamer Video4Linux2 plugin, following these instructions, 'uxplay -rpi' will work on the RPi**
+## **After patching the GStreamer Video4Linux2 plugin, following these instructions, `uxplay -rpi` will work on the RPi**
 
 GStreamer Video4Linux2 issues are  now solved by backports from GStreamer-1.21.0.1, needed for Raspberry Pi GPU.
 
