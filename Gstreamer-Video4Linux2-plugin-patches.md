@@ -68,7 +68,7 @@ First make sure build tools such as git, gcc, cmake, patch and  pkg-config  are 
 
 The GStreamer source will be taken from the Official GStreamer site.
 
-Download the patch [v4l2_1_20_0_diff2.txt](https://github.com/FDH2/UxPlay/files/8310588/v4l2_1_20_0_diff2.txt)n. It also works for 1.20.1.
+Download the patch [v4l2_1_20_0_diff2.txt](https://github.com/FDH2/UxPlay/files/8310588/v4l2_1_20_0_diff2.txt). It also works for 1.20.1.
 
 On Manjaro, _(install package)_ = pacman -S
 
