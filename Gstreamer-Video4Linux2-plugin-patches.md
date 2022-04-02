@@ -15,12 +15,15 @@ which are needed in the build process. (If you have already built UxPlay, these 
 
 Download the patch: [v4l2_1_18_4_diff2.txt](https://github.com/FDH2/UxPlay/files/8295290/v4l2_1_18_4_diff2.txt)
 
-The first step is to download the gstreamer1.0-plugins-good source package: edit /etc/apt/sources.list to uncomment the deb-src entries 
-and run sudo apt-get update. Then (in a directory where you will rebuild the package):
-
+The first step is to download the gstreamer1.0-plugins-good source package: edit /etc/apt/sources.list to uncomment the deb-src entries (or duplicate your deb entries and change "deb" to "deb-src")
+and run sudo apt-get update. Then do
 ```
 sudo apt-get install devscripts
 sudo apt-get build-dep gstreamer1.0-plugins-good
+```
+Next (in a directory where you will rebuild the package, and  without using "sudo"),
+do
+```
 apt-get source gstreamer1.0-plugins-good
 cd gst-plugins-good1.0-1.18.4
 debuild
