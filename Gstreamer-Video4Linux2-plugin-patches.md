@@ -61,14 +61,14 @@ patch is: [v4l2_1_18_5_diff2.txt](https://github.com/FDH2/UxPlay/files/8301914/v
 
 Build is same as above, except replace 1.18.4 with 1.18.5, 1_18_4 with 1_18_5 .
 
-## Non-Debian systems (e.g., Manjaro-Arm 64bit Linux for RPi 4, with GStreamer-1.20.0)
+## Non-Debian systems (e.g., Manjaro-Arm 64bit Linux for RPi 4, with GStreamer-1.20.1)
 
 First make sure build tools such as git, gcc, cmake, patch and  pkg-config  are installed
 (packages for pkg-config can also have names  like "pkgconfig" or "pkgconf").
 
 The GStreamer source will be taken from the Official GStreamer site.
 
-Download the patch [v4l2_1_20_0_diff2.txt](https://github.com/FDH2/UxPlay/files/8310588/v4l2_1_20_0_diff2.txt)
+Download the patch [v4l2_1_20_0_diff2.txt](https://github.com/FDH2/UxPlay/files/8310588/v4l2_1_20_0_diff2.txt)n. It also works for 1.20.1.
 
 On Manjaro, _(install package)_ = pacman -S
 
@@ -86,7 +86,6 @@ On Manjaro, _(install package)_ = pacman -S
 
 Install libgstvideo4linux.so as for Raspberry Pi OS (above). On Manjaro, (location) = /usr/lib/.
 
-To build for 1.20.1, you can use the 1_20_0 patch. 
 
 ## To patch GStreamer < 1.20.0 , e.g. 1.18.5,  using gitlab.freedesktop.org source:
 
