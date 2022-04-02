@@ -28,7 +28,8 @@ apt-get source gstreamer1.0-plugins-good
 cd gst-plugins-good1.0-1.18.4
 debuild
 ```
-This rebuilds the unpatched package. When all has finished:
+This rebuilds the unpatched package.  When all has finished, don't worry about a message that "running debsign failed",
+and do:
 ```
 patch -p1 < (path to the patch)/v4l2_1_18_4_diff2.txt
 cd obj-aarch64-linux-gnu          
