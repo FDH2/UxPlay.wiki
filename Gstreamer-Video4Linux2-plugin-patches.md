@@ -11,7 +11,7 @@ which are needed in the build process. (If you have already built UxPlay, these 
 
 **Note: the patched version of libgstvideo4linux2.so that you will install here will get overwritten by reinstallation or installation of updates of the gstreamer1.0-plugins-good package.**
 
-## GStreamer-1.18.4 (Debian-Bullseye-based: Raspbery Pi OS.).
+## GStreamer-1.18.4 (Debian-Bullseye-based: e.g., Raspbery Pi OS.).
 
 Download the patch: [v4l2_1_18_4_diff2.txt](https://github.com/FDH2/UxPlay/files/8295290/v4l2_1_18_4_diff2.txt)
 
