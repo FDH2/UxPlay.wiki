@@ -138,4 +138,4 @@ Install libgstvideo4linux.so as for Raspberry Pi OS (above). On Manjaro, (locati
 10.    cd sys/v4l2
 11.    strip libgstv4l2videodec.so
 
-
+install libgstvideo4linux.so as for Raspberry Pi OS (above).
