@@ -38,13 +38,13 @@ v4l2sink: Video (video4linux2) Sink
 v4l2src: Video (video4linux2) Source
 ````
 as available, with none of the decoders. Rebuilding GStreamer from source did not fix this.  It  may indicate that some of the "non-free" Broadcom kernel module drivers for the GPU were not available,
-which may be in line with Debian policy: **in particular, the required kernel module bcm2835-codec.ko is missing in the Debian "daily build" distribution for RPi 4**..   If this is the case for your  pure Debian (or other) system, it needs to be corrected before proceeding with the patch below.
+which may be in line with Debian policy: **in particular, the required kernel module bcm2835-codec.ko is missing in the Debian "daily build" distribution for RPi 4**.   If this is the case for your  pure Debian (or other) system, it needs to be corrected before proceeding with the patch below.
 
 
 
 
 
-# After patching the GStreamer Video4Linux2 plugin, following these instructions, `uxplay -rpi`  (or ``uxplay -rpi -vs kmssink``) will work on the Raspberry Pi.
+# After patching the GStreamer Video4Linux2 plugin, following these instructions, `uxplay -rpi` will work on the Raspberry Pi. (you may also need ``-vs kmssink`` or ```-vs waylandsink``` for non-X11 window managers).  
 
 GStreamer Video4Linux2 issues are  now solved by backports from GStreamer-1.21.0.1, needed for Raspberry Pi GPU.
 
