@@ -30,7 +30,15 @@ Plugin Details:
   +-- 9 elements
   +-- 1 device providers
 ```
-UxPlay will need the v4l2h264dec aand v4l2convert plugins, and v4l2h264dec needs to have fixes from gstreamer-1.21 development series backported to it.
+UxPlay will need the v4l2h264dec aand v4l2convert plugins, and v4l2h264dec needs to have fixes from gstreamer-1.21 development series backported to it.     A pure Debian Raspberry Pi installation showed only 
+```
+v4l2deviceprovider: Video (video4linux2) Device Provider
+v4l2radio: Radio (video4linux2) Tuner
+v4l2sink: Video (video4linux2) Sink
+v4l2src: Video (video4linux2) Source
+````
+as available.   This may indicate that some of the "non-free" Broadcom drivers to the GPU were not available.   If this is the case for your system, it needs to be corrected before proceeding. with the patch below.
+
 
 
 
