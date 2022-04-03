@@ -37,7 +37,7 @@ v4l2radio: Radio (video4linux2) Tuner
 v4l2sink: Video (video4linux2) Sink
 v4l2src: Video (video4linux2) Source
 ````
-as available, with none of the decoders. Rebuilding GStreamer from source did not fix this.  It  may indicate that some of the "non-free" Broadcom drivers for the GPU were not available,
+as available, with none of the decoders. Rebuilding GStreamer from source did not fix this.  It  may indicate that some of the "non-free" Broadcom kernel module drivers for the GPU were not available,
 which may be in line with Debian policy.   If this is the case for your  pure Debian (or other) system, it needs to be corrected before proceeding with the patch below.
 
 
