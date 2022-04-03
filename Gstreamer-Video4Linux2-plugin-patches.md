@@ -1,6 +1,6 @@
 * 2022-03-15 patches updated: `v4l2_1_xx_x_diff.txt` replaced by ``v4l2_1_xx_x.diff2.txt`` 
 
-Before starting, verify that you have a complete Video4linux2 plugin in your gstreamer1.0-plugins-good package from your distribution , using `gst-inspect-1.0 video4linux2`   (In Debian-based systems, this requires that gstreamer1.0-tools is installed):
+Before starting, verify that you have a complete Video4linux2 plugin in the installed gstreamer1.0-plugins-good package from your distribution , using `gst-inspect-1.0 video4linux2`   (In Debian-based systems, this requires that gstreamer1.0-tools is installed):
 
 ```
 pi@raspberrypi:~ $ gst-inspect-1.0 video4linux2
