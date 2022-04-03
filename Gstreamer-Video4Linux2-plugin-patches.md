@@ -44,7 +44,8 @@ which may be in line with Debian policy: **in particular, the required kernel mo
 
 
 
-# After patching the GStreamer Video4Linux2 plugin, following these instructions, `uxplay -rpi` will work on the Raspberry Pi. (you may also need ``-vs kmssink`` or ```-vs waylandsink``` for non-X11 window managers).  
+# After patching the GStreamer Video4Linux2 plugin, following these instructions, `uxplay -rpi` will work on the Raspberry Pi. 
+## you may also need ``-vs kmssink`` (e.g. on RPi OS Lite) or ```-vs waylandsink``` (Ubuntu 21.10) for non-X11 window managers.  
 
 GStreamer Video4Linux2 issues are  now solved by backports from GStreamer-1.21.0.1, needed for Raspberry Pi GPU.
 
