@@ -30,7 +30,7 @@ Plugin Details:
   +-- 9 elements
   +-- 1 device providers
 ```
-UxPlay will need the v4l2h264dec aand v4l2convert plugins, and v4l2h264dec nneds to have fixes from gstreamer-1.21 development series backported to it.
+UxPlay will need the v4l2h264dec aand v4l2convert plugins, and v4l2h264dec needs to have fixes from gstreamer-1.21 development series backported to it.
 
 
 
