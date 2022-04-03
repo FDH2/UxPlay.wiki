@@ -44,7 +44,7 @@ which may be in line with Debian policy.   If this is the case for your  pure De
 
 
 
-# After patching the GStreamer Video4Linux2 plugin, following these instructions, `uxplay -rpi` will work on the Raspberry Pi.
+# After patching the GStreamer Video4Linux2 plugin, following these instructions, `uxplay -rpi`  (or ``uxplay -rpi -vs kmssink`) will work on the Raspberry Pi.
 
 GStreamer Video4Linux2 issues are  now solved by backports from GStreamer-1.21.0.1, needed for Raspberry Pi GPU.
 
