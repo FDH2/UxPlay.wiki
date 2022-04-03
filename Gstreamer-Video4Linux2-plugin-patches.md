@@ -32,7 +32,7 @@ Plugin Details:
 ```
 UxPlay will need the v4l2h264dec and v4l2convert plugins, and v4l2h264dec needs to have fixes from gstreamer-1.21 development series backported to it.   If the decoders, encoders and converters are all missing, you system may be missing a required kernel module such as **bcm2835_codec.ko**.   (This was the case found on a "pure Debian" image for the RPi, presumably because the BC2835 drivers are "non-free", so Debian avoids them as much as possible.).
 
-* **Without the bcm2835_codec kernel module, hardware decoding of h264 video will not be available on the RPi.   Correct this before proceeding.*
+* **Without the bcm2835_codec kernel module, hardware decoding of h264 video will not be available on the RPi.   Correct this before proceeding.**
 
 
 # After patching the GStreamer Video4Linux2 plugin, following these instructions, `uxplay -rpi` will work on the Raspberry Pi. 
