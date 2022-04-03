@@ -37,7 +37,7 @@ v4l2radio: Radio (video4linux2) Tuner
 v4l2sink: Video (video4linux2) Sink
 v4l2src: Video (video4linux2) Source
 ````
-as available.   This may indicate that some of the "non-free" Broadcom drivers to the GPU were not available.   If this is the case for your system, it needs to be corrected before proceeding. with the patch below.
+as available, with none of the decoders.   This may indicate that some of the "non-free" Broadcom drivers to the GPU were not available.   If this is the case for your system, it needs to be corrected before proceeding. with the patch below.
 
 
 
