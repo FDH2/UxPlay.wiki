@@ -29,10 +29,6 @@ Plugin Details:
   10 features:
   +-- 9 elements
   +-- 1 device providers
-
-pi@raspberrypi:~ $ 
-
-
 ```
 
 
