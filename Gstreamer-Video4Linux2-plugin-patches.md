@@ -123,15 +123,15 @@ On Manjaro, _(install package)_ = pacman -S
 Install libgstvideo4linux.so as for Raspberry Pi OS (above). On Manjaro, (location) = /usr/lib/.
 
 
-## To patch GStreamer < 1.20.0 , e.g. 1.18.5,  using gitlab.freedesktop.org source:
+## To patch GStreamer < 1.20.0 , e.g. 1.18.4,  using gitlab.freedesktop.org source:
 
 0.    _(install package)_ meson flex bison
 1.    git clone https://gitlab.freedesktop.org/gstreamer/gst-build.git
 2.    cd gst-build
-3.    git checkout 1.18.5   
+3.    git checkout 1.18.4   
 4.    meson build
 5.    cd subprojects/gst-plugins-good
-6.    patch -p1 < _(path to patch)_/v4l2_1_18_5_diff2.txt
+6.    patch -p1 < _(path to patch)_/v4l2_1_18_4_diff2.txt
 7.    meson build
 8.    cd build
 9.    ninja
