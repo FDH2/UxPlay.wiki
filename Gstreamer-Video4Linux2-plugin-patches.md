@@ -30,7 +30,7 @@ Plugin Details:
   +-- 9 elements
   +-- 1 device providers
 ```
-UxPlay will need the v4l2h264dec aand v4l2convert plugins, and v4l2h264dec needs to have fixes from gstreamer-1.21 development series backported to it.     A pure Debian Raspberry Pi installation showed only 
+UxPlay will need the v4l2h264dec and v4l2convert plugins, and v4l2h264dec needs to have fixes from gstreamer-1.21 development series backported to it.     A pure Debian Raspberry Pi installation showed only 
 ```
 v4l2deviceprovider: Video (video4linux2) Device Provider
 v4l2radio: Radio (video4linux2) Tuner
