@@ -150,4 +150,4 @@ Install libgstvideo4linux.so as for Raspberry Pi OS (above). On Manjaro, (locati
 
 install libgstvideo4linux.so as for Raspberry Pi OS (above).
 
-* **make sure that step 4 succeeded before continuing to step 5 (it will fail if bison or flex are not installed)**
+* **make sure that step 4 `meson build` succeeded before continuing to step 5 (it will fail if bison or flex are not installed)**
