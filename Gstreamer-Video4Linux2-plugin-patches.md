@@ -1,5 +1,44 @@
 * 2022-03-15 patches updated: `v4l2_1_xx_x_diff.txt` replaced by ``v4l2_1_xx_x.diff2.txt`` 
 
+Before starting, verify that you have a complete Video4linux2 plugin in your gstreamer1.0-plugins-good package from your distribution , using `gst-inspect-1.0 video4linux2`   (In Debian-based systems, this requires that gstreamer1.0-tools is installed):
+
+```
+pi@raspberrypi:~ $ gst-inspect-1.0 video4linux2
+Plugin Details:
+  Name                     video4linux2
+  Description              elements for Video 4 Linux
+  Filename                 /usr/lib/aarch64-linux-gnu/gstreamer-1.0/libgstvideo4linux2.so
+  Version                  1.18.4
+  License                  LGPL
+  Source module            gst-plugins-good
+  Source release date      2021-03-15
+  Binary package           GStreamer Good Plug-ins source release
+  Origin URL               Unknown package origin
+
+  v4l2src: Video (video4linux2) Source
+  v4l2sink: Video (video4linux2) Sink
+  v4l2radio: Radio (video4linux2) Tuner
+  v4l2deviceprovider: Video (video4linux2) Device Provider
+  v4l2jpegdec: V4L2 JPEG Decoder
+  v4l2h264dec: V4L2 H264 Decoder
+  v4l2h264enc: V4L2 H.264 Encoder
+  v4l2convert: V4L2 Video Converter
+  v4l2video18convert: V4L2 Video Converter
+  v4l2jpegenc: V4L2 JPEG Encoder
+
+  10 features:
+  +-- 9 elements
+  +-- 1 device providers
+
+pi@raspberrypi:~ $ 
+
+
+```
+
+
+
+
+
 # After patching the GStreamer Video4Linux2 plugin, following these instructions, `uxplay -rpi` will work on the Raspberry Pi.
 
 GStreamer Video4Linux2 issues are  now solved by backports from GStreamer-1.21.0.1, needed for Raspberry Pi GPU.
