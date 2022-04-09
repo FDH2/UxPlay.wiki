@@ -55,7 +55,7 @@ wget https://github.com/FDH2/UxPlay/files/8295290/v4l2_1_18_4_diff2.txt
 ```
 
 The first step is to download the gstreamer1.0-plugins-good source package: edit /etc/apt/sources.list to uncomment the deb-src entries (or duplicate your deb entries and change "deb" to "deb-src")
-and run sudo apt-get update. Then do
+**and then  run** `sudo apt-get update`. Then do
 ```
 sudo apt-get install devscripts
 sudo apt-get build-dep gstreamer1.0-plugins-good
