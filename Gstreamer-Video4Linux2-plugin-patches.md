@@ -96,7 +96,10 @@ with UxPlay's -p option.
 
 ## GStreamer-1.18.5 (for Ubuntu 21.10)
 
-patch is: [v4l2_1_18_5_diff2.txt](https://github.com/FDH2/UxPlay/files/8301914/v4l2_1_18_5_diff2.txt)
+patch is: [v4l2_1_18_5_diff2.txt](https://github.com/FDH2/UxPlay/files/8301914/v4l2_1_18_5_diff2.txt) :+1: 
+``
+wget https://github.com/FDH2/UxPlay/files/8301914/v4l2_1_18_5_diff2.txt
+``
 
 
 Build is same as above, except replace 1.18.4 with 1.18.5, 1_18_4 with 1_18_5 .
@@ -109,6 +112,9 @@ First make sure build tools such as git, gcc, cmake, patch and  pkg-config  are 
 The GStreamer source will be taken from the Official GStreamer site.
 
 Download the patch [v4l2_1_20_0_diff2.txt](https://github.com/FDH2/UxPlay/files/8310588/v4l2_1_20_0_diff2.txt). It also works for 1.20.1.
+```
+wget https://github.com/FDH2/UxPlay/files/8310588/v4l2_1_20_0_diff2.txt
+```
 
 On Manjaro, _(install package)_ = pacman -S
 
