@@ -49,7 +49,10 @@ which are needed in the build process. (If you have already built UxPlay, these 
 
 ## GStreamer-1.18.4 (Debian-Bullseye-based: e.g., Raspbery Pi OS.).
 
-Download the patch: [v4l2_1_18_4_diff2.txt](https://github.com/FDH2/UxPlay/files/8295290/v4l2_1_18_4_diff2.txt); if you are doing this from the command line, use ``wget https://github.com/FDH2/UxPlay/files/8295290/v4l2_1_18_4_diff2.txt``.
+Download the patch: [v4l2_1_18_4_diff2.txt](https://github.com/FDH2/UxPlay/files/8295290/v4l2_1_18_4_diff2.txt); if you are doing this from the command line, use
+ ```
+wget https://github.com/FDH2/UxPlay/files/8295290/v4l2_1_18_4_diff2.txt
+```
 
 The first step is to download the gstreamer1.0-plugins-good source package: edit /etc/apt/sources.list to uncomment the deb-src entries (or duplicate your deb entries and change "deb" to "deb-src")
 and run sudo apt-get update. Then do
