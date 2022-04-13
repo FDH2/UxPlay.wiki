@@ -122,7 +122,7 @@ On Manjaro, _(install package)_ = pacman -S
 0.    _(install package)_ meson flex bison 
 1.    git clone https://gitlab.freedesktop.org/gstreamer/gstreamer.git
 2.    cd gstreamer
-3.    git checkout 1.20.0    
+3.    git checkout 1.20.1    
 4.    cd subprojects/gst-plugins-good
 5.    patch -p1 < _(path to the patch)_/v4l2_1_20_0_diff2.txt
 6.    meson build
