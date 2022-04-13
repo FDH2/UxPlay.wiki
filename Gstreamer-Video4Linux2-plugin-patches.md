@@ -87,7 +87,8 @@ and for the 32-bit OS
 ```
 sudo cp libgstvideo4linux2.so /usr/lib/arm-linux-gnueabihf/gstreamer-1.0/
 ```
-(It is possible you may need to reboot before the patch works.) Remember to start avahi-daemon before testing, and if the Pi is running a firewall, open up the network ports you will use 
+(It is possible you may need to reboot before the patch works.) Unless it is already running, you need to start avahi-daemon 
+(`systemctl start avahidaemon`) before testing, and if the Pi is running a firewall, open up the network ports you will use 
 with UxPlay's -p option.
 
 *  If you are using the "Lite" version of Raspberry Pi OS without X11, use uxplay -rpi -vs kmssink. In the test on a clean install of "Lite", sound through hdmi   was got to work by installing pulseaudio
