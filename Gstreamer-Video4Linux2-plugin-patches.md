@@ -35,8 +35,8 @@ UxPlay will need the v4l2h264dec and v4l2convert plugins, and v4l2h264dec needs 
 * **Without the bcm2835_codec kernel module, hardware decoding of h264 video will not be available on the RPi.   Correct this before proceeding.**
 
 
-# After patching the GStreamer Video4Linux2 plugin, following these instructions, `uxplay -rpi` will work on the Raspberry Pi. 
-## you may also need ``-vs kmssink`` (e.g. on RPi OS Lite) or ```-vs waylandsink``` (Ubuntu 21.10) for non-X11 window managers.  
+# After patching the GStreamer Video4Linux2 plugin, following these instructions, `uxplay -rpi` will work on the Raspberry Pi "Lite" with framebuffer video. 
+## you will also need to add ``-vs glimagesink`` or ``-vs waylandsink`` on X11 or Wayland systems (or just use -rpigl or -rpiwl).  
 
 GStreamer Video4Linux2 issues are  now solved by backports from GStreamer-1.21.0.1, needed for Raspberry Pi GPU.
 
@@ -91,9 +91,9 @@ sudo cp libgstvideo4linux2.so /usr/lib/arm-linux-gnueabihf/gstreamer-1.0/
 (`sudo systemctl start avahi-daemon`) before testing, and if the Pi is running a firewall, open up the network ports you will use 
 with UxPlay's -p option.
 
-*  If you are using the "Lite" version of Raspberry Pi OS without X11, use uxplay -rpi -vs kmssink. In the test on a clean install of "Lite", sound through hdmi   was got to work by installing pulseaudio
+*  If you are using the "Lite" version of Raspberry Pi OS without X11, use uxplay -rpi . In the test on a clean install of "Lite", sound through hdmi  was got to work by installing pulseaudio
 
-*  Some further (unknown) configuration is needed: without it,  sound (through hdmi)  in RPi OS only seems to work for the special "pi" user. (EDIT: this appears to be fixed now)
+*  Some further configuration may be needed: without it,  sound (through hdmi)  in RPi OS only seems to work for the special "pi" user. (EDIT: this appears to be fixed now)
 
 ## GStreamer-1.18.5 (for Ubuntu 21.10)
 
