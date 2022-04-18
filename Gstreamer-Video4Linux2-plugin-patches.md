@@ -91,7 +91,10 @@ sudo cp libgstvideo4linux2.so /usr/lib/arm-linux-gnueabihf/gstreamer-1.0/
 (`sudo systemctl start avahi-daemon`) before testing, and if the Pi is running a firewall, open up the network ports you will use 
 with UxPlay's -p option.
 
-*  If you are using the "Lite" version of Raspberry Pi OS without X11, use uxplay -rpi . In the test on a clean install of "Lite", sound through hdmi  was got to work by installing pulseaudio
+*  If you are using the "Lite" version of Raspberry Pi OS without X11, use uxplay -rpi. In "Desktop" versions use uxplay -rpigl for OpenGL graphics (this works fine with 5.10 kernels, but seems to be broken with poor latency in recent 5.15 kernels), or uxplay -rpiwl for Wayland graphics0belm0nt
+.
+
+In the test on a clean install of "Lite", sound through hdmi  was got to work by installing pulseaudio
 
 *  Some further configuration may be needed: without it,  sound (through hdmi)  in RPi OS only seems to work for the special "pi" user. (EDIT: this appears to be fixed now)
 
@@ -101,7 +104,7 @@ patch is: [v4l2_1_18_5_diff2.txt](https://github.com/FDH2/UxPlay/files/8301914/v
 ```
 wget https://github.com/FDH2/UxPlay/files/8301914/v4l2_1_18_5_diff2.txt
 ```
-
+Ubuntu 21.10 uses the 5.13 kernel, and the "Desktop" version uses Wayland and works well.   (Use uxplay -rpiwl -fs for the fullscreen model on the Desktop version.)
 
 Build is same as above, except replace 1.18.4 with 1.18.5, 1_18_4 with 1_18_5 .
 
