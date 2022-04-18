@@ -102,9 +102,9 @@ patch is: [v4l2_1_18_5_diff2.txt](https://github.com/FDH2/UxPlay/files/8301914/v
 ```
 wget https://github.com/FDH2/UxPlay/files/8301914/v4l2_1_18_5_diff2.txt
 ```
-Ubuntu 21.10 uses the 5.13 kernel; the "Desktop" version uses Wayland and works well.   (Use uxplay -rpiwl -fs for the fullscreen mode on the Desktop version.)   Use "settings" to set the sound output device.
-
 Build is same as above, except replace 1.18.4 with 1.18.5, 1_18_4 with 1_18_5 .
+
+Ubuntu 21.10 uses the 5.13 kernel; the "Desktop" version uses Wayland and works well.   (Use uxplay -rpiwl -fs for the fullscreen mode on the Desktop version.)   Use "settings" to set the sound output device.
 
 ## Non-Debian systems (e.g., Manjaro-Arm 64bit Linux for RPi 4, with GStreamer-1.20.1)
 
