@@ -104,7 +104,7 @@ patch is: [v4l2_1_18_5_diff2.txt](https://github.com/FDH2/UxPlay/files/8301914/v
 ```
 wget https://github.com/FDH2/UxPlay/files/8301914/v4l2_1_18_5_diff2.txt
 ```
-Ubuntu 21.10 uses the 5.13 kernel, and the "Desktop" version uses Wayland and works well.   (Use uxplay -rpiwl -fs for the fullscreen model on the Desktop version.)
+Ubuntu 21.10 uses the 5.13 kernel; the "Desktop" version uses Wayland and works well.   (Use uxplay -rpiwl -fs for the fullscreen mode on the Desktop version.)
 
 Build is same as above, except replace 1.18.4 with 1.18.5, 1_18_4 with 1_18_5 .
 
