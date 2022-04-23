@@ -7,4 +7,4 @@
 * working well 
 
 
-## **Ubuntu Server 21.0 32-bit eabihs**
+## **Ubuntu Server 21.10 32-bit eabihf**
