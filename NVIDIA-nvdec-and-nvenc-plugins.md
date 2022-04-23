@@ -61,5 +61,5 @@ If step 10 fails because of missing wayland*.h files   (these are expected to be
 
 If you want to also build the nvenc plugin for encoding video, also add `-Dnvenc=enabled` at step 8, and repeat steps 15-17 with "nvenc" replacing "nvdec".
 
-For GStreamer-1.14 and earlier, the -D option at step 8 is not valid, and the maximum required version of CUDA is lower; you also need to obtain cuviddec.h and nvcuvid.h from GStreamer-1.16 or later and copy them into gst-build/subprojects/gst-plugins-bad/sys/nvdec/ (also copy nvEncodeAPI.h into gst-build/subprojects/gst-plugins-bad/sys/nvenc/ if you wish to build nvenc); this needs to be done after step 5 and before step 10.
+For GStreamer-1.14 and earlier, the -D option at step 8 is not valid, and the maximum required version of CUDA is lower; you also need to obtain cuviddec.h and nvcuvid.h from GStreamer-1.16 or later and copy them into gst-build/subprojects/gst-plugins-bad/sys/nvdec/ (also copy nvEncodeAPI.h into gst-build/subprojects/gst-plugins-bad/sys/nvenc/ if you wish to build nvenc); this needs to be done after step 5 and before step 10.  **A distribution using GStreamer-1.14 or earlier is like to be obsolete, and you should consider uprading to a new one if possible.**
 
