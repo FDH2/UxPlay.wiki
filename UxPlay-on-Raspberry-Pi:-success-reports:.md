@@ -1,5 +1,5 @@
 
-# **Ubuntu Desktop 21.10 64-bit aarch64**. Kernel 5.13/0-1024-raspi. R Pi model 4b, 8GB 
+# **Ubuntu Desktop 21.10 64-bit aarch64**. Kernel 5.13.0-1024-raspi. R Pi model 4b, 8GB 
 
   GStreamer-1.18.5 (with v4l2 patch V4L2_1_18_5_diff.txt): 
   UxPlay-1.50:  `uxplay -rpiwl` (Wayland) or `uxplay -rpiwl -fs` (Wayland full-screen)
