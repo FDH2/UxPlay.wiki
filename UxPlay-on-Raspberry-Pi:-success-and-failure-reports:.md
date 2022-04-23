@@ -7,4 +7,4 @@
 * working well 
 
 
-## **Ubuntu Server 21.10 32-bit eabihf**. Kernel 5.13.0-1025-raspi armv71 
+## **Ubuntu Server 21.10 32-bit eabihf**. Kernel 5.13.0-1025-raspi armv71.  R Pi model 4b, 8GB. 
