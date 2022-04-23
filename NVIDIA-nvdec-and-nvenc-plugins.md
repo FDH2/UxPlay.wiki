@@ -8,7 +8,7 @@ These files
  * cuviddec.h, nvcuvid.h      (needed for nvdec plugin)
  * nvEncodeAPI.h       (needed for nvenc plugin).
 
-are now released with a free-software license, and are now included with the gst-plugins-bad-1.16.x source code in 
+are now released with a free-software license, and though they were not included when gstreamer-1.16 was released, have now  been added to the current gst-plugins-bad-1.16.x source code in 
 gst-build/subprojects/gst-plugins-bad/sys/nvdec/ and gst-build/subprojects/gst-plugins-bad/sys/nvenc./.
 You can find them there in the 1.16.x release if you need to add them to these directories when building the plugins for older releases of GStreamer.
 
