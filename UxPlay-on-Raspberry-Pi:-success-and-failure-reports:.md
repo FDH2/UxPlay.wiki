@@ -7,4 +7,11 @@
 * working well 
 
 
-## **Ubuntu Server 21.10 32-bit eabihf**. Kernel 5.13.0-1025-raspi armv71.  R Pi model 4b, 8GB. 
+## **Ubuntu Mate 21.10 64 bit **. Kernel 5.13.0-1025-raspi aarch 64.  R Pi model 4b, 8GB. 
+GStreamer-1.18.5 (with v4l2 patch V4L2_1_18_5_diff.txt): 
+  UxPlay-1.50:  just `uxplay ` (which appears to be equivalent to 
+```
+uxplay -vp h264parse -vd v4l2h264dec -vc videoconvert -vs xvimagesink -as pulsesink 
+```
+ * working well
+ 
