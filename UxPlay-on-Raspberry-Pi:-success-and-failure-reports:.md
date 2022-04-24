@@ -32,6 +32,8 @@ GStreamer-1.20.1 (with v4l2 patch V4L2_1_20_0_diff2.txt):
 UxPlay-1.50 `uxplay -rpi`  : uses ksmsink (framebuffer, no X11)
 
 * working well
+
+# Successes with 5.10.x Linux kernel that were broken by upgrade to 5.15.x
  
 ### **Manjaro ARM KDE Plasma 22.04** Kernel 5.15.32-2 aarch64 (Desktop system); hdmi audio 
 
