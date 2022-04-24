@@ -5,7 +5,7 @@
 * both 32-bit and 64-bit work fine with 'uxplay -rpi'  (use kms framebuffer video)
 * need to install pulseaudio (and use raspi-config) to get hdmi audi working.
 
-* note that R Pi OS package `gstreamer1.0-plugins-good-1.18.4-2+-rpt1` contains only some of the backports in  the patch (it will work, but is not stable against rotations of the iOS device that change image size); a promised second update that contains the missing parts of the backports was still unreleased as of 2022-04-24.
+* note that R Pi OS package `gstreamer1.0-plugins-good-1.18.4-2+~rpt1` contains only some of the backports in  the patch (it will work, but is not stable against rotations of the iOS device that change image size); a promised second update that contains the missing parts of the backports was still unreleased as of 2022-04-24.
  
 ### **Ubuntu Desktop 21.10 64-bit**. Kernel 5.13.0-1024-raspi aarch64. R Pi model 4b, 8GB; hdmi audio  
 
