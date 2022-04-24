@@ -19,7 +19,7 @@
 ### **Ubuntu Mate 21.10 64 bit**. Kernel 5.13.0-1025-raspi aarch64.  R Pi model 4B, 8GB. ; hdmi audio 
 
 GStreamer-1.18.5 (with v4l2 patch V4L2_1_18_5_diff2.txt): 
-  UxPlay-1.50:  just `uxplay` works, and appears to be equivalent to 
+  UxPlay-1.50:  just `uxplay` (no options) works, and appears to be equivalent to 
 ```
 uxplay -vp h264parse -vd v4l2h264dec -vc videoconvert -vs xvimagesink -as pulsesink 
 ```
