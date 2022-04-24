@@ -24,3 +24,10 @@ UxPlay-1.50 `uxplay -rpi`  : uses ksmsink (framebuffer, no X11)
 
 * working well
  
+## Manjaro ARM KDE Plasma 22.04   (Desktop system)
+
+GStreamer-1.20.1 (with v4l2 patch V4L2_1_20_0_diff.txt): 
+
+* worked well with kernel 5.10.x and ``uxplay -rpigl``
+
+* stopped working well (unacceptable latency) with kernel upgrade to 5.15.32
