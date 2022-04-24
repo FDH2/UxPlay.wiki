@@ -20,7 +20,7 @@ uxplay -vp h264parse -vd v4l2h264dec -vc videoconvert -vs xvimagesink -as pulses
 
 GStreamer-1.20.1 (with v4l2 patch V4L2_1_20_0_diff.txt): 
 
-UxPlay-1.50 "uxplay -rpi"  :100: uses ksmsink (framebuffer, no X11)
+UxPlay-1.50 `uxplay -rpi`  : uses ksmsink (framebuffer, no X11)
 
 * working well
  
