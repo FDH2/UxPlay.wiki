@@ -1,3 +1,5 @@
+#Successes (complete)
+
 ### **Raspberry Pi OS (Bullseye) Lite 64-bit**   Kernel 5.15.32-v8+ aarch64 and Kernel 5.15.32-v7 eabihf R Pi model 4B 8GB; hdmi audio
    Gstreamer-1.18.4 (with v4l2 patch v4l2_1_18_4_diff2.txt):
    UxPlay-1.50:m `uxplay -rpi`   (using framebuffer video)
