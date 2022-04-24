@@ -16,7 +16,7 @@
 * working well 
 
 
-### **Ubuntu Mate 21.10 64 bit**. Kernel 5.13.0-1025-raspi aarch64.  R Pi model 4B, 8GB. ; hdmi audio 
+### **Ubuntu Mate 21.10 64 bit**. Kernel 5.13.0-1025-raspi aarch64.  R Pi model 4B, 8GB ; hdmi audio 
 
 GStreamer-1.18.5 (with v4l2 patch V4L2_1_18_5_diff2.txt): 
   UxPlay-1.50:  just `uxplay` (no options) works, and appears to be equivalent to 
@@ -37,7 +37,7 @@ UxPlay-1.50 `uxplay -rpi`  : uses ksmsink (framebuffer, no X11)
 
 ### Raspberry Pi OS (Bullseye) Desktop 64-bit Kernel 5.15.32-v8+ aarch64 and Kernel 5.15.32-v7 eabihf R Pi model 4B 8GB; hdmi audio
 
-Gstreamer-1.18.4 (with v4l2 patch v4l2_1_18_4_diff2.txt): UxPlay-1.50:m uxplay -rpigl (using OpenGL)
+Gstreamer-1.18.4 (with v4l2 patch v4l2_1_18_4_diff2.txt): UxPlay-1.50: `uxplay -rpigl` (using OpenGL)
  
 ### **Manjaro ARM KDE Plasma 22.04** Kernel 5.15.32-2 aarch64 (Desktop system); hdmi audio 
 
