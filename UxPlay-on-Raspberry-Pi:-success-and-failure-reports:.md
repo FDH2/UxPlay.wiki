@@ -34,6 +34,10 @@ UxPlay-1.50 `uxplay -rpi`  : uses ksmsink (framebuffer, no X11)
 * working well
 
 # Successes with 5.10.x Linux kernel that were broken by upgrade to 5.15.x
+
+### Raspberry Pi OS (Bullseye) Desktop 64-bit Kernel 5.15.32-v8+ aarch64 and Kernel 5.15.32-v7 eabihf R Pi model 4B 8GB; hdmi audio
+
+Gstreamer-1.18.4 (with v4l2 patch v4l2_1_18_4_diff2.txt): UxPlay-1.50:m uxplay -rpigl (using OpenGL)
  
 ### **Manjaro ARM KDE Plasma 22.04** Kernel 5.15.32-2 aarch64 (Desktop system); hdmi audio 
 
