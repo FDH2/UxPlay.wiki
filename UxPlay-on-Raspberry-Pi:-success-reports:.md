@@ -19,7 +19,7 @@
 
 ### **Ubuntu Desktop 21.10 64-bit**. Kernel 5.13.0-1024-raspi aarch64. R Pi model 4b, 8GB; hdmi audio  
 
-  GStreamer-1.18.5 (with v4l2 patch V4L2_1_18_5_diff2.txt): 
+  GStreamer-1.18.5 (with v4l2 patch v4l2_1_18_5_diff2.txt): 
 
   UxPlay-1.51:  `uxplay -rpiwl` (Wayland) or `uxplay -rpiwl -fs` (Wayland full-screen)
   
