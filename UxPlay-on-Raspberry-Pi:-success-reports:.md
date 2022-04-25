@@ -7,7 +7,7 @@
 
    UxPlay-1.51: `uxplay -rpifb`   (using framebuffer video)
 
-* "Desktop" version (note that Manjaro Desktop runs a firewall by default: either stop it or open the default UxPlay ports and use -p option):
+* "Desktop" version :
 
    UxPlay-1.51: `uxplay -rpi -p`     (using X11 video)
 
@@ -44,7 +44,8 @@ GStreamer-1.20.1 (with v4l2 patch v4l2_1_20_0_diff2.txt):
  * "Minimal" version (without X11)
   UxPlay-1.51 `uxplay -rpifb`  : uses kmsink (framebuffer)
 
- * KDE Plasma Desktop version
+ * KDE Plasma Desktop version (note that Manjaro Desktop runs a firewall by default: either stop it or open the default UxPlay ports and use the -p option):
+
  UxPlay-1.51 `uxplay `  
 * both working well
 
