@@ -43,7 +43,7 @@ GStreamer-1.20.1 (with v4l2 patch V4L2_1_20_0_diff2.txt):
 
  * KDE Plasma Desktop version
  UxPlay-1.51 `uxplay -rpi`  
-* working well
+* both working well
 
 
 
