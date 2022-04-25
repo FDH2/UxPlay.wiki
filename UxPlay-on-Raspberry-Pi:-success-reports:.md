@@ -1,6 +1,6 @@
 # Successes 
 
-### **Raspberry Pi OS (Bullseye) Kernel 5.15.32-v8+ aarch64 and Kernel 5.15.32-v7 eabihf R Pi model 4B 8GB; hdmi audio
+### **Raspberry Pi OS (Bullseye)** Kernel 5.15.32-v8+ aarch64 and Kernel 5.15.32-v7 eabihf R Pi model 4B 8GB; hdmi audio
    Gstreamer-1.18.4 (with v4l2 patch v4l2_1_18_4_diff2.txt):
  
 * "Lite" version (without X11)
