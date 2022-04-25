@@ -44,7 +44,7 @@ GStreamer-1.20.1 (with v4l2 patch v4l2_1_20_0_diff2.txt):
   UxPlay-1.51 `uxplay -rpifb`  : uses kmsink (framebuffer)
 
  * KDE Plasma Desktop version
- UxPlay-1.51 `uxplay -rpi`  
+ UxPlay-1.51 `uxplay `  
 * both working well
 
 
