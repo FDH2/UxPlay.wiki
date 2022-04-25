@@ -7,9 +7,10 @@
 
    UxPlay-1.51: `uxplay -rpifb`   (using framebuffer video)
 
-* "Desktop" version:
+* "Desktop" version (note that Manjaro Desktop runs a firewall by default: either stop it or open the default UxPlay ports and use -p option):
 
-   UxPlay-1.51: `uxplay -rpi`     (using X11 video)
+   UxPlay-1.51: `uxplay -rpi -p`     (using X11 video)
+
 
 * both 32-bit and 64-bit  version  work well. 
 * need to install pulseaudio (and use raspi-config) to get hdmi audio working.
