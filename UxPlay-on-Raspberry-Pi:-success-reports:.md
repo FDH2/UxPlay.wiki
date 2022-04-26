@@ -22,9 +22,9 @@
 
   GStreamer-1.18.5 (with v4l2 patch v4l2_1_18_5_diff2.txt): 
 
-  UxPlay-1.51:  `uxplay -rpiwl` (Wayland) or `uxplay -rpiwl -fs` (Wayland full-screen)
+  UxPlay-1.51:  `uxplay -v4l2 -vs waylandsink` (Wayland) or `uxplay -v4l2 -vs waylandsink -fs` (Wayland full-screen)
   
-* working well 
+* working well (-rpiwl is a synonym for "-v4l2 -vs waylandsink").
 
 
 ### **Ubuntu Mate 21.10 64 bit**. Kernel 5.13.0-1025-raspi aarch64.  R Pi model 4B, 8GB ; hdmi audio 
