@@ -17,7 +17,7 @@
 
 * note that R Pi OS package `gstreamer1.0-plugins-good-1.18.4-2+~rpt1` contains only some of the backports in  the patch (it will work, but is not stable against rotations of the iOS device that change image size); a promised second update that contains the missing parts of the backports was still unreleased as of 2022-04-24.
  
-## **Ubuntu Desktop 22.04 64-bit**. Kernel 5.15.0-1005-raspi aarch64. R Pi model 4b, 8GB; hdmi audio  
+## **Ubuntu Desktop 22.04 64-bit**. Kernel 5.15.0-1005-raspi aarch64. R Pi model 4B, 8GB; hdmi audio  
 
   GStreamer-1.20.1 (with v4l2 patch v4l2_1_20_0_diff2.txt): 
 
@@ -26,7 +26,7 @@
 * working well (-rpiwl is a synonym for "-v4l2 -vs waylandsink").
 
 
-### **Ubuntu Desktop 21.10 64-bit**. Kernel 5.13.0-1024-raspi aarch64. R Pi model 4b, 8GB; hdmi audio  
+### **Ubuntu Desktop 21.10 64-bit**. Kernel 5.13.0-1024-raspi aarch64. R Pi model 4B, 8GB; hdmi audio  
 
   GStreamer-1.18.5 (with v4l2 patch v4l2_1_18_5_diff2.txt): 
 
