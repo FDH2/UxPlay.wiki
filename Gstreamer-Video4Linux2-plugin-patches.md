@@ -113,7 +113,7 @@ wget https://github.com/FDH2/UxPlay/files/8310588/v4l2_1_20_0_diff2.txt
 ```
 Build is same as above, except replace 1.18.4 with 1.20.1, 1_18_4 with 1_20_0.   (The 1_20_0 patch works with GStreamer-1.20.1)
 
-Ubuntu 22.04 uses the 5.13 kernel; the "Desktop" version uses Wayland and works well.   (Use uxplay -rpiwl -fs for the fullscreen mode on the Desktop version.)   Use "settings" to set the sound output device.
+Ubuntu 22.04 uses the 5.15 kernel; the "Desktop" version uses Wayland and works well.   (Use uxplay -rpiwl -fs for the fullscreen mode on the Desktop version.)   Use "settings" to set the sound output device.
 
 ## Non-Debian systems (e.g., Manjaro-Arm 64bit Linux for RPi 4, with GStreamer-1.20.1)
 
