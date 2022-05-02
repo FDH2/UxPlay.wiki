@@ -35,7 +35,7 @@ UxPlay will need the v4l2h264dec and v4l2convert plugins, and v4l2h264dec needs 
 * **Without the bcm2835_codec kernel module, hardware decoding of h264 video will not be available on the RPi.   Correct this before proceeding.**
 
 
-# After patching the GStreamer Video4Linux2 plugin, following these instructions, and using UxPlay-1.51, `uxplay -rpifb` will work on Raspberry Pi "Lite" systems with framebuffer video.
+# After patching the GStreamer Video4Linux2 plugin, following these instructions, and using UxPlay-1.51, `uxplay -rpifb` will work on  systems with framebuffer video (Raspberry Pi OS "Lite").
 
 ## `uxplay -rpiwl` will work on Ubuntu 20.10 or 21.04 systems with Wayland video.    On systems with X11 video, just `uxplay` or `uxplay -v4l2` should work, depending on the system (you can try specifying the videosink with the -vs option).  
 
