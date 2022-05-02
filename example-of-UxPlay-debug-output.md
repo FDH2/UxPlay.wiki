@@ -1,3 +1,5 @@
  * `uxplay -d` produced debug output showing the communications with the iOS/macOS client during the initial pairing phase, and audio/video streaming data once streaming has started.
 
-* It does **not* show debug information from GStreamer: to see that, do `export GST_DEBUG=2` in the terminal before running uxplay. (To get (much) more detailed information, increase the GST_DEBUG level to (say) 4.   See the GStreamer documentation [Basic tutorial 11: Debugging tools](https://gstreamer.freedesktop.org/documentation/tutorials/basic/debugging-tools.html) ?gi-language=c)
+* It does **not* show debug information from GStreamer: to see that, do `export GST_DEBUG=2` in the terminal before running uxplay. (To get (much) more detailed information, increase the GST_DEBUG level to (say) 4.   See the GStreamer documentation [Basic tutorial 11: Debugging tools](https://gstreamer.freedesktop.org/documentation/tutorials/basic/debugging-tools.html) for more information on debugging GStreamer.
+
+* here is an example of UxPlay-1.51 debug output [uxplay-1.51-debug-2022-04-26.txt](https://github.com/FDH2/UxPlay/files/8559852/uxplay-1.51-debug-2022-04-26.txt)
