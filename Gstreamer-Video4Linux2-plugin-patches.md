@@ -97,7 +97,7 @@ In the test on a clean install of "Lite", sound through hdmi was got to work by 
 
 ## GStreamer-1.18.5 (for Ubuntu 21.10)
 
-patch is: [v4l2_1_18_5_diff2.txt](https://github.com/FDH2/UxPlay/files/8301914/v4l2_1_18_5_diff2.txt) 
+patch is: [v4l2_1_18_5_diff2.txt](https://github.com/FDH2/UxPlay/files/8301914/v4l2_1_18_5_diff2.txt). 
 ```
 wget https://github.com/FDH2/UxPlay/files/8301914/v4l2_1_18_5_diff2.txt
 ```
@@ -107,11 +107,11 @@ Ubuntu 21.10 uses the 5.13 kernel; the "Desktop" version uses Wayland and works 
 
 ## GStreamer-1.20.1 (for Ubuntu 22.04)
 
-patch is:[v4l2_1_20_0_diff2.txt](https://github.com/FDH2/UxPlay/files/8310588/v4l2_1_20_0_diff2.txt).
+patch is: [v4l2_1_20_0_diff2.txt](https://github.com/FDH2/UxPlay/files/8310588/v4l2_1_20_0_diff2.txt).
 ```
 wget https://github.com/FDH2/UxPlay/files/8310588/v4l2_1_20_0_diff2.txt
 ```
-Build is same as above, except replace 1.18.4 with 1.20.1, 1_18_4 with 1_20_0.   (the 1_20_0 patch works with GStreamer-1.20.1)
+Build is same as above, except replace 1.18.4 with 1.20.1, 1_18_4 with 1_20_0.   (The 1_20_0 patch works with GStreamer-1.20.1)
 
 Ubuntu 22.04 uses the 5.13 kernel; the "Desktop" version uses Wayland and works well.   (Use uxplay -rpiwl -fs for the fullscreen mode on the Desktop version.)   Use "settings" to set the sound output device.
 
