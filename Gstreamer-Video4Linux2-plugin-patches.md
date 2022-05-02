@@ -42,7 +42,7 @@ UxPlay will need the v4l2h264dec and v4l2convert plugins, and v4l2h264dec needs 
 
 * **GStreamer Video4Linux2 issues are  now solved by backports from GStreamer-1.21.0.1, needed for Raspberry Pi GPU.**
 
-* **Recipes for patching The GStreamer Video4Linux2 plugin from gstreamer1.0-plugins-good are given here for (1) GStreamer-1.18.4 as used on Debian Bullseye-based systems such as Rapberry Pi OS (2) GStreamer-1.18.5 systems such as Ubuntu 21.20, and (3) GStreamer-1.20.1 systems such as Manjaro-Arm-RPi4. (These are for use until your distribution provides these updates.)**
+* **Recipes for patching The GStreamer Video4Linux2 plugin from gstreamer1.0-plugins-good are given here for (1) GStreamer-1.18.4 as used on Debian Bullseye-based systems such as Rapberry Pi OS (2) GStreamer-1.18.5 systems such as Ubuntu 21.20, and (3) GStreamer-1.20.1 systems such as Ubuntu-22.04 and Manjaro-Arm-RPi4. (These are for use until your distribution provides these updates.)**
 
 * **backport patches are only available for GStreamer-1.18.4, 1.18.5, 1.20.0, 1.20.1 (uses 1.20.0 patch).**
 
