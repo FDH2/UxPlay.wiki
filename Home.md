@@ -1,8 +1,6 @@
-Here is the full debug output of a successful start-up of AirPlay Mirroring by uxplay:
-[uxplay-1.51-debug-2022-04-26.txt](https://github.com/FDH2/UxPlay/files/8559852/uxplay-1.51-debug-2022-04-26.txt)
+Here are examples of debug output from UxPlay with the `uxplay -d` option: https://github.com/FDH2/UxPlay/wiki/example-of-UxPlay-debug-output
 
 Compare with your own debug output to see where any problem is shown.
-(from uxplay in git_master, 2022-02-19)
 
 ----------------------------------------------------------------------------------
 Here are [instructions](https://github.com/FDH2/UxPlay/wiki/NVIDIA-nvdec-and-nvenc-plugins) for building the (missing)  NVIDIA  nvdec (and nvenc) plugins in  gstreamer1.0-plugins-bad-1.16.3 or earlier, using the NVIDIA Video_Codec_SDK.   They were not supplied in binary form by Linux distributions  prior to GStreamer-1.18.x because before then,  three proprietary NVIDIA header files had to be added to the source by the user in order that they can be built.
