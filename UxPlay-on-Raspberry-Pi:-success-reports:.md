@@ -23,7 +23,7 @@
  
 ### **Ubuntu Desktop 22.04 64-bit**. Kernel 5.15.0-1005-raspi aarch64. R Pi model 4B, 8GB; hdmi audio  
 
-  GStreamer-1.20.1 (with v4l2 patch v4l2_1_20_0_diff2.txt): 
+  GStreamer-1.20.1 (with v4l2 patch v4l2_1_20_1_diff2.txt): 
 
   UxPlay-1.51:  `uxplay -v4l2 -vs waylandsink` (Wayland) or `uxplay -v4l2 -vs waylandsink -fs` (Wayland full-screen)
   
@@ -51,7 +51,7 @@ uxplay -vp h264parse -vd v4l2h264dec -vc videoconvert -vs xvimagesink -as pulses
 
 ### **Manjaro ARM 22.04**. Kernel 5.15.32-2 aarch64  R Pi model 4B, 8 GB; hdmi audio 
 
-GStreamer-1.20.1 (with v4l2 patch v4l2_1_20_0_diff2.txt): 
+GStreamer-1.20.1 (with v4l2 patch v4l2_1_20_1_diff2.txt): 
 
  * "Minimal" version (without X11)
 
