@@ -115,7 +115,7 @@ patch is: [v4l2_1_20_1_diff2.txt](https://github.com/FDH2/UxPlay/files/8633235/v
 ```
 wget https://github.com/FDH2/UxPlay/files/8633235/v4l2_1_20_1_diff2.txt
 ```
-Build is same as above, except replace 1.18.4 with 1.20.1, 1_18_4 with 1_20_0.   (The 1_20_0 patch works with GStreamer-1.20.1)
+Build is same as above, except replace 1.18.4 with 1.20.1, 1_18_4 with 1_20_1. 
 
 Ubuntu 22.04 uses the 5.15 kernel; the "Desktop" version uses Wayland and works well.  Use uxplay -rpiwl on the Desktop version (add -fs for fullscreen mode). Use "settings" to set the sound output device.
 
