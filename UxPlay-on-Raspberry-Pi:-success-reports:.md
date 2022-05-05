@@ -1,3 +1,7 @@
+
+* **Best results are either with Raspberry Pi OS Lite (framebuffer video) or Ubuntu 22.04 Desktop (Wayland video).**
+
+
 * For GStreamer patching instructions see https://github.com/FDH2/UxPlay/wiki/Gstreamer-Video4Linux2-plugin-patches
 
 ### **Raspberry Pi OS (Bullseye)** Kernel 5.15.32-v8+ aarch64 and Kernel 5.15.32-v7 eabihf R Pi model 4B 8GB; hdmi audio
