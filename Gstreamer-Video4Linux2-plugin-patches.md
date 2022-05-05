@@ -111,7 +111,7 @@ Ubuntu 21.10 uses the 5.13 kernel; the "Desktop" version uses Wayland and works 
 
 ## GStreamer-1.20.1 (for Ubuntu 22.04)
 
-patch is: [v4l2_1_20_0_diff2.txt](https://github.com/FDH2/UxPlay/files/8310588/v4l2_1_20_0_diff2.txt).
+patch is: v4l2_1_20_1_diff2.txt](https://github.com/FDH2/UxPlay/files/8633235/v4l2_1_20_1_diff2.txt).
 ```
 wget https://github.com/FDH2/UxPlay/files/8310588/v4l2_1_20_0_diff2.txt
 ```
