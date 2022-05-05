@@ -126,24 +126,17 @@ First make sure build tools such as git, gcc, cmake, patch and  pkg-config  are 
 
 The GStreamer source will be taken from the Official GStreamer site.
 
- * To patch GStreamer-1.20.0:
-
-Download the patch [v4l2_1_20_0_diff2.txt](https://github.com/FDH2/UxPlay/files/8310588/v4l2_1_20_0_diff2.txt).
+ * To patch GStreamer-1.20.0: Download the patch [v4l2_1_20_0_diff2.txt](https://github.com/FDH2/UxPlay/files/8310588/v4l2_1_20_0_diff2.txt).
 ```
 wget https://github.com/FDH2/UxPlay/files/8310588/v4l2_1_20_0_diff2.txt
 ```
 
-* To patch GStreamer-1.20.1:
-
-Download the patch [v4l2_1_20_1_diff2.txt](https://github.com/FDH2/UxPlay/files/8633235/v4l2_1_20_1_diff2.txt)
+* To patch GStreamer-1.20.1: Download the patch [v4l2_1_20_1_diff2.txt](https://github.com/FDH2/UxPlay/files/8633235/v4l2_1_20_1_diff2.txt)
 ```
 wget https://github.com/FDH2/UxPlay/files/8633235/v4l2_1_20_1_diff2.txt
 ```
 
-
- * To patch GStreamer-1.20.2:
-
-Download the patch [v4l2_1_20_2_diff2.txt](https://github.com/FDH2/UxPlay/files/8633240/v4l2_1_20_2_diff2.txt)
+ * To patch GStreamer-1.20.2: Download the patch [v4l2_1_20_2_diff2.txt](https://github.com/FDH2/UxPlay/files/8633240/v4l2_1_20_2_diff2.txt)
 ```
 wget https://github.com/FDH2/UxPlay/files/8633240/v4l2_1_20_2_diff2.txt
 ```
