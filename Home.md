@@ -1,3 +1,7 @@
+Here are [success reports](https://github.com/FDH2/UxPlay/wiki/UxPlay-on-Raspberry-Pi:-success-reports:)  of use of UxPlay on Raspberry Pi
+
+---------------------------------------------------------------------------------------
+
 Here are examples of debug output from UxPlay with the `uxplay -d` option: https://github.com/FDH2/UxPlay/wiki/example-of-UxPlay-debug-output
 
 Compare with your own debug output to see where any problem is shown.
