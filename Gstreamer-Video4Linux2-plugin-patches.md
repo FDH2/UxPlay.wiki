@@ -126,19 +126,36 @@ First make sure build tools such as git, gcc, cmake, patch and  pkg-config  are 
 
 The GStreamer source will be taken from the Official GStreamer site.
 
-Download the patch [v4l2_1_20_0_diff2.txt](https://github.com/FDH2/UxPlay/files/8310588/v4l2_1_20_0_diff2.txt). It also works for 1.20.1.
+To patch GStreamer-1.20.0:
+
+Download the patch [v4l2_1_20_0_diff2.txt](https://github.com/FDH2/UxPlay/files/8310588/v4l2_1_20_0_diff2.txt).
 ```
 wget https://github.com/FDH2/UxPlay/files/8310588/v4l2_1_20_0_diff2.txt
 ```
 
-On Manjaro, _(install package)_ = pacman -S
+To patch GStreamer-1.20.1:
+
+Download the patch [v4l2_1_20_1_diff2.txt](https://github.com/FDH2/UxPlay/files/8633235/v4l2_1_20_1_diff2.txt)
+```
+wget https://github.com/FDH2/UxPlay/files/8633235/v4l2_1_20_1_diff2.txt
+```
+
+
+To patch GStreamer-1.20.2:
+
+Download the patch [v4l2_1_20_2_diff2.txt](https://github.com/FDH2/UxPlay/files/8633240/v4l2_1_20_2_diff2.txt)
+```
+wget https://github.com/FDH2/UxPlay/files/8633240/v4l2_1_20_2_diff2.txt
+```
+
+On Manjaro (currently using GStreamer-1.20.1), _(install package)_ = pacman -S
 
 0.    _(install package)_ meson flex bison 
 1.    git clone https://gitlab.freedesktop.org/gstreamer/gstreamer.git
 2.    cd gstreamer
 3.    git checkout 1.20.1    
 4.    cd subprojects/gst-plugins-good
-5.    patch -p1 < _(path to the patch)_/v4l2_1_20_0_diff2.txt
+5.    patch -p1 < _(path to the patch)_/v4l2_1_20_1_diff2.txt
 6.    meson build
 7.    cd build
 8.    ninja
