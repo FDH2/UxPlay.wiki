@@ -13,7 +13,7 @@
 
 * "Desktop" version :
 
-   UxPlay-1.51: `uxplay -rpi `     (using X11 video)
+   UxPlay-1.51: `uxplay -rpi `   or just `uxplay` (using X11 video)
 
 
 * both 32-bit and 64-bit  version  work well. 
