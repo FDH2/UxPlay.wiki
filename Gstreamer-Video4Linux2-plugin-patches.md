@@ -118,7 +118,7 @@ Build is same as above, except replace 1.18.4 with 1.20.1, 1_18_4 with 1_20_1.
 
 Ubuntu 22.04 uses the 5.15 kernel; the "Desktop" version uses Wayland and works well.  Use uxplay -rpiwl on the Desktop version (add -fs for fullscreen mode). Use "settings" to set the sound output device.
 
-## Non-Debian systems (e.g., Manjaro-Arm 64bit Linux for RPi 4, with GStreamer-1.20.2): patch the freedesktop.org gstreamer source. 
+## Non-Debian systems (e.g., Manjaro-Arm 64bit Linux for RPi 4, with GStreamer-1.20.2): patch the official GStreamer source. 
 
 First make sure build tools such as git, gcc, cmake, patch and  pkg-config  are installed
 (packages for pkg-config can also have names  like "pkgconfig" or "pkgconf").
