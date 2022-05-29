@@ -42,7 +42,7 @@ After patching the GStreamer Video4Linux2 plugin, following these instructions, 
 * **Recipes for patching The GStreamer Video4Linux2 plugin from gstreamer1.0-plugins-good are given here for (1) GStreamer-1.18.4 as used on Debian Bullseye-based systems such as Rapberry Pi OS (2) GStreamer-1.18.5 systems such as Ubuntu 21.20, and (3) GStreamer-1.20.1 systems such as Ubuntu-22.04 as well as (4) the Arch-based GStreamer-1.20.2 system Manjaro-Arm-RPi4-22.04. (These are for use until your distribution provides these updates.)**
 
 
-## Debian-based systems (Raspberry Pi OS, Ubuntu): patch the deb package.
+## Debian-based systems (Raspberry Pi OS, Ubuntu): patch the deb package source.
 
 Before you begin, install the GStreamer packages libgstreamer1.0-dev, libgstreamer-plugins-base1.0-dev,
 which are needed in the build process. (If you have already built UxPlay, these will be already be installed.) Also install gstreamer1.0-plugins-good.
