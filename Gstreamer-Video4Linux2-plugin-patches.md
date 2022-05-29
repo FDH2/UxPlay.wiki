@@ -141,14 +141,14 @@ wget https://github.com/FDH2/UxPlay/files/8633235/v4l2_1_20_1_diff2.txt
 wget https://github.com/FDH2/UxPlay/files/8633240/v4l2_1_20_2_diff2.txt
 ```
 
-On Manjaro (currently using GStreamer-1.20.1), _(install package)_ = pacman -S
+On Manjaro (currently using GStreamer-1.20.2), _(install package)_ = pacman -S
 
 0.    _(install package)_ meson flex bison 
 1.    git clone https://gitlab.freedesktop.org/gstreamer/gstreamer.git
 2.    cd gstreamer
-3.    git checkout 1.20.1    
+3.    git checkout 1.20.2    
 4.    cd subprojects/gst-plugins-good
-5.    patch -p1 < _(path to the patch)_/v4l2_1_20_1_diff2.txt
+5.    patch -p1 < _(path to the patch)_/v4l2_1_20_2_diff2.txt
 6.    meson build
 7.    cd build
 8.    ninja
