@@ -35,20 +35,21 @@ UxPlay will need the v4l2h264dec and v4l2convert plugins, and v4l2h264dec needs 
 * **Without the bcm2835_codec kernel module, hardware decoding of h264 video will not be available on the RPi.   Correct this before proceeding.**
 
 
-###  Patching instructions for GStreamer 1.18.4 and later (backport from GStreamer development, will not be needed for GStreamer-1.22)
+##  Patching instructions for GStreamer 1.18.4 and later (backport from GStreamer development, will not be needed for GStreamer-1.22)
 
 After patching the GStreamer Video4Linux2 plugin, following these instructions, and using UxPlay-1.51 or later, `uxplay -rpifb` will work on  systems with framebuffer video (Raspberry Pi OS "Lite"); `uxplay -rpiwl` will work on Ubuntu systems with Wayland video.    On systems with X11 video, just `uxplay` or ``uxplay -rpi`` should work (you can also select different videosinks with the ```-vs``` option).  
 
 * **Recipes for patching The GStreamer Video4Linux2 plugin from gstreamer1.0-plugins-good are given here for (1) GStreamer-1.18.4 as used on Debian Bullseye-based systems such as Rapberry Pi OS (2) GStreamer-1.18.5 systems such as Ubuntu 21.20, and (3) GStreamer-1.20.1 systems such as Ubuntu-22.04 as well as (4) the Arch-based GStreamer-1.20.2 system Manjaro-Arm-RPi4-22.04. (These are for use until your distribution provides these updates.)**
 
 
+### Debian-based systems (Raspberry Pi OS, Ubuntu):
 
 Before you begin, install the GStreamer packages libgstreamer1.0-dev, libgstreamer-plugins-base1.0-dev,
 which are needed in the build process. (If you have already built UxPlay, these will be already be installed.) Also install gstreamer1.0-plugins-good.
 
-**Note: the patched version of libgstvideo4linux2.so that you will install here will get overwritten by reinstallation or installation of updates of the gstreamer1.0-plugins-good package.**
+**Note: the patched version of libgstvideo4linux2.so that you will install here will get overwritten by re-installation or installation of updates of the gstreamer1.0-plugins-good package.**
 
-## GStreamer-1.18.4 (Debian-Bullseye-based: e.g., Raspbery Pi OS.).
+#### GStreamer-1.18.4 (Debian-Bullseye-based: e.g., Raspberry Pi OS.).
 
 Download the patch: [v4l2_1_18_4_diff2.txt](https://github.com/FDH2/UxPlay/files/8295290/v4l2_1_18_4_diff2.txt); if you are doing this from the command line, use
  ```
