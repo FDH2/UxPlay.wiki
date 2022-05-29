@@ -42,14 +42,14 @@ After patching the GStreamer Video4Linux2 plugin, following these instructions, 
 * **Recipes for patching The GStreamer Video4Linux2 plugin from gstreamer1.0-plugins-good are given here for (1) GStreamer-1.18.4 as used on Debian Bullseye-based systems such as Rapberry Pi OS (2) GStreamer-1.18.5 systems such as Ubuntu 21.20, and (3) GStreamer-1.20.1 systems such as Ubuntu-22.04 as well as (4) the Arch-based GStreamer-1.20.2 system Manjaro-Arm-RPi4-22.04. (These are for use until your distribution provides these updates.)**
 
 
-### Debian-based systems (Raspberry Pi OS, Ubuntu):
+### Debian-based systems (Raspberry Pi OS, Ubuntu): patch the deb package.
 
 Before you begin, install the GStreamer packages libgstreamer1.0-dev, libgstreamer-plugins-base1.0-dev,
 which are needed in the build process. (If you have already built UxPlay, these will be already be installed.) Also install gstreamer1.0-plugins-good.
 
-**Note: the patched version of libgstvideo4linux2.so that you will install here will get overwritten by re-installation or installation of updates of the gstreamer1.0-plugins-good package.**
+* **Note: the patched version of libgstvideo4linux2.so that you will install here will get overwritten by re-installation or installation of updates of the gstreamer1.0-plugins-good package.**
 
-#### GStreamer-1.18.4 (Debian-Bullseye-based: e.g., Raspberry Pi OS.).
+#### GStreamer-1.18.4 (Debian-Bullseye-based Raspberry Pi OS.).
 
 Download the patch: [v4l2_1_18_4_diff2.txt](https://github.com/FDH2/UxPlay/files/8295290/v4l2_1_18_4_diff2.txt); if you are doing this from the command line, use
  ```
@@ -97,7 +97,7 @@ with UxPlay's -p option.
 
 In the test on a clean install of "Lite", sound through hdmi was got to work by installing pulseaudio (use raspi-config to select the sound output device).
 
-## GStreamer-1.18.5 (for Ubuntu 21.10)
+#### GStreamer-1.18.5 (for Ubuntu 21.10)
 
 patch is: [v4l2_1_18_5_diff2.txt](https://github.com/FDH2/UxPlay/files/8301914/v4l2_1_18_5_diff2.txt). 
 ```
@@ -107,7 +107,7 @@ Build is same as above, except replace 1.18.4 with 1.18.5, 1_18_4 with 1_18_5 .
 
 Ubuntu 21.10 uses the 5.13 kernel; the "Desktop" version uses Wayland and works well.   Use uxplay -rpiwl on the Desktop version (add -fs for fullscreen mode).   Use "settings" to set the sound output device.
 
-## GStreamer-1.20.1 (for Ubuntu 22.04)
+#### GStreamer-1.20.1 (for Ubuntu 22.04)
 
 patch is: [v4l2_1_20_1_diff2.txt](https://github.com/FDH2/UxPlay/files/8633235/v4l2_1_20_1_diff2.txt).
 ```
