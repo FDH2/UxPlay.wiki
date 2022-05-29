@@ -35,14 +35,11 @@ UxPlay will need the v4l2h264dec and v4l2convert plugins, and v4l2h264dec needs 
 * **Without the bcm2835_codec kernel module, hardware decoding of h264 video will not be available on the RPi.   Correct this before proceeding.**
 
 
-### After patching the GStreamer Video4Linux2 plugin, following these instructions, and using UxPlay-1.51 or later, `uxplay -rpifb` will work on  systems with framebuffer video (Raspberry Pi OS "Lite").
+###  Patching instructions for GStreamer 1.18.4 and later (backport from GStreamer developmemnt, will not be needed for GStreamer-1.22)
 
-### `uxplay -rpiwl` will work on Ubuntu 20.10 or 21.04 systems with Wayland video.    On systems with X11 video, just `uxplay` or `uxplay -v4l2` should work, depending on the system (you can try specifying the videosink with the -vs option).  
+After patching the GStreamer Video4Linux2 plugin, following these instructions, and using UxPlay-1.51 or later, `uxplay -rpifb` will work on  systems with framebuffer video (Raspberry Pi OS "Lite"); `uxplay -rpiwl` will work on Ubuntu systems with Wayland video.    On systems with X11 video, just `uxplay` or `
 
-
-* **GStreamer Video4Linux2 issues are  now solved by backports from GStreamer-1.21.0.1, needed for Raspberry Pi GPU.**
-
-* **Recipes for patching The GStreamer Video4Linux2 plugin from gstreamer1.0-plugins-good are given here for (1) GStreamer-1.18.4 as used on Debian Bullseye-based systems such as Rapberry Pi OS (2) GStreamer-1.18.5 systems such as Ubuntu 21.20, and (3) GStreamer-1.20.1 systems such as Ubuntu-22.04 and Manjaro-Arm-RPi4. (These are for use until your distribution provides these updates.)**
+* **Recipes for patching The GStreamer Video4Linux2 plugin from gstreamer1.0-plugins-good are given here for (1) GStreamer-1.18.4 as used on Debian Bullseye-based systems such as Rapberry Pi OS (2) GStreamer-1.18.5 systems such as Ubuntu 21.20, and (3) GStreamer-1.20.1 systems such as Ubuntu-22.04 as well as (4) the Arch-based GStreamer-1.20.2 system Manjaro-Arm-RPi4-22.04. (These are for use until your distribution provides these updates.)**
 
 * **backport patches are only available for GStreamer-1.18.4 and later, 1.20.0 and later (when 1.22 is released, it will not need a patch).**
 
