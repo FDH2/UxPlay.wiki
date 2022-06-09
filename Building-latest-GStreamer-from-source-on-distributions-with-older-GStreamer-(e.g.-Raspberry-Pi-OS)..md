@@ -74,7 +74,7 @@ and not all may be useful for you:
  sudo apt-get install libtwolame-dev
  sudo apt-get install libva-dev
  sudo apt-get install wayland-protocols
- sudo apt-get install libdrm-devcd 
+ sudo apt-get install libdrm-dev 
 
 ```
 ### Building GStreamer
