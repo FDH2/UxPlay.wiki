@@ -58,7 +58,7 @@ and not all may be useful for you.:
 ```
 ### Building GStreamer
 
-You will need to choose which gl-windowing system to use:
+You will need to choose which gl-windowing system to use in gst-plugis-base:
 ```
 option('gl_winsys', type : 'array',
 choices: ['x11', 'wayland', 'win32', 'winrt', 'cocoa', 'dispmanx', 'egl', 'viv-fb', 'gbm', 'android', 'auto'], 
