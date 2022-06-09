@@ -90,7 +90,7 @@ To complete the installation:
 cd build
 ninja
 sudo ninja install
-```.
+```
 
 
 
