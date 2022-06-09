@@ -61,18 +61,9 @@ and not all may be useful for you.:
 ### Building GStreamer
 
 You will need to choose which gl-windowing system to use in gst-plugins-base: the option `gl_winsys` take values that are
-'A comma separated list of opengl windows systems to enable building against`.
+'A comma separated list of opengl windows systems to enable building against'.
 Supported values are chosen from the list `x11, wayland, win32, winrt, cocoa, dispmanx, egl, viv-fb, gbm, android`.
-The alternative is the default `auto`, which searches for appropriate values.
-
-```
-option('gl_winsys', type : 'array',
-
-choices: ['x11', 'wayland', 'win32', 'winrt', 'cocoa', 'dispmanx', 'egl', 'viv-fb', 'gbm', 'android', 'auto'], 
-value : ['auto'],
-
-
-```
+The alternative is the default `auto`, which causes a search of your system  for appropriate values.
 
 Unfortunately, the default choice "auto" will incorrectly attempt to include "dispmanx" on a Raspberry Pi OS system.   This is a deprecated 32-bit windowing system that should no longer be present on the Pi, but enough pieces of it to be detected, but not to build, are left behind in Raspberry Pi OS: this will prevent GStreamer from building.
 
