@@ -68,10 +68,10 @@ Supported values are chosen from the list
 
 The alternative choice is the default `auto`, which causes a search of your system  for appropriate values.
 
-Unfortunately, the default choice "auto" will incorrectly attempt to include "dispmanx" on a Raspberry Pi OS system.   This is a deprecated 32-bit windowing system that should no longer be present on the Pi, but enough pieces of it to be detected, but not to build, are left behind in Raspberry Pi OS: this will prevent GStreamer from building.
+Unfortunately, the default choice "auto" will incorrectly attempt to include "dispmanx" on a Raspberry Pi OS system.   This is a deprecated 32-bit windowing system that should no longer be present on the Pi, but enough pieces of it to be detected, but not to build, are left behind in Raspberry Pi OS: this will prevent GStreamer from building.    Choices `X11, wayland, egl, gbm` are possible on Raspberry Pi.   The appropriate libraries must be available for the choices you make.
 
 
-A choice that works on Raspberry Pi OS (Lite) without X11, is
+A choice that works on Raspberry Pi OS (Lite) without X11, is egl:
 ```
 sudo apt-get install bison flex
 cd gstreamer
@@ -80,8 +80,9 @@ cd build
 ninja
 sudo ninja install
 ```
-Other choices for gl_winsys on Raspberry Pi might be x11 and/or wayland for desktop systems, or gbm, or maybe just nothing,
-`gl_winsys=`.
+Other choices for gl_winsys on Raspberry Pi might be x11 and/or wayland for desktop systems, or gbm ("Generic Buffer Management:
+GBM is intended to be used as a native platform for EGL on DRM or openwfd"), or maybe just nothing,
+`gl_winsys=`, for no GL widows.
 
 
 
