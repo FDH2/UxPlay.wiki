@@ -60,6 +60,19 @@ and not all may be useful for you:
  sudo apt-get install libunwind-dev
  sudo apt-get install libdw-dev
  sudo apt-get-install libraw1394-dev
+ sudo apt-get install libgmp-dev
+ sudo apt-get install libgsl-dev
+ sudo apt-get install libbz2-dev
+ sudo apt-get install libgcrypt-dev
+ sudo apt-get install libgsm1-dev
+ sudo apt-get install libvpx-dev
+ sudo apt-get install libsndio-dev
+ sudo apt-get install libopenal-dev
+ sudo apt-get install libcodec2-dev
+ sudo apt-get install libvulkan-dev
+ sudo apt-get install libsoxr-dev
+ sudo apt-get install libtwolame-dev
+ sudo apt-get install libva-dev
 
 ```
 ### Building GStreamer
