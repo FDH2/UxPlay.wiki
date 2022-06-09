@@ -55,9 +55,9 @@ and not all may be useful for you.:
  sudo apt-get install libdw-dev
  sudo apt-get-install libraw1394-dev
 
-
-### Building GStreamer
 ```
+### Building GStreamer
+
 You will need to choose which gl-windowing system to use:
 ```
 option('gl_winsys', type : 'array',
