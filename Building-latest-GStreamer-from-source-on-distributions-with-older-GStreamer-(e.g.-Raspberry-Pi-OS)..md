@@ -5,7 +5,8 @@ Start by  uninstalling all of the older GStreamer provided by your distribution.
 
 ### Get the lastest meson and ninja. 
 
-The  Bullseye version of meson is too old: if it is installed, uninstall it: `sudo apt remove meson` .
+The  Bullseye version of meson is too old: if it is installed, uninstall it:  `sudo apt remove meson` 
+(A Debian-based system will be assumed here) .
 
 Now install the latest version:
 
@@ -31,7 +32,7 @@ git clone https://gitlab.freedesktop.org/gstreamer/gstreamer
 ```
 
 You may wish to now install some optional dependencies: this is an incomplete list,
-and not all may be useful for you.:
+and not all may be useful for you:
 ```
  sudo apt-get install libfaac-dev
  sudo apt-get install libflac-dev
