@@ -2,7 +2,7 @@ If you want to build the latest GStreamer (such as 1.21 development branch) on R
 
 ### Get the lastest meson 
 
-The  Bullseye version of meson is too old:if it is installed, uninstall it: `apt remove meson` .
+The  Bullseye version of meson is too old: if it is installed, uninstall it: `apt remove meson` .
 
 Now install the latest version:
 
