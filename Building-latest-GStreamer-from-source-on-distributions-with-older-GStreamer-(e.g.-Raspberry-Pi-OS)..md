@@ -86,7 +86,7 @@ Other choices for gl_winsys on Raspberry Pi might be x11 and/or wayland for desk
 GBM is intended to be used as a native platform for EGL on DRM or openwfd"), or maybe just nothing,
 `gl_winsys=`, for no GL windows.
 
-* **The problem of incorrect selection of dispmanx  by gl_winsys=auto is probably specific to Raspberry Pi OS**.
+* **The problem of incorrect selection of dispmanx  by gl_winsys=auto is probably specific to Raspberry Pi OS**. Just use `meson build` in other cases.
 
 To complete the installation, which by default is in /usr/local:
 
