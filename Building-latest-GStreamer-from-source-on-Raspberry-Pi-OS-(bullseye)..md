@@ -1,5 +1,5 @@
 If you want to build the latest GStreamer (such as 1.21 development branch) on Raspberry Pi OS (Bullseye), 
-there are acouple of workarounds needed.
+there are a number of workarounds needed.
 
 ### Get the lastest meson 
 
