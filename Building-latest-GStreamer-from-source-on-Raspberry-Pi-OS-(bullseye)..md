@@ -1,0 +1,86 @@
+If you want to build the latest GStreamer (such as 1.21 development branch) on Raspberry Pi OS (Bullseye), there are couple of workarounds needed.
+
+### Get the lastest meson 
+
+The  Bullseye version of meson is too old:uninstall it if it is installed `apt remove meson` 
+
+```
+sudo apt-get install pip
+sudo pip3 install meson
+```
+
+Also install latest ninja:
+
+```
+git clone https://github.com/ninja-build/ninja
+cd ninja
+cmake .
+make
+sudo make install
+```
+
+Next download the latest gstreamer:
+
+```
+git clone https://gitlab.freedesktop.org/gstreamer/gstreamer
+```
+
+You may wish to now install some optional dependencies this is an incomplete list,
+and not all may be useful for you.:
+```
+ sudo apt-get install libfaac-dev
+ sudo apt-get install libflac-dev
+ sudo apt-get install libasound-dev
+ sudo apt-get install libglib2.0-dev
+ sudo apt-get install libegl1-mesa-dev
+ sudo apt-get install libgbm-dev
+ sudo apt-get install libgles2-mesa-dev
+ sudo apt-get install libglew-dev
+ sudo apt-get install libglm-dev
+ sudo apt-get install libvorbis-dev
+ sudo apt-get install libtheora-dev
+ sudo apt-get install libflac-dev
+ sudo apt-get install libdv4-dev
+ sudo apt-get install libopus-dev
+ sudo apt-get install libwavpack-dev
+ sudo apt-get install libdv4-dev
+ sudo apt-get install liba52-dev
+ sudo apt-get install libmp3lame-dev
+ sudo apt-get install libmpeg2-dev
+ sudo apt-get install libmpeg2-4-dev
+ sudo apt-get install libx264-dev
+ sudo apt-get install libx265-dev
+ sudo apt-get install libsoup2.4-dev
+ sudo apt-get install libunwind-dev
+ sudo apt-get install libdw-dev
+ sudo apt-get-install libraw1394-dev
+
+
+```
+You will need to choose which gl-windowing system to use:
+```
+option('gl_winsys', type : 'array',
+       choices : ['x11', 'wayland', 'win32', 'winrt', 'cocoa', 'dispmanx', 'egl', 'viv-fb', 'gbm', 'android', 'auto'], value : ['auto'],
+       description : 'A comma separated list of opengl windows systems to enable building against. Supported values are x11, wayland, win32, winrt, cocoa, dispmanx, egl, viv-fb, gbm, and android')
+```
+Unfortunately, the default choice "auto" will incorrectly attempt to include "dispmanx" on a Raspberry Pi OS system.   This is a deprecated 32-bit windowing system that should no longer be present on the Pi, but enough pieces of it to be detected, but not to build, are left behind in Raspberry Pi OS: this will prevent GStreamer from building.
+
+
+A choice that works on Raspberry Pi OS (Lite) without X11, is
+```
+sudo apt-get install bison flex
+cd gstreamer
+meson build -Dgst-plugins-base:gl_winsys=egl
+cd build
+ninja
+sudo nija install
+```
+The key thing is to replace the default ``gl_winsys=auto``
+with an explicit choice that does *NOT* include ``dispmanx``
+gl_winsys should be "A comma separated list of opengl windows systems to enable building against. Supported values are x11, wayland, win32, winrt, cocoa, dispmanx, egl, viv-fb, gbm, and android."
+
+
+
+
+
+
