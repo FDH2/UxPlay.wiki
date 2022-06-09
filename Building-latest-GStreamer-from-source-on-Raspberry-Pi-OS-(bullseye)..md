@@ -62,7 +62,7 @@ and not all may be useful for you.:
 ### Building GStreamer
 
 On Raspberry Pi OS, you will need to choose which gl-windowing system to use in gst-plugins-base: the option `gl_winsys` take values that are
-'A comma separated list of opengl windows systems to enable building against'.
+_'A comma separated list of opengl windows systems to enable building against'_.
 Supported values are chosen from the list 
 
 `x11, wayland, win32, winrt, cocoa, dispmanx, egl, viv-fb, gbm, android`.
