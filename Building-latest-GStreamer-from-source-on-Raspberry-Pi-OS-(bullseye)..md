@@ -19,7 +19,7 @@ make
 sudo make install
 ```
 
-Next download the latest gstreamer:
+### Next download the latest gstreamer:
 
 ```
 git clone https://gitlab.freedesktop.org/gstreamer/gstreamer
@@ -56,6 +56,7 @@ and not all may be useful for you.:
  sudo apt-get-install libraw1394-dev
 
 
+### Building GStreamer
 ```
 You will need to choose which gl-windowing system to use:
 ```
