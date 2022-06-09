@@ -2,14 +2,16 @@ If you want to build the latest GStreamer (such as 1.21 development branch) on R
 
 ### Get the lastest meson 
 
-The  Bullseye version of meson is too old:uninstall it if it is installed `apt remove meson` 
+The  Bullseye version of meson is too old:if it is installed, uninstall it: `apt remove meson` .
+
+Now install the latest version:
 
 ```
 sudo apt-get install pip
 sudo pip3 install meson
 ```
 
-Also install latest ninja:
+Also install the latest ninja:
 
 ```
 git clone https://github.com/ninja-build/ninja
@@ -25,7 +27,7 @@ sudo make install
 git clone https://gitlab.freedesktop.org/gstreamer/gstreamer
 ```
 
-You may wish to now install some optional dependencies this is an incomplete list,
+You may wish to now install some optional dependencies: this is an incomplete list,
 and not all may be useful for you.:
 ```
  sudo apt-get install libfaac-dev
@@ -58,7 +60,7 @@ and not all may be useful for you.:
 ```
 ### Building GStreamer
 
-You will need to choose which gl-windowing system to use in gst-plugis-base:
+You will need to choose which gl-windowing system to use in gst-plugins-base:
 ```
 option('gl_winsys', type : 'array',
 choices: ['x11', 'wayland', 'win32', 'winrt', 'cocoa', 'dispmanx', 'egl', 'viv-fb', 'gbm', 'android', 'auto'], 
