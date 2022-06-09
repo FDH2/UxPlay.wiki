@@ -76,11 +76,9 @@ cd gstreamer
 meson build -Dgst-plugins-base:gl_winsys=egl
 cd build
 ninja
-sudo nija install
+sudo ninja install
 ```
-The key thing is to replace the default ``gl_winsys=auto``
-with an explicit choice that does *NOT* include ``dispmanx``
-gl_winsys should be "A comma separated list of opengl windows systems to enable building against. Supported values are x11, wayland, win32, winrt, cocoa, dispmanx, egl, viv-fb, gbm, and android."
+
 
 
 
