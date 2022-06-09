@@ -80,7 +80,7 @@ cd build
 ninja
 sudo ninja install
 ```
-
+Other choices for gl_winsys on Raspberry Pi might be x11 and/or wayland for desktop systems, or gbm.
 
 
 
