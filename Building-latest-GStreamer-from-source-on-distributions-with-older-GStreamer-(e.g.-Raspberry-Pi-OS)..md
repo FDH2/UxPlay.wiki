@@ -73,6 +73,8 @@ and not all may be useful for you:
  sudo apt-get install libsoxr-dev
  sudo apt-get install libtwolame-dev
  sudo apt-get install libva-dev
+ sudo apt-get install wayland-protocols
+ sudo apt-get install libdrm-devcd 
 
 ```
 ### Building GStreamer
@@ -88,14 +90,14 @@ The alternative choice is the default value `auto`, which causes a search of you
 Unfortunately, the default choice "auto" will incorrectly attempt to include "dispmanx" on a Raspberry Pi OS system.   This is a deprecated 32-bit windowing system that should no longer be present on the Pi, but enough pieces of it to be detected, but not to build, are left behind in Raspberry Pi OS: this will prevent GStreamer from building.    Choices `x11, wayland, egl, gbm` are possible on Raspberry Pi.   The appropriate libraries must be available for the choices you explicitly  make.
 
 
-A choice that works on Raspberry Pi OS (Lite) without X11, is egl:
+A choice that works on Raspberry Pi OS (Lite) without X11, is egl,wayland:
 ```
 sudo apt-get install bison flex
 cd gstreamer
-meson build -Dgst-plugins-base:gl_winsys=egl
+meson build -Dgst-plugins-base:gl_winsys=egl,wayland
 
 ```
-Other choices for gl_winsys on Raspberry Pi might be x11 and/or wayland for desktop systems, or gbm ("Generic Buffer Management:
+Other choices for gl_winsys on Raspberry Pi might be x11 or gbm ("Generic Buffer Management:
 GBM is intended to be used as a native platform for EGL on DRM or openwfd"), or maybe just nothing,
 `gl_winsys=`, for no GL windows.
 
