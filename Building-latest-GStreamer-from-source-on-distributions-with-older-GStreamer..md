@@ -1,7 +1,9 @@
-If you want to build the latest GStreamer (such as 1.21 development branch) on Raspberry Pi OS (Bullseye), 
+If you want to build the latest GStreamer (such as the development branch, on Raspberry Pi OS (Bullseye)), 
 there are a number of workarounds needed to use a GStreamer newer than the one provided by your distribution.
 
-### Get the lastest meson 
+Start by  uninstalling all of the older GStreamer provided by your distribution.
+
+### Get the lastest meson and ninja. 
 
 The  Bullseye version of meson is too old: if it is installed, uninstall it: `sudo apt remove meson` .
 
@@ -83,6 +85,7 @@ Other choices for gl_winsys on Raspberry Pi might be x11 and/or wayland for desk
 GBM is intended to be used as a native platform for EGL on DRM or openwfd"), or maybe just nothing,
 `gl_winsys=`, for no GL windows.
 
+* **The incorrect selection gl_winsys=dispmanx issue by gl_winsys=auto is probably specific to Raspberry Pi OS**.
 
 To complete the installation:
 
