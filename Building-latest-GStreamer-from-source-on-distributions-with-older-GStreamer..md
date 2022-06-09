@@ -87,7 +87,7 @@ GBM is intended to be used as a native platform for EGL on DRM or openwfd"), or 
 
 * **The incorrect selection gl_winsys=dispmanx issue by gl_winsys=auto is probably specific to Raspberry Pi OS**.
 
-To complete the installation:
+To complete the installation, which by default is in /usr/local:
 
 ```
 cd build
