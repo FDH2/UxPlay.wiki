@@ -22,7 +22,7 @@ For the cracking of AirPlay, there are related App implementations at home and a
 
 Here, I selected the most widely used X-casting screen projection in China. I downloaded the latest version and found that it was packed, so I searched for the old version. Fortunately, I found the 7.1.0 version without packing\*. It is normal to test with IOS12. Screencasting, this article conducts a reverse analysis of this version of the App.   
 
-(_\*Added: [this still-available Android app](https://aapks.com/apk/happycast/version/35810679/dl/) seems to be what is being analysed in this article.  Added: seems gone now: was  com.hpplay.happyplay 7.1.0 APK_)
+(_\*Added: The Android app being analysed in this article appears to be com.hpplay.happyplay 7.1.0 APK_)
 
 
 ## Screen casting test
