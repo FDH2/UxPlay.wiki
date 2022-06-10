@@ -1928,7 +1928,7 @@ The audio package format is shown
 
 ![fig20a](Fig20a.JPEG)
 
-``Type = 2nd byte & 0x7F`` , only processing data of type 86 (_edited: this is incorrect, both types 86 and 96 are processed: most data is type 96 (not retransmitted)_)
+``Type = 2nd byte & 0x7F`` , only processing data of type 86 (_edited: this is an error, both types 86 and 96 are processed: most audio data is type 96 (not resent) sent through the rtp data port, type 86 is resent audio data sent via the rtp control port_)
 
 It should be noted here that if the audio data is 4 bytes and is {0x0, 0x68, 0x34, 0x0}, it means that there is no audio data and it will not be processed.
 
