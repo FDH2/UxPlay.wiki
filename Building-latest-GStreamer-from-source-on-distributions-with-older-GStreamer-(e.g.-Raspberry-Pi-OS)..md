@@ -1,7 +1,9 @@
 If you want to build the latest GStreamer (such as the development branch, on Raspberry Pi OS (Bullseye)), 
 there are a number of workarounds needed to use a GStreamer newer than the one provided by your distribution.
 
-Start by  uninstalling all of the older GStreamer provided by your distribution, if installed.
+
+Start from a system with GStreamer provided by your distribution fully installed, and uninstall it: `apt remove gstreamer1.0`.
+This should leave installed the necessary external libraries that your Gstreamer needs.
 
 ### Get the lastest meson and ninja. 
 
