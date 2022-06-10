@@ -2,7 +2,8 @@
 
 #  Patching instructions for GStreamer 1.18.4 and later (backport from GStreamer development, will not be needed for GStreamer-1.22)
 
-* An alternative to patching is to **completely replace your GStreamer with the latest development version built from source**: see [here](https://github.com/FDH2/UxPlay/wiki/Building-latest-GStreamer-from-source-on-distributions-with-older-GStreamer-(e.g.-Raspberry-Pi-OS).
+* An alternative to patching is to **completely replace your GStreamer with the latest development version built 
+from source**: see [here](https://github.com/FDH2/UxPlay/wiki/Building-latest-GStreamer-from-source-on-distributions-with-older-GStreamer-(e.g.-Raspberry-Pi-OS)).
 
 
 After patching the GStreamer Video4Linux2 plugin, following these instructions, and using UxPlay-1.51 or later, `uxplay -rpifb` will work on  systems with framebuffer video (Raspberry Pi OS "Lite"); `uxplay -rpiwl` will work on Ubuntu systems with Wayland video.    On systems with X11 video, just `uxplay` or ``uxplay -rpi`` should work (you can also select different videosinks with the ```-vs``` option).  
