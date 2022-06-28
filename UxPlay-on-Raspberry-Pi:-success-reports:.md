@@ -63,4 +63,8 @@ GStreamer-1.20.1 (with v4l2 patch v4l2_1_20_1_diff2.txt):
 * both working well
 
 
+### Manjaro ARM 22.06  RPi model 4B 8GB.
 
+*  no longer working well, bad latency.   
+
+* Perhaps something got broken in GPU support in the changes made in this release of Manjaro for RPi4 ?
