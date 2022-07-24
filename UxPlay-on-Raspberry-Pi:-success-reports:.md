@@ -60,3 +60,5 @@ uxplay -vp h264parse -vd v4l2h264dec -vc videoconvert -vs xvimagesink -as pulses
  UxPlay-1.55: "uxplay -p -bt709"  
 * working well 
 
+for the  "minimal" (no-X11) Manjaro edition, use "uxplay -p m-bt709 -vs kmssink".
+
