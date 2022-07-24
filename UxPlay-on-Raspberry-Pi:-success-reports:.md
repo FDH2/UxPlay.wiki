@@ -60,17 +60,3 @@ uxplay -vp h264parse -vd v4l2h264dec -vc videoconvert -vs xvimagesink -as pulses
  UxPlay-1.55: "uxplay -p -bt709"  
 * working well 
 
-### **Manjaro ARM 22.04**. Kernel 5.15.32-2 aarch64  R Pi model 4B, 8 GB; hdmi audio 
-
-GStreamer-1.20.1 (with v4l2 patch v4l2_1_20_1_diff2.txt): 
-
- * "Minimal" version (without X11)
-
-  UxPlay-1.51 `uxplay -vs kmssink`  : uses kmsink (framebuffer)
-
- * KDE Plasma Desktop version (note that Manjaro Desktop runs a firewall by default: either stop it or open the default UxPlay ports and use the -p option):
-
- UxPlay-1.51: `uxplay -p`  
-* both working well
-
-
