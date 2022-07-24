@@ -3,7 +3,8 @@
 
 * For GStreamer patching instructions see https://github.com/FDH2/UxPlay/wiki/Gstreamer-Video4Linux2-plugin-patches
 
-* SINCE UXPLAY-1.55, the only required uxplay option for RPi GPU support is -bt709.      This is combined with -v4l2 in option -rpi.
+* SINCE UXPLAY-1.55, the only required uxplay option for RPi GPU support is -bt709 (a workaround for Apple's use of "full-range" bt709 color
+  which is currently not recognised by the Gstreamer Video4Linux2 plugin).      This is combined with -v4l2 in option -rpi.
   For Wayland video,  -rpiwl adds -vs waylandsink to -rpi, and for framebuffer video, -rpifb adds -vs kmssink to -rpi.
 
 
