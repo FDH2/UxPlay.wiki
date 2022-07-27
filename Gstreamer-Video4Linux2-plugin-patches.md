@@ -174,8 +174,7 @@ The GStreamer source will be taken from the Official GStreamer site.
 Patches can be  found at the top of the this page.
 
 On Manjaro (currently using GStreamer-1.20.3), _(install package)_ = `pacman -S`.
-Use the patch [v4l2_1_20_3_diff3.txt](https://github.com/FDH2/UxPlay/files/9196663/v4l2_1_20_3_diff3.txt) .
-
+Use the patch [v4l2_1_20_3_diff3.txt](https://github.com/FDH2/UxPlay/files/9196663/v4l2_1_20_3_diff3.txt):
 `wget https://github.com/FDH2/UxPlay/files/9196663/v4l2_1_20_3_diff3.txt`
 
 0.    _(install package)_ meson flex bison 
