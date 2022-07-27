@@ -1,4 +1,4 @@
-### 2022-07-29 patches updated: ``v4l2_1_xx_x.diff3.txt``  **now supplies  GStreamer patches so v4l2 recognizes Apple's color settings without the "bt709" workaround.**  (from GStreamer development branch)
+### 2022-07-29 patches updated: ``v4l2_1_xx_x.diff3.txt``  **now supplies a GStreamer patch where v4l2 recognizes Apple's color settings without the "bt709" workaround.**  (from GStreamer development branch)
 
 * **do NOT use UxPlay option -bt709 (or options -rpi, -rpiwl -rpifb which use it) with these new patches.**
 
