@@ -9,15 +9,27 @@
 
 [v4l2_1_18_5_diff3.txt](https://github.com/FDH2/UxPlay/files/9196643/v4l2_1_18_5_diff3.txt)  for Ubuntu 21.10
 
+`wget https://github.com/FDH2/UxPlay/files/9196643/v4l2_1_18_5_diff3.txt`
+
 [v4l2_1_18_6_diff3.txt](https://github.com/FDH2/UxPlay/files/9196647/v4l2_1_18_6_diff3.txt)
+
+`wget https://github.com/FDH2/UxPlay/files/9196647/v4l2_1_18_6_diff3.txt`
 
 [v4l2_1_20_0_diff3.txt](https://github.com/FDH2/UxPlay/files/9196648/v4l2_1_20_0_diff3.txt)
 
+`wget https://github.com/FDH2/UxPlay/files/9196648/v4l2_1_20_0_diff3.txt`
+
 [v4l2_1_20_1_diff3.txt](https://github.com/FDH2/UxPlay/files/9196657/v4l2_1_20_1_diff3.txt)  for Ubuntu 22.04
+
+`wget https://github.com/FDH2/UxPlay/files/9196657/v4l2_1_20_1_diff3.txt`
 
 [v4l2_1_20_2_diff3.txt](https://github.com/FDH2/UxPlay/files/9196660/v4l2_1_20_2_diff3.txt)
 
+`wget https://github.com/FDH2/UxPlay/files/9196660/v4l2_1_20_2_diff3.txt`
+
 [v4l2_1_20_3_diff3.txt](https://github.com/FDH2/UxPlay/files/9196663/v4l2_1_20_3_diff3.txt)  for latest Manjaro RPi4 (2022-07-05)
+
+`wget https://github.com/FDH2/UxPlay/files/9196663/v4l2_1_20_3_diff3.txt`
 
 * 2022-03-15 patches updated: `v4l2_1_xx_x_diff.txt` replaced by ``v4l2_1_xx_x.diff2.txt`` 
 
