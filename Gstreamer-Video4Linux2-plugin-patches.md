@@ -35,7 +35,7 @@
 
 
 ### older 2022-03-15 patches
-`v4l2_1_xx_x_diff.txt` which still need the ``-bt709`` workaround (or -rpi -riwl -rpifb)
+`v4l2_1_xx_x_diff2.txt` which still need the ``-bt709`` workaround (or -rpi -riwl -rpifb)
 
 [v4l2_1_18_4_diff2.txt](https://github.com/FDH2/UxPlay/files/8295290/v4l2_1_18_4_diff2.txt)
 
