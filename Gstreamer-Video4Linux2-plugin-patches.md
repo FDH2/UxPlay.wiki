@@ -190,7 +190,7 @@ Use the patch [v4l2_1_20_3_diff3.txt](https://github.com/FDH2/UxPlay/files/91966
 10.    strip libgstvideo4linux.so
 11.    sudo cp libgstvideo4linux.so (_location_)/gstreamer-1.0/
 
-On Manjaro, (location) = `/usr/lib/`.
+On Manjaro, (_location_) = `/usr/lib/`.
 
 * **make sure that step 6 `meson build` succeeded before continuing to step 7 (it will fail if bison or flex are not installed)**
 
@@ -209,6 +209,6 @@ On Manjaro, (location) = `/usr/lib/`.
 9.    ninja
 10.    cd sys/v4l2
 11.    strip libgstv4l2videodec.so
-12.    sudo cp libgstv4l2videodec.so (location)/gstreamer-1.0/
+12.    sudo cp libgstv4l2videodec.so (_location_)/gstreamer-1.0/
 
 * **make sure that step 4 `meson build` succeeded before continuing to step 5 (it will fail if bison or flex are not installed)**
