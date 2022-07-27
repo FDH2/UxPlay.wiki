@@ -156,6 +156,8 @@ In the test on a clean install of "Lite", sound through hdmi was got to work by 
 
 ### GStreamer-1.20.1 (for Ubuntu 22.04)
 
+Procedure is same as for RPi OS, except replace  1.18.4 by 1.20.1, 1_18_4 by 1_20_1, etc.
+
 patch is: [v4l2_1_20_1_diff3.txt](https://github.com/FDH2/UxPlay/files/9196657/v4l2_1_20_1_diff3.txt).
 ```
 wget https://github.com/FDH2/UxPlay/files/9196657/v4l2_1_20_1_diff3.txt
