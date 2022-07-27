@@ -33,7 +33,7 @@
 
 
 
-### older 2022-03-15 patches`v4l2_1_xx_x_diff.txt` which need the ``-bt709`` workaround (or -rpi -riwl -rpifb)
+### older 2022-03-15 patches`v4l2_1_xx_x_diff.txt` which still need the ``-bt709`` workaround (or -rpi -riwl -rpifb)
 
 #  Patching instructions for GStreamer 1.18.4 and later (backport from GStreamer development, will not be needed for GStreamer-1.22)
 
