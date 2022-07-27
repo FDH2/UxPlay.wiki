@@ -149,7 +149,7 @@ sudo cp libgstvideo4linux2.so /usr/lib/arm-linux-gnueabihf/gstreamer-1.0/
 (`sudo systemctl start avahi-daemon`) before testing, and if the Pi is running a firewall, open up the network ports you will use 
 with UxPlay's -p option.
 
-*  If you are using the "Lite" version of Raspberry Pi OS without X11, use uxplay -rpifb. In "Desktop" versions use uxplay -rpi, or uxplay -rpiwl for Wayland graphics (This assumes UxPlay-1.51 or later).
+*  If you are using the "Lite" version of Raspberry Pi OS without X11, use uxplay -vs kmssink . In "Desktop" versions just use uxplay  (or uxplay -vs waylandsink if Wayland graphics are being used) (This assumes UxPlay-1.55 or later).   The extra option -v4l2 may also be helful.
 
 In the test on a clean install of "Lite", sound through hdmi was got to work by installing pulseaudio (use raspi-config to select the sound output device).
 
