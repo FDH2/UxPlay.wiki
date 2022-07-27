@@ -128,7 +128,7 @@ debuild
 This rebuilds the unpatched package.  When all has finished, don't worry about a message that "running debsign failed",
 and do:
 ```
-patch -p1 < (path to the patch)/v4l2_1_18_4_diff2.txt
+patch -p1 < (path to the patch)/v4l2_1_18_4_diff3.txt
 cd obj-aarch64-linux-gnu          
 ninja
 cd sys/v4l2
@@ -153,25 +153,14 @@ with UxPlay's -p option.
 
 In the test on a clean install of "Lite", sound through hdmi was got to work by installing pulseaudio (use raspi-config to select the sound output device).
 
-### GStreamer-1.18.5 (for Ubuntu 21.10)
-
-patch is: [v4l2_1_18_5_diff2.txt](https://github.com/FDH2/UxPlay/files/8301914/v4l2_1_18_5_diff2.txt). 
-```
-wget https://github.com/FDH2/UxPlay/files/8301914/v4l2_1_18_5_diff2.txt
-```
-Build is same as above, except replace 1.18.4 with 1.18.5, 1_18_4 with 1_18_5 .
-
-Ubuntu 21.10 uses the 5.13 kernel; the "Desktop" version uses Wayland and works well.   Use uxplay -rpiwl on the Desktop version (add -fs for fullscreen mode).   Use "settings" to set the sound output device.
 
 ### GStreamer-1.20.1 (for Ubuntu 22.04)
 
-patch is: [v4l2_1_20_1_diff2.txt](https://github.com/FDH2/UxPlay/files/8633235/v4l2_1_20_1_diff2.txt).
+patch is: [v4l2_1_20_1_diff3.txt](https://github.com/FDH2/UxPlay/files/9196657/v4l2_1_20_1_diff3.txt).
 ```
-wget https://github.com/FDH2/UxPlay/files/8633235/v4l2_1_20_1_diff2.txt
-```
-Build is same as above, except replace 1.18.4 with 1.20.1, 1_18_4 with 1_20_1. 
+wget https://github.com/FDH2/UxPlay/files/9196657/v4l2_1_20_1_diff3.txt
 
-Ubuntu 22.04 uses the 5.15 kernel; the "Desktop" version uses Wayland and works well.  Use uxplay -rpiwl on the Desktop version (add -fs for fullscreen mode). Use "settings" to set the sound output device.
+Just run "uxplay".  Use "settings" to set the sound output device.
 
 ## Non-Debian systems (e.g., Manjaro-Arm 64bit Linux for RPi 4, with GStreamer-1.20.2): patch the official GStreamer source. 
 
