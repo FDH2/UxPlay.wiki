@@ -149,7 +149,7 @@ sudo cp libgstvideo4linux2.so /usr/lib/arm-linux-gnueabihf/gstreamer-1.0/
 (`sudo systemctl start avahi-daemon`) before testing, and if the Pi is running a firewall, open up the network ports you will use 
 with UxPlay's -p option.
 
-*  If you are using the "Lite" version of Raspberry Pi OS without X11, use uxplay -vs kmssink . In "Desktop" versions just use uxplay  (or uxplay -vs waylandsink if Wayland graphics are being used) (This assumes UxPlay-1.55 or later).   The extra option -v4l2 may also be helful.
+*  If you are using the "Lite" version of Raspberry Pi OS without X11, use uxplay -vs kmssink . In "Desktop" versions just use uxplay  (or uxplay -vs waylandsink if Wayland graphics are being used) (This assumes UxPlay-1.55 or later).   The extra option -v4l2 may also be helpful.
 
 In the test on a clean install of "Lite", sound through hdmi was got to work by installing pulseaudio (use raspi-config to select the sound output device).
 
@@ -161,7 +161,7 @@ patch is: [v4l2_1_20_1_diff3.txt](https://github.com/FDH2/UxPlay/files/9196657/v
 wget https://github.com/FDH2/UxPlay/files/9196657/v4l2_1_20_1_diff3.txt
 ```
 
-Just run "uxplay".  Use "settings" to set the sound output device.
+"uxplay" works even if no options are specified.   Use "settings" to set the sound output device.
 
 ## Non-Debian systems (e.g., Manjaro-Arm 64bit Linux for RPi 4, with GStreamer-1.20.2): patch the official GStreamer source. 
 
@@ -169,38 +169,20 @@ First make sure build tools such as git, gcc, cmake, patch and  pkg-config  are 
 (packages for pkg-config can also have names  like "pkgconfig" or "pkgconf").
 
 The GStreamer source will be taken from the Official GStreamer site.
-
-### Patching GStreamer-1.20.x:
-
- * To patch GStreamer-1.20.0: Download the patch [v4l2_1_20_0_diff2.txt](https://github.com/FDH2/UxPlay/files/8310588/v4l2_1_20_0_diff2.txt).
-```
-wget https://github.com/FDH2/UxPlay/files/8310588/v4l2_1_20_0_diff2.txt
-```
-
-* To patch GStreamer-1.20.1: Download the patch [v4l2_1_20_1_diff2.txt](https://github.com/FDH2/UxPlay/files/8633235/v4l2_1_20_1_diff2.txt)
-```
-wget https://github.com/FDH2/UxPlay/files/8633235/v4l2_1_20_1_diff2.txt
-```
-
- * To patch GStreamer-1.20.2: Download the patch [v4l2_1_20_2_diff2.txt](https://github.com/FDH2/UxPlay/files/8633240/v4l2_1_20_2_diff2.txt)
-```
-wget https://github.com/FDH2/UxPlay/files/8633240/v4l2_1_20_2_diff2.txt
-```
-
- * To patch GStreamer-1.20.3: Download the patch [v4l2_1_20_3_diff2.txt](https://github.com/FDH2/UxPlay/files/9175144/v4l2_1_20_3_diff2.txt)
-
-```
-wget https://github.com/FDH2/UxPlay/files/9175144/v4l2_1_20_3_diff2.txt
-```
+Patches can be  found at the top of the this page.
 
 On Manjaro (currently using GStreamer-1.20.3), _(install package)_ = pacman -S
+
+Use the patch [v4l2_1_20_3_diff3.txt](https://github.com/FDH2/UxPlay/files/9196663/v4l2_1_20_3_diff3.txt) .
+
+`wget https://github.com/FDH2/UxPlay/files/9196663/v4l2_1_20_3_diff3.txt`
 
 0.    _(install package)_ meson flex bison 
 1.    git clone https://gitlab.freedesktop.org/gstreamer/gstreamer.git
 2.    cd gstreamer
 3.    git checkout 1.20.3    
 4.    cd subprojects/gst-plugins-good
-5.    patch -p1 < _(path to the patch)_/v4l2_1_20_3_diff2.txt
+5.    patch -p1 < _(path to the patch)_/v4l2_1_20_3_diff3.txt
 6.    meson build
 7.    cd build
 8.    ninja
