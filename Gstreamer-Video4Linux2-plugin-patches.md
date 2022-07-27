@@ -131,11 +131,18 @@ This rebuilds the unpatched package.  When all has finished, don't worry about a
 and do:
 ```
 patch -p1 < (path to the patch)/v4l2_1_18_4_diff3.txt
-cd obj-aarch64-linux-gnu          
+cd obj*          
 ninja
 cd sys/v4l2
 strip libgstvideo4linux2.so
+sudo cp libgstvideo4linux2.so  (location)/gstreamer-1.0/
 ```
+Here
+```
+(location) = /usr/lib/aarch64-linux-gnu  (64 bit version)
+(location) = /usr/lib/arm-linux-gnuabihf  (32 bit version)
+```
+and 
 This is on the 64-bit OS; on the 32-bit variant, the build directory is `obj-arm-linux-gnueabihf` .
 The GStreamer plugins are found in (location)/gstreamer-1.0/ where (location) is `/usr/lib/aarch64-linux-gnu` on 64-bit Raspberry Pi OS, 
 and `/usr/lib/arm-linux-gnueabihf` on the 32 bit version.  Then 
