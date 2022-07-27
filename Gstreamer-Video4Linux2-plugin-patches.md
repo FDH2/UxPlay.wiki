@@ -137,15 +137,11 @@ cd sys/v4l2
 strip libgstvideo4linux2.so
 ```
 This is on the 64-bit OS; on the 32-bit variant, the build directory is `obj-arm-linux-gnueabihf` .
-The GStreamer plugins are found in (location)/gstreamer-1.0/ where (location) is /usr/lib/aarch64-linux-gnu on 64-bit Raspberry Pi OS, 
-and /usr/lib/arm-linux-gnueabihf on the 32 bit version.  Then for the 64-bit OS
+The GStreamer plugins are found in (location)/gstreamer-1.0/ where (location) is `/usr/lib/aarch64-linux-gnu` on 64-bit Raspberry Pi OS, 
+and `/usr/lib/arm-linux-gnueabihf` on the 32 bit version.  Then 
 
 ```
-sudo cp libgstvideo4linux2.so /usr/lib/aarch64-linux-gnu/gstreamer-1.0/
-```
-and for the 32-bit OS
-```
-sudo cp libgstvideo4linux2.so /usr/lib/arm-linux-gnueabihf/gstreamer-1.0/
+sudo cp libgstvideo4linux2.so (location)/gstreamer-1.0/
 ```
 (It is possible you may need to reboot before the patch works.) Unless it is already running, you need to start avahi-daemon 
 (`sudo systemctl start avahi-daemon`) before testing, and if the Pi is running a firewall, open up the network ports you will use 
@@ -193,7 +189,7 @@ Use the patch [v4l2_1_20_3_diff3.txt](https://github.com/FDH2/UxPlay/files/91966
 9.    cd sys/v4l2
 10.    strip libgstvideo4linux.so
 
-Install libgstvideo4linux.so as for Raspberry Pi OS (above). On Manjaro, (location) = /usr/lib/.
+Install libgstvideo4linux.so as for Raspberry Pi OS (above). On Manjaro, (location) = `/usr/lib/`.
 
 * **make sure that step 6 `meson build` succeeded before continuing to step 7 (it will fail if bison or flex are not installed)**
 
