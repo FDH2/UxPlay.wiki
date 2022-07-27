@@ -142,14 +142,8 @@ Here
 (location) = /usr/lib/aarch64-linux-gnu  (64 bit version)
 (location) = /usr/lib/arm-linux-gnuabihf  (32 bit version)
 ```
-and 
-This is on the 64-bit OS; on the 32-bit variant, the build directory is `obj-arm-linux-gnueabihf` .
-The GStreamer plugins are found in (location)/gstreamer-1.0/ where (location) is `/usr/lib/aarch64-linux-gnu` on 64-bit Raspberry Pi OS, 
-and `/usr/lib/arm-linux-gnueabihf` on the 32 bit version.  Then 
-
-```
-sudo cp libgstvideo4linux2.so (location)/gstreamer-1.0/
-```
+and `obj*` is either ``obj-aarch64-linux-gnu`` or ```obj-arm-linux-gnueabihf```.
+ 
 (It is possible you may need to reboot before the patch works.) Unless it is already running, you need to start avahi-daemon 
 (`sudo systemctl start avahi-daemon`) before testing, and if the Pi is running a firewall, open up the network ports you will use 
 with UxPlay's -p option.
