@@ -1,3 +1,16 @@
+* 2022-07-29 patches updated: ``v4l2_1_xx_x.diff3.txt``  **now supplies  GStreamer patches so v4l2 recognizes Apple's color settings without the "bt709" workaround.**  (from GStreamer development branch)
+
+* **do NOT use UxPlay option -bt709 (or options -rpi, -rpiwl -rpifb which use it) with these new patches.**
+
+
+[v4l2_1_18_4_diff3.txt](https://github.com/FDH2/UxPlay/files/9196641/v4l2_1_18_4_diff3.txt)  for Raspberry Pi OS Bullseye
+[v4l2_1_18_5_diff3.txt](https://github.com/FDH2/UxPlay/files/9196643/v4l2_1_18_5_diff3.txt)  for Ubuntu 21.10
+[v4l2_1_18_6_diff3.txt](https://github.com/FDH2/UxPlay/files/9196647/v4l2_1_18_6_diff3.txt)
+[v4l2_1_20_0_diff3.txt](https://github.com/FDH2/UxPlay/files/9196648/v4l2_1_20_0_diff3.txt)
+[v4l2_1_20_1_diff3.txt](https://github.com/FDH2/UxPlay/files/9196657/v4l2_1_20_1_diff3.txt)  for Ubuntu 22.04
+[v4l2_1_20_2_diff3.txt](https://github.com/FDH2/UxPlay/files/9196660/v4l2_1_20_2_diff3.txt)
+[v4l2_1_20_3_diff3.txt](https://github.com/FDH2/UxPlay/files/9196663/v4l2_1_20_3_diff3.txt)  for latest Manjaro RPi4 (2022-07-05)
+
 * 2022-03-15 patches updated: `v4l2_1_xx_x_diff.txt` replaced by ``v4l2_1_xx_x.diff2.txt`` 
 
 #  Patching instructions for GStreamer 1.18.4 and later (backport from GStreamer development, will not be needed for GStreamer-1.22)
