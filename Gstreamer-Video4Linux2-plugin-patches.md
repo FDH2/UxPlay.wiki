@@ -107,7 +107,7 @@ which are needed in the build process. (If you have already built UxPlay, these 
 
 ### GStreamer-1.18.4 (Debian-Bullseye-based Raspberry Pi OS.).
 
-Download the patch: [v4l2_1_18_4_diff3.txt](https://github.com/FDH2/UxPlay/files/9196641/v4l2_1_18_4_diff3.txt; if you are doing this from the command line, use
+Download the patch: [v4l2_1_18_4_diff3.txt](https://github.com/FDH2/UxPlay/files/9196641/v4l2_1_18_4_diff3.txt); if you are doing this from the command line, use
  ```
 wget https://github.com/FDH2/UxPlay/files/9196641/v4l2_1_18_4_diff3.txt
 ```
