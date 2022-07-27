@@ -161,8 +161,7 @@ patch is: [v4l2_1_20_1_diff3.txt](https://github.com/FDH2/UxPlay/files/9196657/v
 ```
 wget https://github.com/FDH2/UxPlay/files/9196657/v4l2_1_20_1_diff3.txt
 ```
-
-"uxplay" works even if no options are specified.   Use "settings" to set the sound output device.
+Use "settings" to set the sound output device.
 
 ## Non-Debian systems (e.g., Manjaro-Arm 64bit Linux for RPi 4, with GStreamer-1.20.x): patch the official GStreamer source. 
 
