@@ -1,5 +1,5 @@
 ### 2022-07-29 patches (backports for GStreamer 1.18.4 and later) updated:
- ``v4l2_1_xx_x.diff3.txt``  **now supplies a  new GStreamer patch where Apple's color settings are recognized without using the "bt709" workaround.**  (from GStreamer development branch) (Apple Airplay Mirror protocol uses an uncommon "full-range" variant of bt709 color standard for HDTV Broadcasts) 
+ ``v4l2_1_xx_x.diff3.txt``  **now supplies a  new GStreamer patch where Apple's color settings are recognized without using the "bt709" workaround.**  (from GStreamer development branch) (Apple Airplay Mirror protocol uses an uncommon "full-range" variant of bt709 color standard for HDTV Broadcasts that was not previously recognized by the V4L2 plugin).
 
 * **do NOT use UxPlay option -bt709 (or convenience options -rpi, -rpiwl -rpifb which include it) with these new patches.**
 
