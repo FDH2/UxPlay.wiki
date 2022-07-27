@@ -188,7 +188,7 @@ Use the patch [v4l2_1_20_3_diff3.txt](https://github.com/FDH2/UxPlay/files/91966
 8.    ninja
 9.    cd sys/v4l2
 10.    strip libgstvideo4linux.so
-11.    sudo cp libgstvideo4linux.so (location)/gstreamer-1.0/
+11.    sudo cp libgstvideo4linux.so (_location_)/gstreamer-1.0/
 
 On Manjaro, (location) = `/usr/lib/`.
 
