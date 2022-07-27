@@ -1,6 +1,6 @@
 ### 2022-07-29 patches updated: ``v4l2_1_xx_x.diff3.txt``  **now supplies a GStreamer patch where v4l2 recognizes Apple's color settings without the "bt709" workaround.**  (from GStreamer development branch)
 
-* **do NOT use UxPlay option -bt709 (or options -rpi, -rpiwl -rpifb which use it) with these new patches.**
+* **do NOT use UxPlay option -bt709 (or convenience options -rpi, -rpiwl -rpifb which include it) with these new patches.**
 
 
 [v4l2_1_18_4_diff3.txt](https://github.com/FDH2/UxPlay/files/9196641/v4l2_1_18_4_diff3.txt)  for Raspberry Pi OS Bullseye
@@ -33,7 +33,7 @@
 
 
 
-### 2022-03-15 patches updated: `v4l2_1_xx_x_diff.txt` replaced by ``v4l2_1_xx_x.diff2.txt`` 
+### older 2022-03-15 patches`v4l2_1_xx_x_diff.txt` which need the ``-bt709`` workaround (or -rpi -riwl -rpifb)
 
 #  Patching instructions for GStreamer 1.18.4 and later (backport from GStreamer development, will not be needed for GStreamer-1.22)
 
