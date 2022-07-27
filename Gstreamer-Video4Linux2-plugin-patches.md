@@ -188,8 +188,9 @@ Use the patch [v4l2_1_20_3_diff3.txt](https://github.com/FDH2/UxPlay/files/91966
 8.    ninja
 9.    cd sys/v4l2
 10.    strip libgstvideo4linux.so
+11.    sudo cp libgstvideo4linux.so (location)/gstreamer-1.0/
 
-Install libgstvideo4linux.so as for Raspberry Pi OS (above). On Manjaro, (location) = `/usr/lib/`.
+On Manjaro, (location) = `/usr/lib/`.
 
 * **make sure that step 6 `meson build` succeeded before continuing to step 7 (it will fail if bison or flex are not installed)**
 
@@ -208,7 +209,6 @@ Install libgstvideo4linux.so as for Raspberry Pi OS (above). On Manjaro, (locati
 9.    ninja
 10.    cd sys/v4l2
 11.    strip libgstv4l2videodec.so
-
-install libgstvideo4linux.so as for Raspberry Pi OS (above).
+12.    sudo cp libgstv4l2videodec.so (location)/gstreamer-1.0/
 
 * **make sure that step 4 `meson build` succeeded before continuing to step 5 (it will fail if bison or flex are not installed)**
