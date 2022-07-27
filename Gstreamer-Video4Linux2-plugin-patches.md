@@ -35,6 +35,20 @@
 
 ### older 2022-03-15 patches`v4l2_1_xx_x_diff.txt` which still need the ``-bt709`` workaround (or -rpi -riwl -rpifb)
 
+[v4l2_1_18_4_diff2.txt](https://github.com/FDH2/UxPlay/files/8295290/v4l2_1_18_4_diff2.txt)
+
+[v4l2_1_18_5_diff2.txt](https://github.com/FDH2/UxPlay/files/8301914/v4l2_1_18_5_diff2.txt)
+
+[v4l2_1_20_0_diff2.txt](https://github.com/FDH2/UxPlay/files/8310588/v4l2_1_20_0_diff2.txt)
+
+[v4l2_1_20_1_diff2.txt](https://github.com/FDH2/UxPlay/files/8633235/v4l2_1_20_1_diff2.txt)
+
+[v4l2_1_20_2_diff2.txt](https://github.com/FDH2/UxPlay/files/8633240/v4l2_1_20_2_diff2.txt)
+
+[v4l2_1_20_3_diff2.txt](https://github.com/FDH2/UxPlay/files/9175144/v4l2_1_20_3_diff2.txt)
+
+
+
 #  Patching instructions for GStreamer 1.18.4 and later (backport from GStreamer development, will not be needed for GStreamer-1.22)
 
 * An alternative to patching is to **completely replace your GStreamer with the latest development version built 
