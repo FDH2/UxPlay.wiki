@@ -159,6 +159,7 @@ In the test on a clean install of "Lite", sound through hdmi was got to work by 
 patch is: [v4l2_1_20_1_diff3.txt](https://github.com/FDH2/UxPlay/files/9196657/v4l2_1_20_1_diff3.txt).
 ```
 wget https://github.com/FDH2/UxPlay/files/9196657/v4l2_1_20_1_diff3.txt
+```
 
 Just run "uxplay".  Use "settings" to set the sound output device.
 
