@@ -3,6 +3,7 @@
 
 * **do NOT use UxPlay option -bt709 (or convenience options -rpi, -rpiwl -rpifb which include it) with these new patches.**
 
+* **When it is released, GStreamer-1.22 will probably not need any patches.**
 
 [v4l2_1_18_4_diff3.txt](https://github.com/FDH2/UxPlay/files/9196641/v4l2_1_18_4_diff3.txt)  for Raspberry Pi OS Bullseye
 
