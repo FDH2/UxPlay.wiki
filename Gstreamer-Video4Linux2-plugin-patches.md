@@ -174,6 +174,8 @@ On Manjaro (currently using GStreamer-1.20.3), _(install package)_ = `pacman -S`
 Use the patch [v4l2_1_20_3_diff3.txt](https://github.com/FDH2/UxPlay/files/9196663/v4l2_1_20_3_diff3.txt):
 `wget https://github.com/FDH2/UxPlay/files/9196663/v4l2_1_20_3_diff3.txt`
 
+* _If Manjaro has been updated to used GStreamer-1.20.4, look for a patch at top of this page._
+
 0.    _(install package)_ meson flex bison 
 1.    git clone https://gitlab.freedesktop.org/gstreamer/gstreamer.git
 2.    cd gstreamer
