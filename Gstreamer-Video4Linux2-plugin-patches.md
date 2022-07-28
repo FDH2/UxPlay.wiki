@@ -32,7 +32,7 @@
 
 `wget https://github.com/FDH2/UxPlay/files/9196663/v4l2_1_20_3_diff3.txt`
 
-
+[v4l2_1_20_4_diff3.txt](https://github.com/FDH2/UxPlay/files/9212678/v4l2_1_20_4_diff3.txt) In anticipation of forthcoming 1.20.4 release may not apply perfectly, but should work)
 
 ### older 2022-03-15 patches
 `v4l2_1_xx_x_diff2.txt` which still need the ``-bt709`` workaround (or -rpi -riwl -rpifb)
