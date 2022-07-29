@@ -159,7 +159,7 @@ patch is: [v4l2_1_20_1_diff3.txt](https://github.com/FDH2/UxPlay/files/9196657/v
 ```
 wget https://github.com/FDH2/UxPlay/files/9196657/v4l2_1_20_1_diff3.txt
 ```
-Use "settings" to set the sound output device. Options `-v4l2 -vs glimagesink` seem to work well. 
+Use "settings" to set the sound output device. UxPlay options `-v4l2 -vs glimagesink` seem to work well. 
 
 Installation on Wayland-based Ubuntu 21.10 is similar, using the patch for  1.18.5. Here use -vs waylandsink.
 
