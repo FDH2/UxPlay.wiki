@@ -166,7 +166,7 @@ Use "settings" to set the sound output device.   Wayland-based Ubuntu 21.10 is s
 First make sure build tools such as git, gcc, cmake, and patch are installed.
 Also test for pkg-config with "which pkg-config": install it if it is not found (packages for pkg-config can also have names  like "pkgconfig" or "pkgconf").
 
-Before you begin, install the GStreamer packages needed for building UxPlay, plus the *-plugins-good package.
+Before you begin, install the GStreamer packages needed for building UxPlay, plus the GStreamer "plugins-good" package.
 
 The GStreamer source will be taken from the Official GStreamer site.
 Patches can be  found at the top of the this page.
