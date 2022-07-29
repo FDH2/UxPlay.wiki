@@ -57,7 +57,7 @@
 * An alternative to patching is to **completely replace your GStreamer with the latest development version built 
 from source**: see [here](https://github.com/FDH2/UxPlay/wiki/Building-latest-GStreamer-from-source-on-distributions-with-older-GStreamer-(e.g.-Raspberry-Pi-OS).).  However, it is much easier to just patch your distribution's GStreamer package.
 
-* **Recipes for patching The GStreamer Video4Linux2 plugin from gstreamer1.0-plugins-good are given here for (1) GStreamer-1.18.4 as used on Debian Bullseye-based systems such as Rapberry Pi OS (2) GStreamer-1.18.5 systems such as Ubuntu 21.20, and (3) GStreamer-1.20.1 systems such as Ubuntu-22.04 as well as (4) the Arch-based GStreamer-1.20.2 system Manjaro-Arm-RPi4-22.04. (These are for use until your distribution provides these updates.)**
+* **Recipes for patching The GStreamer Video4Linux2 plugin from gstreamer1.0-plugins-good are given here for (1) GStreamer-1.18.4 as used on Debian Bullseye-based systems such as Rapberry Pi OS (2) GStreamer-1.18.5 systems such as Ubuntu 21.20, and (3) GStreamer-1.20.1 systems such as Ubuntu-22.04 as well as (4) the Arch-based GStreamer-1.20.3 system Manjaro-Arm-RPi4-22.06. (These are for use until your distribution provides these updates.)**
 
 * **Note: the patched version of libgstvideo4linux2.so that you will install here will get overwritten by re-installation or installation of updates of the gstreamer1.0-plugins-good package.**
 
