@@ -161,7 +161,7 @@ wget https://github.com/FDH2/UxPlay/files/9196657/v4l2_1_20_1_diff3.txt
 ```
 Use "settings" to set the sound output device.   Wayland-based Ubuntu 21.10 is similar, using the patch for  1.18.5.
 
-## Non-Debian systems (e.g., Manjaro-Arm 64bit Linux for RPi 4) with GStreamer-1.20.x): patch the official GStreamer source. 
+## Non-Debian systems (e.g., Manjaro-Arm 64bit Linux for RPi 4) with GStreamer-1.20.x: patch the official GStreamer source. 
 
 First make sure build tools such as git, gcc, cmake, and patch are installed.
 Also test for pkg-config with "which pkg-config": install it if it is not found (packages for pkg-config can also have names  like "pkgconfig" or "pkgconf").
