@@ -168,7 +168,7 @@ Also test for pkg-config with "which pkg-config": install it if it is not found 
 
 Before you begin, install the GStreamer packages needed for building UxPlay, plus the GStreamer "plugins-good" package.
 
-The GStreamer source will be taken from the Official GStreamer site.
+The GStreamer source will be taken from the official GStreamer site.
 Patches can be  found at the top of the this page.
 
 On Manjaro (currently using GStreamer-1.20.3), _(install package)_ = `pacman -S`.
