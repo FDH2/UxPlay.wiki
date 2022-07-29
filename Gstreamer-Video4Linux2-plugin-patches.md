@@ -194,7 +194,7 @@ On Manjaro, (_location_) = `/usr/lib/`.
 
 * **make sure that step 6 `meson build` succeeded before continuing to step 7 (it will fail if bison or flex are not installed)**
 
-### To patch GStreamer < 1.20.0 , (example is 1.18.4: patches only available for 1.18.4 - 1.18.6),  using gitlab.freedesktop.org source:
+### To patch GStreamer  1.18.x , (example is 1.18.4: patches only available for 1.18.4 - 1.18.6),  using gitlab.freedesktop.org source:
 
 
 0.    _(install package)_ meson flex bison
