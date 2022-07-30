@@ -146,7 +146,8 @@ and `obj*` is either ``obj-aarch64-linux-gnu`` or ```obj-arm-linux-gnueabihf```.
 (`sudo systemctl start avahi-daemon`) before testing, and if the Pi is running a firewall, open up the network ports you will use 
 with UxPlay's -p option.
 
-*  If you are using the "Lite" version of Raspberry Pi OS without X11, use uxplay -vs kmssink . In "Desktop" versions just use uxplay  (or uxplay -vs waylandsink if Wayland graphics are being used) (This assumes UxPlay-1.55 or later).   The extra option -v4l2 may sometimes be  helpful, as may be alternative `-vs ` videosink choices on Desktop systems.
+*  If you are using the "Lite" version of Raspberry Pi OS without X11, use uxplay -vs kmssink . In "Desktop" versions just use uxplay  (or uxplay -vs waylandsink if Wayland graphics are being used) (This assumes UxPlay-1.55 or later).   The extra option -v4l2 may sometimes be  helpful, as may be alternative `-vs ` videosink choices on Desktop systems.  (These are also available as ``-rpi``, ```-rpigl```,
+`-rpifb` and ``-rpiwl``.)
 
 In the test on a clean install of "Lite", sound through hdmi was got to work by installing pulseaudio (reboot after installing, and use raspi-config to select the sound output device).
 
@@ -159,7 +160,7 @@ patch is: [v4l2_1_20_1_diff3.txt](https://github.com/FDH2/UxPlay/files/9196657/v
 ```
 wget https://github.com/FDH2/UxPlay/files/9196657/v4l2_1_20_1_diff3.txt
 ```
-Use "settings" to set the sound output device. UxPlay options `-v4l2 -vs glimagesink` seem to work well. 
+Use "settings" to set the sound output device. UxPlay options `-v4l2 -vs glimagesink` (or ``-rpigl``) seem to work well. 
 
 Installation on Wayland-based Ubuntu 21.10 is similar, using the patch for  1.18.5. Here use -vs waylandsink.
 
