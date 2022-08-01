@@ -4,7 +4,7 @@
 * For GStreamer patching instructions see https://github.com/FDH2/UxPlay/wiki/Gstreamer-Video4Linux2-plugin-patches
 
 * SINCE UXPLAY-1.56, the -bt709 option for RPi GPU support is needed if the GStreamer version is older than 1.20.4 
-and it has not been updated with the latest versions of the patches from the UxPlay wiki.  (For releases prior to 1.20.4, the GStreamer Video4Linux2 plugin does not recognize the "full-range bt709" color format used by Apple's AirPlay Mirror protocal, and needs the workaround now provided by the -bt709 option, if the patch to backport the fix from (not yet released) 1.20.4 has not been applied.) 
+and it has not been updated with the latest versions of the patches from the UxPlay wiki.  (For releases prior to 1.20.4, the GStreamer Video4Linux2 plugin does not recognize the "full-range bt709" color format used by Apple's AirPlay Mirror protocol, and needs the workaround now provided by the -bt709 option, if the patch to backport the fix from (not yet released) 1.20.4 has not been applied.) 
 
 
 
