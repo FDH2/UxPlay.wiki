@@ -1,5 +1,4 @@
 
-* **Best results so far are either with framebuffer video without X11 (e.g. Raspberry Pi OS "Lite", Manjaro "Minimal") or  Desktop systems (e.g. Ubuntu 22.04 Desktop with WayLand video). Also Manjaro **
 
 * For GStreamer patching instructions see https://github.com/FDH2/UxPlay/wiki/Gstreamer-Video4Linux2-plugin-patches
 
