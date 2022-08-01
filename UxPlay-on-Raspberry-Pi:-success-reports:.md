@@ -12,17 +12,17 @@ and it has not been updated with the latest versions of the patches from the UxP
  
 * "Lite" version (without X11)
 
-   UxPlay-1.51: `uxplay -rpifb`   (using framebuffer video)
+   UxPlay-1.56: `uxplay -rpifb`   (using framebuffer video)
 
 * "Desktop" version :
 
-   UxPlay-1.51: `uxplay -rpi ` (using X11 video)
+   UxPlay-1.56: ` uxplay` or `uxplay -rpi ` (using X11 video)
 
 
 * both 32-bit and 64-bit  version  work well. 
 * need to install pulseaudio (and use raspi-config) to get hdmi audio working.
 
-* note that R Pi OS package `gstreamer1.0-plugins-good-1.18.4-2+~rpt1` contains only some of the backports in  the patch (it will work, but is not stable against rotations of the iOS device that change image size); a promised second update that contains the missing parts of the backports was still unreleased as of 2022-04-24.
+* note that R Pi OS package `gstreamer1.0-plugins-good-1.18.4-2+~rpt1` contains only some of the backports in the patch (it will work, but is not stable against rotations of the iOS device that change image size, and needs -bt709 option); 
  
 ### **Ubuntu Desktop 22.04 64-bit**. Kernel 5.15.0-1005-raspi aarch64. R Pi model 4B, 8GB; hdmi audio  
 
