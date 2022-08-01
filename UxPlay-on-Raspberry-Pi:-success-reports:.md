@@ -9,7 +9,7 @@ and it has not been updated with the latest versions of the patches from the UxP
 
 
 ### **Raspberry Pi OS (Bullseye)** Kernel 5.15.32-v8+ aarch64 and Kernel 5.15.32-v7 eabihf R Pi model 4B 8GB; hdmi audio
-   Gstreamer-1.18.4 (with v4l2 patch v4l2_1_18_4_diff2.txt):
+   Gstreamer-1.18.4 (with v4l2 patch v4l2_1_18_4_diff3.txt):
  
 * "Lite" version (without X11)
 
@@ -27,7 +27,7 @@ and it has not been updated with the latest versions of the patches from the UxP
  
 ### **Ubuntu Desktop 22.04 64-bit**. Kernel 5.15.0-1005-raspi aarch64. R Pi model 4B, 8GB; hdmi audio  
 
-  GStreamer-1.20.1 (with v4l2 patch v4l2_1_20_1_diff2.txt): 
+  GStreamer-1.20.1 (with v4l2 patch v4l2_1_20_1_diff3.txt): 
 
   UxPlay-1.56:  `uxplay -v4l2 -vs glimagesink (or -rpigl) works well.
   
