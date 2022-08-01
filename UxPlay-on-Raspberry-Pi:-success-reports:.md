@@ -3,9 +3,9 @@
 
 * For GStreamer patching instructions see https://github.com/FDH2/UxPlay/wiki/Gstreamer-Video4Linux2-plugin-patches
 
-* SINCE UXPLAY-1.55, the only required uxplay option for RPi GPU support is -bt709 (a workaround for Apple's use of "full-range" bt709 color
-  which is currently not recognised by the Gstreamer Video4Linux2 plugin).      This is combined with -v4l2 in option -rpi.
-  For Wayland video,  -rpiwl adds -vs waylandsink to -rpi, and for framebuffer video, -rpifb adds -vs kmssink to -rpi.
+* SINCE UXPLAY-1.56, the -bt709 option for RPi GPU support is needed if the GStreamer version is older than 1.20.4 
+and it has not been updated with the latest versions of the patches from the UxPlay wiki.  (For releases prior to 1.20.4, the GStreamer Video4Linux2 plugin does not recognize the "full-range bt709" color format used by Apple's AirPlay Mirror protocal, and needs the workaround now provided by the -bt709 option, if the patch to backport the fix from (not yet released) 1.20.4 has not been applied.) 
+
 
 
 ### **Raspberry Pi OS (Bullseye)** Kernel 5.15.32-v8+ aarch64 and Kernel 5.15.32-v7 eabihf R Pi model 4B 8GB; hdmi audio
@@ -29,10 +29,8 @@
 
   GStreamer-1.20.1 (with v4l2 patch v4l2_1_20_1_diff2.txt): 
 
-  UxPlay-1.51:  `uxplay -v4l2 -vs waylandsink` (Wayland) or `uxplay -v4l2 -vs waylandsink -fs` (Wayland full-screen)
+  UxPlay-1.56:  `uxplay -v4l2 -vs glimagesink (or -rpigl) works well.
   
-* working well (-rpiwl is a synonym for "-v4l2 -vs waylandsink").
-
 
 ### **Ubuntu Desktop 21.10 64-bit**. Kernel 5.13.0-1024-raspi aarch64. R Pi model 4B, 8GB; hdmi audio  
 
