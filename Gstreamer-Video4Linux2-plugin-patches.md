@@ -153,7 +153,7 @@ with UxPlay's -p option.
 In the test on a clean install of "Lite", sound through hdmi was got to work by installing pulseaudio (reboot after installing, and use raspi-config to select the sound output device).
 
 
-### GStreamer-1.20.1 (for Ubuntu 22.04)
+### GStreamer-1.20.1 (for Ubuntu 22.04 LTS "jammy")
 
 Procedure is same as for RPi OS, except replace  1.18.4 by 1.20.1, 1_18_4 by 1_20_1, etc.
 
@@ -162,6 +162,10 @@ patch is: [v4l2_1_20_1_diff3.txt](https://github.com/FDH2/UxPlay/files/9196657/v
 wget https://github.com/FDH2/UxPlay/files/9196657/v4l2_1_20_1_diff3.txt
 ```
 Use "settings" to set the sound output device. UxPlay options `-v4l2 -vs glimagesink` (or ``-rpigl``) seem to work well. 
+
+### GStreamer-1.20.3  (For Ubuntu 22.04.1, LTS "jammy update")
+
+Same as above, but replace 1.20.1 , 1_20_1 by 1.20.3 and 1_20_3.    In this case some tests in debuild also fail, after recompilation is complete. This seems to be because Ubuntu 22.04.1 updates some of gstreamer to 1.20.3, but left the base packages at version 1.20.1.  The failed tests do not involve video4linux2, so don't matter.  Ignore them and continue to the patching strep.
 
 Installation on Wayland-based Ubuntu 21.10 is similar, using the patch for  1.18.5. Here use -vs waylandsink.
 
