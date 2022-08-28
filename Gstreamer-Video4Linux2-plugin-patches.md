@@ -167,7 +167,11 @@ Use "settings" to set the sound output device. UxPlay options `-v4l2 -vs glimage
 
 ### GStreamer-1.20.3  (For Ubuntu 22.04.1, LTS "jammy update")
 
-Same as above, but replace 1.20.1 , 1_20_1 by 1.20.3 and 1_20_3.    In this case some tests in debuild also fail, after recompilation is complete. This seems to be because Ubuntu 22.04.1 updates some of gstreamer to 1.20.3, but left the base packages at version 1.20.1.  The failed tests do not involve video4linux2, so don't matter.  Ignore them and continue to the patching strep.
+Same as above, but replace 1.20.1 , 1_20_1 by 1.20.3 and 1_20_3.  
+
+patch is now https://github.com/FDH2/UxPlay/files/9196663/v4l2_1_20_3_diff3.txt
+
+In this case some tests in debuild also fail, after recompilation is complete. This seems to be because Ubuntu 22.04.1 updates some of gstreamer to 1.20.3, but left the base packages at version 1.20.1.  The failed tests do not involve video4linux2, so don't matter.  Ignore them and continue to the patching strep.
 
 Installation on Wayland-based Ubuntu 21.10 is similar, using the patch for  1.18.5. Here use -vs waylandsink.
 
