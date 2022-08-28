@@ -24,9 +24,9 @@ and it has not been updated with the latest versions of the patches from the UxP
 
 * note that R Pi OS package `gstreamer1.0-plugins-good-1.18.4-2+~rpt1` contains only some of the backports in the patch (it will work, but is not stable against rotations of the iOS device that change image size, and needs -bt709 option); 
  
-### **Ubuntu Desktop 22.04 64-bit**. Kernel 5.15.0-1005-raspi aarch64. R Pi model 4B, 8GB; hdmi audio  
+### **Ubuntu Desktop 22.04.1 64-bit**. Kernel 5.15.0-1005-raspi aarch64. R Pi model 4B, 8GB; hdmi audio  
 
-  GStreamer-1.20.1 (with v4l2 patch v4l2_1_20_1_diff3.txt): 
+  GStreamer-1.20.3 (with v4l2 patch v4l2_1_20_3_diff3.txt): 
 
   UxPlay-1.56:  `uxplay -v4l2 -vs glimagesink (or -rpigl) works well.
   
