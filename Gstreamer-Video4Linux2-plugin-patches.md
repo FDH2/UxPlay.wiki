@@ -107,7 +107,7 @@ lsmod | grep bcm
 ```
 This should show that the bcm2835_codec module is present.
 
-* **Without the bcm2835_codec kernel module, and the video4linux2 decoders, hardware decoding of h264 video will not be available on the RPi.   Correct this before proceeding.   The most likely cause is that firmware is not updated, or that kernel modules that access the firmware are missing**
+* **Without the bcm2835_codec kernel module, and the video4linux2 decoders, hardware decoding of h264 video will not be available on the RPi.   Correct this before proceeding.   The most likely cause is that firmware is not updated, or that kernel modules that access the firmware are missing.**
 
 
 
