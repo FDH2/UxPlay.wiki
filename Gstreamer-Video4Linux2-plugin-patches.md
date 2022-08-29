@@ -52,7 +52,7 @@
 
 
 
-#  Patching instructions for GStreamer 1.18.4 and later (backport from GStreamer development, will not be needed for GStreamer-1.22)
+#  Patching instructions for GStreamer 1.18.4 and later (backport from GStreamer development, will not be needed for GStreamer-1.22): **tested on R Pi model 4B, also confirmed to work on model 3B+**.
 
 * An alternative to patching is to **completely replace your GStreamer with the latest development version built 
 from source**: see [here](https://github.com/FDH2/UxPlay/wiki/Building-latest-GStreamer-from-source-on-distributions-with-older-GStreamer-(e.g.-Raspberry-Pi-OS).).  However, it is much easier to just patch your distribution's GStreamer package.
@@ -61,8 +61,16 @@ from source**: see [here](https://github.com/FDH2/UxPlay/wiki/Building-latest-GS
 
 * **Note: the patched version of libgstvideo4linux2.so that you will install here will get overwritten by re-installation or installation of updates of the gstreamer1.0-plugins-good package.**
 
+## First check that your Raspberry Pi's *firmware* is up to date
 
-Before starting, verify that you have a complete Video4linux2 plugin in the installed gstreamer1.0-plugins-good package from your distribution , using `gst-inspect-1.0 video4linux2`   (In Debian-based systems, this requires that gstreamer1.0-tools is installed):
+The Video4Linux2 plugin uses the firmware for the Broadcom GPU which is written in the Pi's EEPROM chip.  To check that the firmware is up to date, run
+```
+sudo rpi-eeprom-update
+```
+It this shows updates are available, run "`sudo rpi-eeprom-update -a`", and then reboot to install them.  
+After the reboot, run "`sudo rpi-eeprom-update`" agin to verify that the update was done.
+
+Next, verify that you have a complete Video4linux2 plugin in the installed gstreamer1.0-plugins-good package from your distribution , using `gst-inspect-1.0 video4linux2`   (In Debian-based systems, this requires that gstreamer1.0-tools is installed):
 
 ```
 pi@raspberrypi:~ $ gst-inspect-1.0 video4linux2
@@ -92,11 +100,14 @@ Plugin Details:
   +-- 9 elements
   +-- 1 device providers
 ```
-UxPlay will need the v4l2h264dec and v4l2convert plugins, and v4l2h264dec needs to have fixes from gstreamer-1.21 development series backported to it.   If none of the decoders, encoders and converters are shown, your system may be missing a required kernel module such as **bcm2835_codec.ko**.   (This was the case found on a "pure Debian" image for the RPi, presumably because the BCM2835 GPU drivers are "non-free", so Debian avoids them as much as possible.).
+UxPlay will need the v4l2h264dec and v4l2convert plugins, and v4l2h264dec needs to have fixes from gstreamer-1.21 development series backported to it.   If none of the decoders, encoders and converters are shown, your system may be missing a required kernel module such as **bcm2835_codec.ko**.   (This was the case found on a "pure Debian" image for the RPi, presumably because the BCM2835 GPU drivers are "non-free", so Debian avoids them as much as possible.).    Check for the Broadcom kernel drivers with
 
-* **If the decoders etc are missing, you may have old firmware, and need a firmware update: use "`sudo rpi-eeprom-update`" to check if you need to update the R Pi firmware:  if it says there is an update available, just reboot and it will be installed.
+```
+lsmod | grep bcm
+```
+This should show that the bcm2835_codec module is present.
 
-* **Without the bcm2835_codec kernel module, hardware decoding of h264 video will not be available on the RPi.   Correct this before proceeding.**
+* **Without the bcm2835_codec kernel module, and the video4linux2 decoders, hardware decoding of h264 video will not be available on the RPi.   Correct this before proceeding.   The most likely cause is that firmware is not updated, or that kernel modules that access the firmware are missing**
 
 
 
