@@ -63,7 +63,7 @@ from source**: see [here](https://github.com/FDH2/UxPlay/wiki/Building-latest-GS
 
 ## First check that your Raspberry Pi's *firmware* is up to date
 
-The Video4Linux2 plugin works by using a kernel model to access the firmware for the Broadcom GPU which is written in the Pi's EEPROM chip.  To check that the firmware is up to date, run
+The Video4Linux2 plugin works by using a kernel module to access the firmware for the Broadcom GPU which is written in the Pi's EEPROM chip.  To check that the firmware is up to date, run
 ```
 sudo rpi-eeprom-update
 ```
