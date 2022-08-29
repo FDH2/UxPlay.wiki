@@ -165,7 +165,7 @@ with UxPlay's -p option.
 
 In the test on a clean install of "Lite", sound through hdmi was got to work by installing pulseaudio (reboot after installing, and use raspi-config to select the sound output device).
 
-* **NOTE: sometimes just "uxplay" with _no_ options gives better performance that using -v4l2 option.  This seem to vary between different operating system distributions and versions.  Explore using/not using -v4l2 and choosing different videosinks**.
+* **NOTE: sometimes just "uxplay" with _no_ options gives better performance than using the -v4l2 option.  This seem to vary between different operating system distributions and versions.  Explore using/not using -v4l2 and choosing different videosinks**.
 
 ### GStreamer-1.20.1 (for Ubuntu 22.04 LTS "jammy")
 
