@@ -145,7 +145,7 @@ patch -p1 < (path to the patch)/v4l2_1_18_4_diff3.txt
 cd obj*          
 ninja
 ```
-The build system "ninja" should report something like "[24/24] Linking target sys/v4l2/libgstvideo4linux2.so" to show that the patched rebuild was successful.   Then install it by stripping it (removing debug symbols) and overwriting the unpatched copy of libgstvideo4linux2.so that came with your distribution.
+The build system "ninja" should report something like "[24/24] Linking target sys/v4l2/libgstvideo4linux2.so" to show that the patched rebuild was successful.   Then install the new patched version of libgstvideo4linux2.so by by stripping it (removing debug symbols) and overwriting the unpatched version that came with your distribution.
 ```
 cd sys/v4l2
 strip libgstvideo4linux2.so
