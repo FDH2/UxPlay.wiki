@@ -52,7 +52,7 @@
 
 
 
-#  Patching instructions for GStreamer 1.18.4 and later (backport from GStreamer development, will not be needed for GStreamer-1.22): **tested on R Pi model 4B, also confirmed to work on model 3B+**.
+#  Patching instructions for GStreamer 1.18.4 and later (backport from GStreamer development, will not be needed for GStreamer-1.22): _tested on R Pi model 4B, also confirmed to work on model 3B+_.
 
 * An alternative to patching is to **completely replace your GStreamer with the latest development version built 
 from source**: see [here](https://github.com/FDH2/UxPlay/wiki/Building-latest-GStreamer-from-source-on-distributions-with-older-GStreamer-(e.g.-Raspberry-Pi-OS).).  However, it is much easier to just patch your distribution's GStreamer package.
