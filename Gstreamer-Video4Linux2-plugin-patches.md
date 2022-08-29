@@ -68,7 +68,7 @@ The Video4Linux2 plugin works by using a kernel module to access the firmware fo
 sudo rpi-eeprom-update
 ```
 It this shows updates are available, run "`sudo rpi-eeprom-update -a`", and then reboot to install them.  
-After the reboot, run "`sudo rpi-eeprom-update`" agin to verify that the update was done.
+After the reboot, run "`sudo rpi-eeprom-update`" again to verify that the firmware is now up to date.
 
 Next, verify that you have a complete Video4linux2 plugin in the installed gstreamer1.0-plugins-good package from your distribution , using `gst-inspect-1.0 video4linux2`   (In Debian-based systems, this requires that gstreamer1.0-tools is installed):
 
