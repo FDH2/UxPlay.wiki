@@ -186,8 +186,10 @@ Use "settings" to set the sound output device. UxPlay options `-v4l2 -vs glimage
 
 Same as above, but replace 1.20.1 , 1_20_1 by 1.20.3 and 1_20_3.  
 
-patch is now https://github.com/FDH2/UxPlay/files/9196663/v4l2_1_20_3_diff3.txt
-
+patch is: [v4l2_1_20_3_diff3.txt](https://github.com/FDH2/UxPlay/files/9196663/v4l2_1_20_3_diff3.txt)
+```
+wget https://github.com/FDH2/UxPlay/files/9196663/v4l2_1_20_3_diff3.txt
+```
 In this case, with Ubuntu-22.04.1, some post-recompilation testing steps in debuild  also fail, before "debsign" is reached. This seems to be because Ubuntu 22.04.1 updated some of gstreamer to 1.20.3, but left the installed base packages at version 1.20.1.  The failed tests do not involve video4linux2, so they don't matter.  Ignore them and continue to the patching step.
 
 
