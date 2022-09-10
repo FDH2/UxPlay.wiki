@@ -7,22 +7,22 @@ and it has not been updated with the latest versions of the patches from the UxP
 
 
 
-### **Raspberry Pi OS (Bullseye)** Kernel 5.15.32-v8+ aarch64 and Kernel 5.15.32-v7 eabihf R Pi model 4B 8GB; hdmi audio
-   Gstreamer-1.18.4 (with v4l2 patch v4l2_1_18_4_diff3.txt):
- 
-* "Lite" version (without X11)
+### **Raspberry Pi OS (Bullseye)** Kernel 5.15.61-v8+ aarch64 or Kernel 5.15.32-v7 eabihf R Pi model 4B 8GB; hdmi audio.
+   Gstreamer-1.18.4 (**unpatched**, with latest update gstreamer1.0-plugins-good 1.18.4-2+deb11u1+rpt1), firmware version  
+   (given by `rpi-eeprom-update`) was 000138a1.
 
-   UxPlay-1.56: `uxplay -rpifb`   (using framebuffer video)
+* UxPlay-1.56: `uxplay -rpifb -bt709` or ``uxplay -bt709 -vs kmssink`` 
+
+  (using framebuffer video)
 
 * "Desktop" version :
 
-   UxPlay-1.56: ` uxplay` or `uxplay -rpi ` (using X11 video)
+   UxPlay-1.56: ` uxplay -bt709` or ``uxplay -rpi -bt709`` (using X11 video)
 
 
 * both 32-bit and 64-bit  version  work well. 
 * need to install pulseaudio (and use raspi-config) to get hdmi audio working.
 
-* note that R Pi OS package `gstreamer1.0-plugins-good-1.18.4-2+~rpt1` contains only some of the backports in the patch (it will work, but is not stable against rotations of the iOS device that change image size, and needs -bt709 option); 
  
 ### **Ubuntu Desktop 22.04.1 64-bit**. Kernel 5.15.0-1005-raspi aarch64. R Pi model 4B, 8GB; hdmi audio  
 
