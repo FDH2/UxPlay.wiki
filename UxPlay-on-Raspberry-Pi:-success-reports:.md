@@ -24,11 +24,11 @@ and it has not been updated with the latest versions of the patches from the UxP
 * need to install pulseaudio (and use raspi-config) to get hdmi audio working.
 
  
-### **Ubuntu Desktop 22.04.1 64-bit**. Kernel 5.15.0-1005-raspi aarch64. R Pi model 4B, 8GB; hdmi audio  
+### **Ubuntu Desktop 22.04.1 64-bit**. Kernel 5.15.0-1014-raspi aarch64. R Pi model 4B, 8GB; hdmi audio  
 
   GStreamer-1.20.3 (with v4l2 patch v4l2_1_20_3_diff3.txt): 
 
-  UxPlay-1.56:  `uxplay -v4l2 -vs glimagesink (or -rpigl) works well.
+  UxPlay-1.56:  `uxplay` works well.
   
 
 ### **Ubuntu Desktop 21.10 64-bit**. Kernel 5.13.0-1024-raspi aarch64. R Pi model 4B, 8GB; hdmi audio  
