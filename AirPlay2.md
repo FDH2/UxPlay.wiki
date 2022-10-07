@@ -3,7 +3,6 @@
 ## Foreword
 
 For the AirPlay2 protocol, this paper selects an online app and performs reverse analysis to achieve the crack of the
-
 AirPlay2 protocol and implements the screen demo.
 
 Here are some of the knowledge points covered in this article:
