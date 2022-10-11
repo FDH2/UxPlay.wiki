@@ -26,7 +26,9 @@ and it has not been updated with the latest versions of the patches from the UxP
 ### **Ubuntu Desktop 22.10 64-bit**.   Kernel 5.19.0-1002-rapi aarch64.  R Pi model 4B; hdmi audio.
 GStreamer-1.20.3 (with v4l2 patch v4l2_1_20_3_diff3.txt)
 
-UxPlay-1.56  (package supplied by Ubuntu, after gstreamer1.0-libav and gstreamer-1.0-plugins-bad were installed ):   `uxplay` works well.
+UxPlay-1.56  (package supplied by Ubuntu, after gstreamer1.0-libav and gstreamer-1.0-plugins-bad were installed ):  
+
+ `uxplay` works well.
 
 ### **Ubuntu Desktop 22.04.1 64-bit**. Kernel 5.15.0-1014-raspi aarch64. R Pi model 4B, 8GB; hdmi audio  
 
