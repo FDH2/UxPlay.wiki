@@ -182,7 +182,7 @@ Use "settings" to set the sound output device. UxPlay options `-v4l2 -vs glimage
 
 * Installation on Wayland-based Ubuntu 21.10 is similar, using the patch for  1.18.5. Here use -vs waylandsink.
 
-### GStreamer-1.20.3  (For Ubuntu 22.04.1, LTS "jammy update")
+### GStreamer-1.20.3  (For Ubuntu 22.04.1, LTS "jammy update", and Ubuntu-22.10 "kinetic kudu")
 
 Same as above, but replace 1.20.1 , 1_20_1 by 1.20.3 and 1_20_3.  
 
