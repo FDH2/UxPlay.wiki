@@ -33,7 +33,9 @@
 
 `wget https://github.com/FDH2/UxPlay/files/9196663/v4l2_1_20_3_diff3.txt`
 
-[v4l2_1_20_4_diff3.txt](https://github.com/FDH2/UxPlay/files/9212951/v4l2_1_20_4_diff3.txt) In anticipation of forthcoming 1.20.4 release _(may not apply perfectly if the released version of 1.20.4 has been updated after preparation of this patch, but should work)_.
+[v4l2_1_20_4_diff3.txt](https://github.com/FDH2/UxPlay/files/9212951/v4l2_1_20_4_diff3.txt) latest release 2022-10-12.
+
+`wget https://github.com/FDH2/UxPlay/files/9212951/v4l2_1_20_4_diff3.txt`
 
 ### older 2022-03-15 patches `v4l2_1_xx_x_diff2.txt` which still need the ``-bt709`` workaround 
 [v4l2_1_18_4_diff2.txt](https://github.com/FDH2/UxPlay/files/8295290/v4l2_1_18_4_diff2.txt)
