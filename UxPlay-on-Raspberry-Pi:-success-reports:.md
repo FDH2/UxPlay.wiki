@@ -23,7 +23,7 @@ and it has not been updated with the latest versions of the patches from the UxP
 * both 32-bit and 64-bit  version  work well. 
 * need to install pulseaudio (and use raspi-config) to get hdmi audio working.
 
-### **Ubuntu Desktop 22.10 64-bit**.   Kernel 5.19.0-1002-rapi aarch64.  R Pi model 4B; hdmi audio.
+### **Ubuntu Desktop 22.10 64-bit**.   Kernel 5.19.0-1002-raspi aarch64.  R Pi model 4B; hdmi audio.
 GStreamer-1.20.3 (with v4l2 patch v4l2_1_20_3_diff3.txt)
 
 UxPlay-1.56  (package supplied by Ubuntu, after gstreamer1.0-libav and gstreamer-1.0-plugins-bad were installed ):  
@@ -36,16 +36,6 @@ UxPlay-1.56  (package supplied by Ubuntu, after gstreamer1.0-libav and gstreamer
 
   UxPlay-1.56:  `uxplay` works well.
   
-
-### **Ubuntu Desktop 21.10 64-bit**. Kernel 5.13.0-1024-raspi aarch64. R Pi model 4B, 8GB; hdmi audio  
-
-  GStreamer-1.18.5 (with v4l2 patch v4l2_1_18_5_diff2.txt): 
-
-  UxPlay-1.51:  `uxplay -v4l2 -vs waylandsink` (Wayland) or `uxplay -v4l2 -vs waylandsink -fs` (Wayland full-screen)
-  
-* working well (-rpiwl is a synonym for "-v4l2 -vs waylandsink").
-
-
 ### **Ubuntu Mate 22.04.1 64 bit**. Kernel 5.15.0-1014-raspi aarch64.  R Pi model 4B, 8GB ; hdmi audio 
 
   GStreamer-1.20.3 (with v4l2 patch v4l2_1_20_3_diff3.txt): 
@@ -55,6 +45,14 @@ UxPlay-1.56  (package supplied by Ubuntu, after gstreamer1.0-libav and gstreamer
 uxplay -vp h264parse -vd v4l2h264dec -vc videoconvert -vs xvimagesink -as pulsesink 
 ```
  * working well
+
+### **Ubuntu Desktop 21.10 64-bit**. Kernel 5.13.0-1024-raspi aarch64. R Pi model 4B, 8GB; hdmi audio  
+
+  GStreamer-1.18.5 (with v4l2 patch v4l2_1_18_5_diff2.txt): 
+
+  UxPlay-1.51:  `uxplay -v4l2 -vs waylandsink` (Wayland) or `uxplay -v4l2 -vs waylandsink -fs` (Wayland full-screen)
+  
+* working well (-rpiwl is a synonym for "-v4l2 -vs waylandsink").
 
 ### **Manjaro ARM 22.06** kernel 5.15.56-1-MANJARO-ARM-RPI RPi model 4B 8GB.
 
