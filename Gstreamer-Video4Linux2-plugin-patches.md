@@ -100,7 +100,11 @@ Plugin Details:
   +-- 9 elements
   +-- 1 device providers
 ```
-UxPlay will need the v4l2h264dec and v4l2convert plugins, and v4l2h264dec needs to have fixes from gstreamer-1.21 development series backported to it.   If none of the decoders, encoders and converters are shown, your system may be missing a required kernel module such as **bcm2835_codec.ko**.   (This was the case found on a "pure Debian" image for the RPi, presumably because the BCM2835 GPU drivers are "non-free", so Debian avoids them as much as possible.).    Check for the Broadcom kernel drivers with
+UxPlay will need the v4l2h264dec and v4l2convert plugins, and v4l2h264dec needs to have fixes from gstreamer-1.21 development series backported to it.   If none of the decoders, encoders and converters are shown, your system may be missing a required kernel module such as **bcm2835_codec.ko**.   
+
+* **This initial check is important;**   "Missing bcm2835_codec.ko" was found on a "pure Debian" image for the RPi, presumably because the BCM2835 GPU drivers are "non-free", so Debian avoids them as much as possible, but also has been see in ArchLinux distributions for Raspberry Pi.    There is no point in patching the GStreamer video4linux2 plugin until you have fixed the missing kernel modules issue (these modules are just "shims" that provide a connection to Broadcom firmware, they don't decode the h264 video themselves).
+
+Check for the Broadcom kernel drivers with
 
 ```
 lsmod | grep bcm
