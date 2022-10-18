@@ -119,7 +119,7 @@ lsmod | grep bcm
 ```
 This should show that the bcm2835_codec module is present.
 
-* **Without the bcm2835_codec kernel module, and the video4linux2 decoders, hardware decoding of h264 video by UxPlay will not be available on the RPi.   Correct this before proceeding.   The most likely cause is that firmware is not updated, gstreamer1.0-plugins-good is not installed, or that kernel modules that access the firmware are missing.**
+* **Without the bcm2835_codec kernel module, and the video4linux2 decoders, hardware decoding of h264 video by UxPlay will not be available on the RPi.   Correct this before proceeding.   The most likely cause for a missing v4l2h264dec plugin is that firmware is not updated, gstreamer1.0-plugins-good is not installed, or that kernel modules that access the firmware are missing.**
 
 
 
