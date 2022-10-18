@@ -8,7 +8,7 @@ hardware decoding of h264 video by the Pi's Broadcom GPU requires that a kernel 
 
 
 
-### 2022-07-29 patches (backports for GStreamer 1.18.4 and later, for use with Raspberry Pi's Broadcom GPU) updated:
+## 2022-07-29 patches (backports for GStreamer 1.18.4 and later, for use with Raspberry Pi's Broadcom GPU) updated:
  ``v4l2_1_xx_x.diff3.txt``  **now supplies a  new GStreamer patch where Apple's color settings are recognized without using the "bt709" workaround**  (from GStreamer development branch). (Apple Airplay Mirror protocol uses an uncommon "full-range" variant of bt709 color standard for HDTV Broadcasts that was not previously recognized by the Video4Linux2 plugin.)
 
 * **do NOT use UxPlay option -bt709 with these new patches.**
