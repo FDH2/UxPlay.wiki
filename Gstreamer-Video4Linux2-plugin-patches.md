@@ -43,7 +43,7 @@ hardware decoding of h264 video by the Pi's Broadcom GPU requires that a kernel 
 
 `wget https://github.com/FDH2/UxPlay/files/9196663/v4l2_1_20_3_diff3.txt`
 
-[v4l2_1_20_4_diff3.txt](https://github.com/FDH2/UxPlay/files/9212951/v4l2_1_20_4_diff3.txt) for latest release  1.20.4 2022-10-12.
+[v4l2_1_20_4_diff3.txt](https://github.com/FDH2/UxPlay/files/9212951/v4l2_1_20_4_diff3.txt) for latest Manjaro RPi4 (2022-10)release 
 
 `wget https://github.com/FDH2/UxPlay/files/9212951/v4l2_1_20_4_diff3.txt`
 
