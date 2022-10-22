@@ -43,7 +43,7 @@ hardware decoding of h264 video by the Pi's Broadcom GPU requires that a kernel 
 
 `wget https://github.com/FDH2/UxPlay/files/9196663/v4l2_1_20_3_diff3.txt`
 
-[v4l2_1_20_4_diff3.txt](https://github.com/FDH2/UxPlay/files/9212951/v4l2_1_20_4_diff3.txt) for latest Manjaro RPi4 (2022-10)release 
+[v4l2_1_20_4_diff3.txt](https://github.com/FDH2/UxPlay/files/9212951/v4l2_1_20_4_diff3.txt) for latest Manjaro RPi4 (2022-10) release 
 
 `wget https://github.com/FDH2/UxPlay/files/9212951/v4l2_1_20_4_diff3.txt`
 
@@ -218,18 +218,17 @@ Before you begin, install the GStreamer packages needed for building UxPlay, plu
 The GStreamer source will be taken from the official GStreamer site.
 Patches can be  found at the top of the this page.
 
-On Manjaro (currently using GStreamer-1.20.3), _(install package)_ = `pacman -S`.
-Use the patch [v4l2_1_20_3_diff3.txt](https://github.com/FDH2/UxPlay/files/9196663/v4l2_1_20_3_diff3.txt):
-`wget https://github.com/FDH2/UxPlay/files/9196663/v4l2_1_20_3_diff3.txt`
+On Manjaro (currently using GStreamer-1.20.4), _(install package)_ = `pacman -S`.
+Use the patch [v4l2_1_20_4_diff3.txt](https://github.com/FDH2/UxPlay/files/9212951/v4l2_1_20_4_diff3.txt) 
 
-* _If Manjaro has been updated to use GStreamer-1.20.4, look for its patch at top of this page:_ "`pacman -Q | grep gst`" _will show which version is installed; if necessary, modify 1.20.3 and 1_20_3 in the instructions below._
+`wget https://github.com/FDH2/UxPlay/files/9212951/v4l2_1_20_4_diff3.txt`
 
 0.    _(install package)_ meson flex bison 
 1.    git clone https://gitlab.freedesktop.org/gstreamer/gstreamer.git
 2.    cd gstreamer
-3.    git checkout 1.20.3    
+3.    git checkout 1.20.4    
 4.    cd subprojects/gst-plugins-good
-5.    patch -p1 < _(path to the patch)_/v4l2_1_20_3_diff3.txt
+5.    patch -p1 < _(path to the patch)_/v4l2_1_20_4_diff3.txt
 6.    meson build
 7.    cd build
 8.    ninja
