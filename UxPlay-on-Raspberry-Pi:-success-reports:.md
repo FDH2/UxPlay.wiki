@@ -59,7 +59,7 @@ uxplay -vp h264parse -vd v4l2h264dec -vc videoconvert -vs xvimagesink -as pulses
 * KDE Plasma Desktop version (note that Manjaro Desktop runs a firewall by default: either stop it or open the default UxPlay ports and use the -p option):
 
  UxPlay-1.58: "uxplay -p -vs glimagesink"  
-* working well  (without -vs glimagesink, the latency (lag between audio and video) seems to be poor with this release of Manjaro.
+* working well  (without -vs glimagesink, the latency (lag between audio and video) seems to be poor with this release of Manjaro).
 
 for the  "minimal" (no-X11) Manjaro edition, use "uxplay -p -vs kmssink".
 
