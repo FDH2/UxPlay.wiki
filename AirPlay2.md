@@ -13,7 +13,7 @@ Here are some of the knowledge points covered in this article:
 
 #### 3. Audio and video foundation: h264, aac
 
-#### 4. Reverse of dex format and so in Android
+#### 4. Reverse of dex format etc. in Android
 
 # App selection
 
