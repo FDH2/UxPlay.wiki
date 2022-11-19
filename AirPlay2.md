@@ -36,7 +36,7 @@ How does IOS discover devices? How is the connection process? How is the data tr
 
 ## packet capture
 
-The rooted xiaomi is used here, xiaomi root is relatively simple, just flash the development version, install the latest version of tcpdump and start capturing packets
+The rooted xiaomi device is used here, xiaomi root is relatively simple, just flash the development version, install the latest version of tcpdump and start capturing packets
 
 ```./data/local/tmp/tcpdump -i any -p -s 0 -w /sdcard/airplay.pcapng```
 Start capturing packets before opening the app until the end of screen projection, and use WireShark to analyze data packets
