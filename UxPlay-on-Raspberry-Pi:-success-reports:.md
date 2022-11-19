@@ -1,4 +1,4 @@
-* Only the Raspberry Pi OS, Ubuntu and Manjaro Linux distributions, all available using [rpi-imager](https://www.raspberrypi.com/software/), seem to include the necessary Linux kernel module **bcm2835_codec** needed for hardware h264 videodecoding by the Broadcom GPU on the Pi.   (This module is so far not in the mainline Linux kernel, and is maintained by Raspberry Pi at https://github.com/raspberrypi/linux/tree/rpi-5.15.y/drivers/staging/vc04_services ).
+* Only the Raspberry Pi OS, Ubuntu and Manjaro Linux distributions for Raspberry PI, all available using [rpi-imager](https://www.raspberrypi.com/software/), seem to include the necessary Linux kernel module **bcm2835_codec** needed for hardware h264 videodecoding by the Broadcom GPU on the Pi.   (This module is so far not in the mainline Linux kernel, and is maintained by Raspberry Pi at https://github.com/raspberrypi/linux/tree/rpi-5.15.y/drivers/staging/vc04_services ).
 
 * For GStreamer patching instructions see https://github.com/FDH2/UxPlay/wiki/Gstreamer-Video4Linux2-plugin-patches
 
