@@ -1,4 +1,4 @@
-## Instructions for Raspberry Pi users on a patch for the GStreamer Video4Linux2 plugin that may be needed for hardware video decoding by the Broadcom GPU on the Pi. (For GStreamer < 1.22)
+## Instructions for Raspberry Pi users about a patch for the GStreamer Video4Linux2 plugin that may be needed for hardware video decoding by the Broadcom GPU on the Pi. (For GStreamer < 1.22)
 
 * **IMPORTANT,  kernel module bcm2835_codec.ko MUST be present.** (Raspberry Pi OS, Ubuntu and Manjaro all have it, but if you are using a different distribution, you should check)
 
