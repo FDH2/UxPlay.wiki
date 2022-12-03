@@ -135,7 +135,7 @@ which are needed in the build process. (If you have already built UxPlay, these 
 
 ### GStreamer-1.18.4 (Debian-Bullseye-based Raspberry Pi OS.).
 
-* **NEW: the latest update by Raspberry Pi OS now has a patched package `gstreamer1.0-plugins-good-1.18.4-2+deb11u1+rpt1`: you no longer need to patch gstreamer, but will need to use the ``-bt709`` option with UxPlay-1.56 or later, as the patch used was (almost) equivalent to  `v4l2_1_18_4_diff2.txt`.** *(There are still some issues with the patch in the updated Raspberry Pi package, such as (if the -v4l2 or -rpi* options are used) a crash when the image on the client is rotated, so you may still wish to apply the patch given here.)*
+* **NEW: the latest update by Raspberry Pi OS now has a patched package `gstreamer1.0-plugins-good-1.18.4-2+deb11u1+rpt1`: you no longer need to patch gstreamer, but will need to use the ``-bt709`` option with UxPlay-1.56 or later, as the patch used was (almost) equivalent to  `v4l2_1_18_4_diff2.txt`.** *(There are still some issues with the patch in the updated Raspberry Pi package, such as (if the -v4l2 or -rpi\* options are used) a crash when the image on the client is rotated, so you may still wish to apply the patch given here.)*
 
 Download the patch: [v4l2_1_18_4_diff3.txt](https://github.com/FDH2/UxPlay/files/9196641/v4l2_1_18_4_diff3.txt); if you are doing this from the command line, use
  ```
