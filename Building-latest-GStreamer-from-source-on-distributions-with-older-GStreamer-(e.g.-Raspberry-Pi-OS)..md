@@ -81,7 +81,19 @@ and not all may be useful for you:
 ```
 ### Building GStreamer
 
-On Raspberry Pi OS, you will need to choose which gl-windowing system to use in gst-plugins-base: the option `gl_winsys` take values that are
+To complete the installation, which by default is in /usr/local:
+
+```
+cd build
+ninja
+sudo ninja install
+```
+
+If this fails with error messages mentioning "DISPMANX" (should not occur for GStreamer later than 1.20.4), see below:
+
+### the "**DISPMANX autoconfiguration problem**" in Raspberry Pi OS and GStreamer-1.20.4 and earlier.
+
+ On Raspberry Pi OS, you will need to choose which gl-windowing system to use in gst-plugins-base: the option `gl_winsys` take values that are
 _'A comma separated list of opengl windows systems to enable building against'_.
 Supported values are chosen from the list 
 
@@ -104,14 +116,6 @@ GBM is intended to be used as a native platform for EGL on DRM or openwfd"), or 
 `gl_winsys=`, for no GL windows.
 
 * **The problem of incorrect selection of dispmanx  by gl_winsys=auto is probably specific to Raspberry Pi OS**. Just use `meson build` in other cases.
-
-To complete the installation, which by default is in /usr/local:
-
-```
-cd build
-ninja
-sudo ninja install
-```
 
 
 
