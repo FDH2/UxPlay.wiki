@@ -93,7 +93,7 @@ If this fails with error messages mentioning "DISPMANX" (should not occur for GS
 
 ### the "**DISPMANX autoconfiguration problem**" in Raspberry Pi OS and GStreamer-1.20.4 and earlier.
 
- On Raspberry Pi OS, you will need to choose which gl-windowing system to use in gst-plugins-base: the option `gl_winsys` take values that are
+ On Raspberry Pi OS with GStreamer-1.20.4 or older, you will need to choose which gl-windowing system to use in gst-plugins-base: the option `gl_winsys` take values that are
 _'A comma separated list of opengl windows systems to enable building against'_.
 Supported values are chosen from the list 
 
