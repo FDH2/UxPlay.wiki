@@ -50,7 +50,7 @@ hardware decoding of h264 video by the Pi's Broadcom GPU requires that a kernel 
 
 `wget https://github.com/FDH2/UxPlay/files/9212951/v4l2_1_20_4_diff3.txt`
 
-[v4l2_1_20_5_diff3.txt](https://github.com/FDH2/UxPlay/files/10298147/v4l2_1_20_5_diff3.txt) latest (and probably final) gstreamer-1.20.x release (2022-12)
+[v4l2_1_20_5_diff3.txt](https://github.com/FDH2/UxPlay/files/10298147/v4l2_1_20_5_diff3.txt) latest gstreamer-1.20.x release (2022-12)
 
 `wget https://github.com/FDH2/UxPlay/files/10298147/v4l2_1_20_5_diff3.txt`
 
