@@ -2,6 +2,7 @@ If you want to build the latest GStreamer (such as the development branch, on Ra
 there are a number of workarounds needed to use a GStreamer newer than the one provided by your distribution.
 
 
+
 Start from a system with GStreamer provided by your distribution fully installed, and uninstall it: `apt remove gstreamer1.0`.
 This should leave installed the necessary external libraries that your Gstreamer needs.
 
@@ -11,6 +12,8 @@ The  Bullseye version of meson is too old: if it is installed, uninstall it:  `s
 (A Debian-based system will be assumed here) .
 
 Now install the latest version:
+
+On Raspberry Pi OS:
 
 ```
 sudo apt-get install pip
@@ -26,6 +29,18 @@ cmake .
 make
 sudo make install
 ```
+on MacPorts (for macOS):
+
+```
+sudo port install meson ninja bison flex cmake git
+```
+For intel Macs also install `nasm`  (not sure about Apple Silicon macs).  It is also important to do
+
+```
+export LIBRARY_PATH=/opt/local/lib:$LIBRARY_PATH
+```
+before compiling, because MacPorts has modified symbols in libiconv, and you must prevent the system version in /usr/lib from being used.
+
 
 ### Next download the latest gstreamer:
 
@@ -35,6 +50,9 @@ git clone https://gitlab.freedesktop.org/gstreamer/gstreamer
 
 You may wish to now install some optional dependencies: this is an incomplete list,
 and not all may be useful for you:
+
+On Raspberry Pi OS
+
 ```
  sudo apt-get install libfaac-dev
  sudo apt-get install libflac-dev
@@ -79,6 +97,15 @@ and not all may be useful for you:
  sudo apt-get install libdrm-dev 
 
 ```
+On MacPorts, the follwing are useful
+
+```
+sudo port install glib2 pango libvorbis libogg libopus libxslt libdv py-gobject3 
+
+```
+
+Maybe replace `glib2` by ``glib2-upstream``, perhaps also install  ```p5.34-libintl-perl```.
+
 ### Building GStreamer
 
 To complete the installation, which by default is in /usr/local:
