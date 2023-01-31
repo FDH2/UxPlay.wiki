@@ -100,7 +100,7 @@ and not all may be useful for you:
 #### On MacPorts, the following are useful
 
 ```
-sudo port install glib2 pango libvorbis libogg libopus libxslt libdv py-gobject3 
+sudo port install glib2 pango libvorbis libogg libopus libxslt libdv py-gobject3 libjpeg-turbo
 
 ```
 
