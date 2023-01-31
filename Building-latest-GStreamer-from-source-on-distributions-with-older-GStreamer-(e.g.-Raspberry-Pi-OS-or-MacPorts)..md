@@ -1,4 +1,4 @@
-If you want to build the latest GStreamer (such as the development branch, on Raspberry Pi OS (Bullseye)), 
+If you want to build the latest GStreamer (such as the development branch, on Raspberry Pi OS (Bullseye), or macOS with MacPorts), 
 there are a number of workarounds needed to use a GStreamer newer than the one provided by your distribution.
 
 
