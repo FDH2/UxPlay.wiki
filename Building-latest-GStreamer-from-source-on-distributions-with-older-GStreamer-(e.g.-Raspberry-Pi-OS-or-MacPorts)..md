@@ -13,7 +13,7 @@ The  Bullseye version of meson is too old: if it is installed, uninstall it:  `s
 
 Now install the latest version:
 
-On Raspberry Pi OS:
+#### On Raspberry Pi OS:
 
 ```
 sudo apt-get install pip
@@ -29,7 +29,7 @@ cmake .
 make
 sudo make install
 ```
-on MacPorts (for macOS):
+#### on MacPorts (for macOS):
 
 ```
 sudo port install meson ninja bison flex cmake git
