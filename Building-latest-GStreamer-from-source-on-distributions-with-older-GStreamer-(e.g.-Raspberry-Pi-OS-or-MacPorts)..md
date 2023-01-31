@@ -39,7 +39,7 @@ For intel Macs also install `nasm`  (not sure about Apple Silicon macs).  It is 
 ```
 export LIBRARY_PATH=/opt/local/lib:$LIBRARY_PATH
 ```
-before compiling, because MacPorts has modified symbols in libiconv, and you must prevent the system libraries in /usr/lib from being used. (This leads to build failures with ``_iconv not found``.)
+before compiling, because MacPorts has modified symbols in libiconv, and you must prevent the macOS system libraries in /usr/lib from being used. (This leads to build failures with ``_iconv not found``.)
 
 
 ### Next download the latest gstreamer:
