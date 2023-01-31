@@ -51,7 +51,7 @@ git clone https://gitlab.freedesktop.org/gstreamer/gstreamer
 You may wish to now install some optional dependencies: this is an incomplete list,
 and not all may be useful for you:
 
-On Raspberry Pi OS
+#### on Raspberry Pi OS
 
 ```
  sudo apt-get install libfaac-dev
@@ -97,7 +97,7 @@ On Raspberry Pi OS
  sudo apt-get install libdrm-dev 
 
 ```
-On MacPorts, the follwing are useful
+#### On MacPorts, the following are useful
 
 ```
 sudo port install glib2 pango libvorbis libogg libopus libxslt libdv py-gobject3 
