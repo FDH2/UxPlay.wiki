@@ -32,7 +32,7 @@ sudo make install
 #### on MacPorts (for macOS):
 
 ```
-sudo port install meson ninja bison flex check cmake git
+sudo port install meson ninja bison flex pkgconfig  cmake git
 ```
 For intel Macs also install `nasm`  (not sure about Apple Silicon macs).  It is also important to do
 
@@ -97,10 +97,10 @@ and not all may be useful for you:
  sudo apt-get install libdrm-dev 
 
 ```
-#### On MacPorts, the following are useful
+#### On MacPorts, the following are useful (perhaps replace glib2 by glib2-upstream)
 
 ```
-sudo port install glib2 pango libvorbis libogg libopus libxslt libdv py-gobject3 libjpeg-turbo
+sudo port install glib2 pango graphene libvorbis libogg libopus libdv cairo
 
 ```
 
