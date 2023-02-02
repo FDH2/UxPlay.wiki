@@ -8,15 +8,13 @@ This should leave installed the necessary external libraries that your Gstreamer
 
 ### Get the lastest meson and ninja. 
 
-The  Bullseye version of meson is too old: if it is installed, uninstall it:  `sudo apt remove meson` 
-(A Debian-based system will be assumed here) .
-
-Now install the latest version:
+The Raspberry Pi OS Bullseye version of meson is too old: if it is installed, uninstall it: `sudo apt remove meson`
 
 #### On Raspberry Pi OS:
 
 ```
-sudo apt-get install pip
+sudo apt-get install pip git bison flex cmake git pkgconf
+
 sudo pip3 install meson
 ```
 
@@ -29,23 +27,30 @@ cmake .
 make
 sudo make install
 ```
+
+
 #### on MacPorts (for macOS):
 
 ```
-sudo port install meson ninja bison flex pkgconfig  cmake git
+sudo port install meson ninja bison flex cmake git pkgconfig 
 ```
-For intel Macs also install `nasm`  (not sure about Apple Silicon macs).  It is also important to do
+
+ It is also important to do
 
 ```
+
 export LIBRARY_PATH=/opt/local/lib:$LIBRARY_PATH
+
 ```
-before compiling, because MacPorts has modified symbols in libiconv, and you must prevent the macOS system libraries in /usr/lib from being used. (This leads to build failures with ``_iconv not found``.)
+before compiling, because MacPorts has modified symbols in libiconv, and you must prevent the macOS version of libiconv /usr/lib from being used. (This leads to build failures with ``_iconv not found``.)
 
 
-### Next download the latest gstreamer:
+### Next download the latest gstreamer (this assumes 1.22.0):
 
 ```
 git clone https://gitlab.freedesktop.org/gstreamer/gstreamer
+cd gstreamer
+git checkout 1.22.0
 ```
 
 You may wish to now install some optional dependencies: this is an incomplete list,
@@ -97,14 +102,12 @@ and not all may be useful for you:
  sudo apt-get install libdrm-dev 
 
 ```
-#### On MacPorts, the following are useful (perhaps replace glib2 by glib2-upstream)
+#### On MacPorts 2.8.1, the following should be installed
 
 ```
-sudo port install glib2 pango graphene libvorbis libogg libopus libdv cairo
-
+sudo port install glib2-upstream ffmpeg-upstream pango graphene libvorbis libogg libopus libdv libjpeg-turbo 
 ```
 
-Maybe replace `glib2` by ``glib2-upstream``, perhaps also install  ```p5.34-libintl-perl```.
 
 ### Building GStreamer
 
@@ -116,7 +119,8 @@ ninja
 sudo ninja install
 ```
 
-If this fails with error messages mentioning "DISPMANX" (should not occur for GStreamer later than 1.20.4), see below:
+
+If this fails on Raspberry Pi OS with error messages mentioning "DISPMANX" (should not occur for GStreamer later than 1.20.4), see below:
 
 ### the "**DISPMANX autoconfiguration problem**" in Raspberry Pi OS and GStreamer-1.20.4 and earlier.
 
