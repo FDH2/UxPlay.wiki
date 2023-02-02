@@ -6,9 +6,11 @@ This should leave installed the necessary external libraries that your Gstreamer
 
 ### Get the lastest meson and ninja. 
 
-The Raspberry Pi OS Bullseye version of meson is too old: if it is installed, uninstall it: `sudo apt remove meson`
 
 #### On Raspberry Pi OS:
+
+The Raspberry Pi OS Bullseye version of meson is too old: if it is installed, uninstall it: `sudo apt remove meson`
+
 
 ```
 sudo apt install pip git bison flex cmake git pkgconf
@@ -33,7 +35,7 @@ sudo make install
 sudo port install meson ninja bison flex cmake git pkgconfig 
 ```
 
- It is also important to do
+On MacPorts, it is also important to do
 
 ```
 
