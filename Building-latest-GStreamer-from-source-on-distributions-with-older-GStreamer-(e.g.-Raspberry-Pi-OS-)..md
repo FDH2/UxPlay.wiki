@@ -1,4 +1,4 @@
-If you want to build the latest GStreamer (such as the development branch or 1.22.0, on Raspberry Pi OS (Bullseye), or macOS with MacPorts), 
+If you want to build the latest GStreamer (such as the development branch or 1.22.0, on Raspberry Pi OS (Bullseye)), 
 there are a number of workarounds needed to use a GStreamer newer than the one provided by your distribution.
 
 If you start from a system with GStreamer provided by your distribution fully installed, uninstall it: `apt remove gstreamer1.0`.
@@ -27,23 +27,6 @@ cmake .
 make
 sudo make install
 ```
-
-
-#### on MacPorts (for macOS):
-
-```
-sudo port install meson ninja bison flex cmake git pkgconfig 
-```
-
-On MacPorts, it is also important to do
-
-```
-
-export LIBRARY_PATH=/opt/local/lib:$LIBRARY_PATH
-
-```
-before compiling, because MacPorts has modified symbols in libiconv, and you must prevent the macOS version of libiconv in /usr/lib from being used. (This leads to build failures with the error ``_iconv not found``.)
-
 
 ### Next download the latest gstreamer (this assumes 1.22.0):
 
@@ -101,11 +84,6 @@ and not all may be useful for you:
  sudo apt-get install wayland-protocols
  sudo apt-get install libdrm-dev 
 
-```
-#### On MacPorts 2.8.1, the following should be installed
-
-```
-sudo port install glib2-upstream ffmpeg-upstream pango graphene libvorbis libogg libopus libdv libjpeg-turbo 
 ```
 
 
