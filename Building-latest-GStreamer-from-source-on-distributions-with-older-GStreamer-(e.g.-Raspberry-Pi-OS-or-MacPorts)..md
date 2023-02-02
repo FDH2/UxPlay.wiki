@@ -112,6 +112,7 @@ sudo port install glib2-upstream ffmpeg-upstream pango graphene libvorbis libogg
 To complete the installation, which by default is in /usr/local:
 
 ```
+meson setup build
 cd build
 ninja
 sudo ninja install
