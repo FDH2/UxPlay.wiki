@@ -257,7 +257,7 @@ On Manjaro, (_location_) = `/usr/lib/`.
 4.    meson setup build
 5.    cd subprojects/gst-plugins-good
 6.    patch -p1 < _(path to patch)_/v4l2_1_18_4_diff3.txt
-7.    meson build
+7.    meson setup build
 8.    cd build
 9.    ninja
 10.    cd sys/v4l2
