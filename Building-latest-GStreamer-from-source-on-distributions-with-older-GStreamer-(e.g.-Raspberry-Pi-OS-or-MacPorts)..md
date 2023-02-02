@@ -40,7 +40,7 @@ sudo port install meson ninja bison flex cmake git pkgconfig
 export LIBRARY_PATH=/opt/local/lib:$LIBRARY_PATH
 
 ```
-before compiling, because MacPorts has modified symbols in libiconv, and you must prevent the macOS version of libiconv /usr/lib from being used. (This leads to build failures with ``_iconv not found``.)
+before compiling, because MacPorts has modified symbols in libiconv, and you must prevent the macOS version of libiconv in /usr/lib from being used. (This leads to build failures with ``_iconv not found``.)
 
 
 ### Next download the latest gstreamer (this assumes 1.22.0):
