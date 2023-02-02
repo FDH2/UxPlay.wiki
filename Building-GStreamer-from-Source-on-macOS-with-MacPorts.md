@@ -1,4 +1,4 @@
-## MacPorts does not currently supply an up-to-date  GStreamer.
+## This is useful because MacPorts does not currently supply an up-to-date  GStreamer.
 
 GStreamer 1.22.0 (just released) has been successfully built from source on MacPorts 2.8.1:
 
