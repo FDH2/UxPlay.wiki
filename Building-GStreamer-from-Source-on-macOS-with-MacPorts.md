@@ -19,7 +19,7 @@ export LIBRARY_PATH=/opt/local/lib:$LIBRARY_PATH
 ```
 before compiling, because MacPorts has modified symbols in libiconv, and you must prevent the macOS version of libiconv in /usr/lib from being used. (This leads to build failures with the error "`_iconv not found`".)
 
-* now download GStreamer, build and install (this assumes v1.22.0; modify as needed, method is valid for 1.19.0 and later).
+* now download GStreamer, build and install (this assumes v1.22.0; modify as needed, method is valid for 1.19.0 and later). This installs GStreamer in /usr/local/lib.
 
 ```
 git clone https://gitlab.freedesktop.org/gstreamer/gstreamer
