@@ -10,6 +10,9 @@ Compare with your own debug output to see where any problem is shown.
 Here are [instructions](https://github.com/FDH2/UxPlay/wiki/Gstreamer-Video4Linux2-plugin-patches) for Raspberry Pi users for
 patching the Video4Linux2 plugin from gstreamer1.0-plugins-good v 1.18.4 or later:
 
+-------------------------------------------------------------------------------------
+Here are [instuctions]( ) for building a complete GStreamer from source (in particular on Raspberry Pi OS and MacOS/MacPorts)
+
 ----------------------------------------------------------------------------------
 Here are [instructions](https://github.com/FDH2/UxPlay/wiki/NVIDIA-nvdec-and-nvenc-plugins) for building the (missing)  NVIDIA  nvdec (and nvenc) plugins in  gstreamer1.0-plugins-bad-1.16.3 or earlier, using the NVIDIA Video_Codec_SDK.   They were not supplied in binary form by Linux distributions  prior to GStreamer-1.18.x because before then,  three proprietary NVIDIA header files had to be added to the source by the user in order that they can be built. These header files are now open-source, and are now available with the current GStreamer code (gst-build from [https://gstreamer.freedesktop.org](https://gstreamer.freedesktop.org/documentation/installing/building-from-source-using-meson.html), see also the [gst-build README](https://gitlab.freedesktop.org/gstreamer/gst-build/blob/master/README.md)) for rebuilding GStreamer-1.16.x.
 
