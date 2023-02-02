@@ -236,7 +236,7 @@ Use the patch [v4l2_1_20_5_diff3.txt](https://github.com/FDH2/UxPlay/files/10298
 3.    git checkout 1.20.5    
 4.    cd subprojects/gst-plugins-good
 5.    patch -p1 < _(path to the patch)_/v4l2_1_20_5_diff3.txt
-6.    meson build
+6.    meson setup build
 7.    cd build
 8.    ninja
 9.    cd sys/v4l2
@@ -254,7 +254,7 @@ On Manjaro, (_location_) = `/usr/lib/`.
 1.    git clone https://gitlab.freedesktop.org/gstreamer/gst-build.git
 2.    cd gst-build
 3.    git checkout 1.18.4   
-4.    meson build
+4.    meson setup build
 5.    cd subprojects/gst-plugins-good
 6.    patch -p1 < _(path to patch)_/v4l2_1_18_4_diff3.txt
 7.    meson build
