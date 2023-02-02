@@ -9,9 +9,9 @@ Compare with your own debug output to see where any problem is shown.
 ---------------------------------------------------------------------------------------
 Here are [instructions](https://github.com/FDH2/UxPlay/wiki/Gstreamer-Video4Linux2-plugin-patches) for Raspberry Pi users for
 patching the Video4Linux2 plugin from gstreamer1.0-plugins-good v 1.18.4 or later:
-
 -------------------------------------------------------------------------------------
 Here are [instructions](https://github.com/FDH2/UxPlay/wiki/Building-latest-GStreamer-from-source-on-distributions-with-older-GStreamer-(e.g.-Raspberry-Pi-OS-).) for building a complete GStreamer from source (in particular on Raspberry Pi OS)
+
 ---------------------------------------------------------------------------------------
 Here are [instructions](https://github.com/FDH2/UxPlay/wiki/Building-GStreamer-from-Source-on-macOS-with-MacPorts) for building a complete GStreamer from source on **macOS with MacPorts**.
 
