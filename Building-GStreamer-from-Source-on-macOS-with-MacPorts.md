@@ -12,12 +12,7 @@ sudo port install meson ninja bison flex cmake git pkgconfig
 ```
 sudo port install glib2-upstream ffmpeg-upstream pango graphene libvorbis libogg libopus libdv libjpeg-turbo 
 ```
-* On MacPorts, it is also important to do
-```
-
-export LIBRARY_PATH=/opt/local/lib:$LIBRARY_PATH
-```
-before compiling, because MacPorts has modified symbols in libiconv, and you must prevent the macOS version of libiconv in /usr/lib from being used. (This leads to build failures with the error "`_iconv not found`".)
+(These are needed because if you let the GStreamer build process download and compile them itself, some fail to build.)
 
 * now download GStreamer, build and install (this assumes v1.22.0; modify as needed, method is valid for 1.19.0 and later). This installs GStreamer in /usr/local/lib.
 
@@ -25,9 +20,12 @@ before compiling, because MacPorts has modified symbols in libiconv, and you mus
 git clone https://gitlab.freedesktop.org/gstreamer/gstreamer
 cd gstreamer
 git checkout 1.22.0
+export LIBRARY_PATH=/opt/local/lib:$LIBRARY_PATH
 meson setup build
 cd build
 ninja
 sudo ninja install
 
 ```
+On MacPorts, it is also important that LIBRARY_PATH points first to the MacPorts libraries in /opt/local/lib during
+ compilation of GStreamer, , because MacPorts has modified symbols in libiconv, and you must prevent the macOS version of libiconv in /usr/lib from being used. (This leads to build failures with the error "`_iconv not found`".)
