@@ -1,9 +1,7 @@
-If you want to build the latest GStreamer (such as the development branch, on Raspberry Pi OS (Bullseye), or macOS with MacPorts), 
+If you want to build the latest GStreamer (such as the development branch or 1.22.0, on Raspberry Pi OS (Bullseye), or macOS with MacPorts), 
 there are a number of workarounds needed to use a GStreamer newer than the one provided by your distribution.
 
-
-
-Start from a system with GStreamer provided by your distribution fully installed, and uninstall it: `apt remove gstreamer1.0`.
+If you start from a system with GStreamer provided by your distribution fully installed, uninstall it: `apt remove gstreamer1.0`.
 This should leave installed the necessary external libraries that your Gstreamer needs.
 
 ### Get the lastest meson and ninja. 
@@ -13,7 +11,7 @@ The Raspberry Pi OS Bullseye version of meson is too old: if it is installed, un
 #### On Raspberry Pi OS:
 
 ```
-sudo apt-get install pip git bison flex cmake git pkgconf
+sudo apt install pip git bison flex cmake git pkgconf
 
 sudo pip3 install meson
 ```
