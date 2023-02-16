@@ -1,6 +1,6 @@
 ## Instructions for Raspberry Pi users about a patch for the GStreamer Video4Linux2 plugin that may be needed for hardware video decoding by the Broadcom GPU on the Pi. (For GStreamer < 1.22)
 
-* **Since UxPlay 1.22 software decoding (using `-avdec` option) also works well when the ``-vsync`` option is also used**.
+* **Since UxPlay 1.22 software decoding (using `-avdec` option) also works well when the ``-vsync`` option is also used, so using hardware decoding is no longer essential**.
 
 * **IMPORTANT,  kernel module bcm2835_codec.ko MUST be present for hardware video decoding.** (Raspberry Pi OS, Ubuntu and Manjaro all have it, but if you are using a different distribution, you should check.) Look for it with "`find /lib/modules -name bcm2835_codec.ko`".  
 
