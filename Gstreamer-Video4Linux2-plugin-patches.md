@@ -4,7 +4,7 @@
 
 * Raspberry Pi OS (Bullseye) now supplies a patched plugin (but the patch here is more complete); Ubuntu and Manjaro need patching until they provide GStreamer-1.22.
 
-* **IMPORTANT,  kernel module bcm2835_codec.ko MUST be present for hardware video decoding.** (Raspberry Pi OS, Ubuntu and Manjaro all have it, but if you are using a different distribution, you should check.) Look for it with "`find /lib/modules -name bcm2835_codec.ko`".  
+* **IMPORTANT,  kernel module bcm2835_codec.ko MUST be present for hardware video decoding.** (Raspberry Pi OS, Ubuntu and Manjaro all have it, but if you are using a different distribution, you should check.) Look for it with "`find /lib/modules -name bcm2835_codec.ko`".  _There is no point in  patching if the bcm2835_codec module is missing._
 
 The kernel module bcm2835_codec is  maintained by Raspberry Pi at https://github.com/raspberrypi/linux/tree/rpi-5.15.y/drivers/staging/vc04_services and is not yet in the mainline Linux kernel.  It merely accesses the Broadcom firmware, which does the actual video decoding.  Only Raspberry Pi OS and distributions available with Raspberry Pi Imager (Ubuntu, Manjaro) appear to have it.   _If you want to use this module, and your distribution does not supply it, you need to build and use a kernel with the Raspberry Pi kernel source: instructions for this are beyond the scope of this guide._ 
 
