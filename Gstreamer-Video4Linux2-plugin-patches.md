@@ -6,15 +6,7 @@
 
 * **IMPORTANT,  kernel module bcm2835_codec.ko MUST be present for hardware video decoding.** (Raspberry Pi OS, Ubuntu and Manjaro all have it, but if you are using a different distribution, you should check.) Look for it with "`find /lib/modules -name bcm2835_codec.ko`".  
 
-hardware decoding of h264 video by the Pi's Broadcom GPU requires that a kernel module bcm2835_codec.ko is present. This is a driver maintained by Raspberry Pi at https://github.com/raspberrypi/linux/tree/rpi-5.15.y/drivers/staging/vc04_services which is not yet in the mainline Linux kernel (some other bcm2835 drivers already are there, maybe it will eventually be added), so it should have been added as a patch to kernels intended for the Raspberry Pi.  This is done by **Raspberry Pi OS**, **Ubuntu**, and **Manjaro** distributions for the Pi.   Some other images (including some from Debian, ArchLinux, openSUSE) seem to have been prepared using the mainline kernel without this patch.   There is no point in applying the patches supplied here for GStreamer's video4linux2 plugin if you don't have the bcm2835_codec.ko module. 
-* If bcm2835_codec.ko  is missing, you will need to use software decoding, or replace your Linux kernel with one with built from the
-the raspberrypi github kernel tree (instructions for doing this are beyond the scope of this guide).
-
-
-
-
-
-
+The kernel module bcm2835_codec is  maintained by Raspberry Pi at https://github.com/raspberrypi/linux/tree/rpi-5.15.y/drivers/staging/vc04_services and is not yet in the mainline Linux kernel.  It merely accesses the Broadcom firmware, which does the actual video decoding.  Only Raspberry Pi OS and distributions available with Raspberry Pi Imager (Ubuntu, Manjaro) appear to have it.   _If you want to use this module, and your distribution does not supply it, you need to build and use a kernel with the Raspberry Pi kernel source: instructions for this are beyond the scope of this guide._ 
 
 ## 2022-07-29 patches (backports for GStreamer 1.18.4 and later, for use with Raspberry Pi's Broadcom GPU) updated:
  ``v4l2_1_xx_x.diff3.txt``  **now supplies a  new GStreamer patch where Apple's color settings are recognized without using the "bt709" workaround**  (from GStreamer development branch). (Apple Airplay Mirror protocol uses an uncommon "full-range" variant of bt709 color standard for HDTV Broadcasts that was not previously recognized by the Video4Linux2 plugin.)
@@ -92,7 +84,9 @@ sudo rpi-eeprom-update
 It this shows updates are available, run "`sudo rpi-eeprom-update -a`", and then reboot to install them.  
 After the reboot, run "`sudo rpi-eeprom-update`" again to verify that the firmware is now up to date.
 
-Next, verify that you have a complete Video4linux2 plugin in the installed gstreamer1.0-plugins-good package from your distribution , using `gst-inspect-1.0 video4linux2`   (In Debian-based systems, this requires that gstreamer1.0-tools is installed):
+## Next, verify that you have a complete Video4linux2 plugin.
+
+Use `gst-inspect-1.0 video4linux2`   (In Debian-based systems, this requires that gstreamer1.0-tools is installed):
 
 ```
 pi@raspberrypi:~ $ gst-inspect-1.0 video4linux2
