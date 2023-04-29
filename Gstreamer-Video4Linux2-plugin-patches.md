@@ -158,8 +158,11 @@ apt-get source gstreamer1.0-plugins-good
 cd gst-plugins-good1.0-1.18.4
 debuild
 ```
-This rebuilds the unpatched package.  When all has finished, don't worry about a message that "running debsign failed",
-and do:
+This rebuilds the unpatched package.  When the building phase is finished, debuild seems to stall with "ninja: no work to do" while
+the post-build gstreamer tests are running: it's OK to just terminate debuild with ctrl-c at this point. (Some  GStreamer tests that debuild runs will probably fail because some GStreamer components they need are not installed, and even if they all pass, debsign will fail as debuild finishes.) 
+
+* **Don't worry about debuild error messages message and just continue to the next step, and do:**
+
 ```
 patch -p1 < (path to the patch)/v4l2_1_18_4_diff3.txt
 cd obj*          
