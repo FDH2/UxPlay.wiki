@@ -159,9 +159,11 @@ cd gst-plugins-good1.0-1.18.4
 debuild
 ```
 This rebuilds the unpatched package.  When the building phase is finished, debuild seems to stall with "ninja: no work to do" while
-the post-build gstreamer tests are running: it's OK to just terminate debuild with ctrl-c at this point. (Some  GStreamer tests that debuild runs will probably fail because some GStreamer components they need are not installed, and even if they all pass, debsign will fail as debuild finishes.)    _If you want to be sure that the build succeeded do_ `cd obj*; ninja ; cd ..`, and _ninja should reply_ "ninja: no work to do".)
+the post-build gstreamer tests are running: it's OK to just terminate debuild with ctrl-c at this point. (Some  GStreamer tests that debuild runs will probably fail because some GStreamer components they need are not installed, and even if they all pass, debsign will fail as debuild finishes.)    
 
-* **Don't worry about debuild error messages and just continue to the next step, and do:**
+* _If you want to be sure that the build succeeded do_ "`cd obj*; ninja ; cd ..`".   _The response should be:_ "ninja: no work to do".
+
+Don't worry about debuild error messages and just continue to the next step:
 
 ```
 patch -p1 < (path to the patch)/v4l2_1_18_4_diff3.txt
