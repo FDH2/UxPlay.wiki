@@ -221,6 +221,8 @@ In this case, with Ubuntu-22.04.1, some post-recompilation testing steps in debu
 
 ## Non-Debian systems (e.g., Manjaro-Arm 64bit Linux for RPi 4) with GStreamer-1.20.x: patch the official GStreamer source. 
 
+* **(No longer needed, as current Manjaro supplied GStreamer-1.22)**
+
 First make sure build tools such as git, gcc, cmake, and patch are installed.
 Also test for pkg-config with "which pkg-config": install it if it is not found (packages for pkg-config can also have names  like "pkgconfig" or "pkgconf").
 
