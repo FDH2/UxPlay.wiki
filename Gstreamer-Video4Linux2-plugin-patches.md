@@ -13,7 +13,7 @@ The kernel module bcm2835_codec is  maintained by Raspberry Pi at https://github
 
 * **do NOT use UxPlay option -bt709 with these new patches.**
 
-* **When it is released, GStreamer-1.22 will probably not need any patches.**
+* **GStreamer-1.22 used in Ubuntu-23.04 and current Manjaro does not need any patches.  (Some GStreamer error messages (due to a minor bug in the Broadcom firmware accessed by the bcm2835 module) which were suppressed by the patch will be shown by GStreamer-1.22 and can be ignored)**
 
 [v4l2_1_18_4_diff3.txt](https://github.com/FDH2/UxPlay/files/9196641/v4l2_1_18_4_diff3.txt)  for Raspberry Pi OS Bullseye
 
@@ -47,7 +47,7 @@ The kernel module bcm2835_codec is  maintained by Raspberry Pi at https://github
 
 `wget https://github.com/FDH2/UxPlay/files/9212951/v4l2_1_20_4_diff3.txt`
 
-[v4l2_1_20_5_diff3.txt](https://github.com/FDH2/UxPlay/files/10298147/v4l2_1_20_5_diff3.txt) for latest Manjaro RPi4 (2022-12) release 
+[v4l2_1_20_5_diff3.txt](https://github.com/FDH2/UxPlay/files/10298147/v4l2_1_20_5_diff3.txt) will also work with 1.20.6. 
 
 `wget https://github.com/FDH2/UxPlay/files/10298147/v4l2_1_20_5_diff3.txt`
 
