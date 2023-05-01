@@ -75,7 +75,7 @@ from source**: see [here](https://github.com/FDH2/UxPlay/wiki/Building-latest-GS
 
 * **Note: the patched version of libgstvideo4linux2.so that you will install here will get overwritten by re-installation or installation of updates of the gstreamer1.0-plugins-good package.**
 
-## First check that your Raspberry Pi's *firmware* is up to date
+## (Rasbperry Pi 4 only) First check that your Raspberry Pi's *firmware* is up to date
 
 The Video4Linux2 plugin works by using a kernel module to access the firmware for the Broadcom GPU which is written in the Pi's EEPROM chip.  To check that the firmware is up to date, run
 ```
