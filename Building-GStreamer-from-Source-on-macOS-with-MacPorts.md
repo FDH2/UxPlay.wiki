@@ -1,6 +1,6 @@
 ## This is useful because MacPorts does not currently supply an up-to-date  GStreamer.
 
-GStreamer 1.22.0 (just released) can be successfully built from source on MacOS systems using MacPorts 2.8.1 (this 
+GStreamer 1.22.2 (just released) can be successfully built from source on MacOS systems using MacPorts 2.8.1 (this 
 was tested on macOS 10.15.7 Catalina and macOS 13.3.1 Ventura):
 
 * install the build system:
@@ -20,7 +20,7 @@ sudo port install glib2-upstream ffmpeg-upstream pango graphene libvorbis libogg
 ```
 git clone https://gitlab.freedesktop.org/gstreamer/gstreamer
 cd gstreamer
-git checkout 1.22.0
+git checkout 1.22.2
 export LIBRARY_PATH=/opt/local/lib:$LIBRARY_PATH
 meson setup build
 cd build
