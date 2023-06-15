@@ -20,7 +20,15 @@ sudo apt install pip git bison flex cmake git pkgconf
 
 sudo pip3 install meson
 ```
-(Note: On Raspberry Pi OS Legacy (Buster) "pip" is packaged as "python3-pip")
+(Note: On Debian 10 Buster (e.g. Raspberry Pi OS Legacy)  "pip" is packaged as "python3-pip")
+
+If  your cmake is too old to build ninja or gstreamer, you can use it to build a more recent one.
+Download the source from  https://github.com/kitware/CMake/releases/
+choose a release, and download the "tar.gz" source code.
+Untar it, cd to the unpacked directory, then "`cmake . ; make ; sudo make install`" and then uninstall the
+too-old cmake (sudo apt remove cmake).
+ 
+
 
 Also install the latest ninja:
 
@@ -32,12 +40,6 @@ make
 sudo make install 
 ```
 
-If  your cmake is too old, you can use it to build a more recent one.
-Download the source from  https://github.com/kitware/CMake/releases/
-choose a release, and download the "tar.gz" source code.
-Untar it, cd to the unpacked directory, then "`cmake . ; make ; sudo make install`" and then uninstall the
-too-old cmake (sudo apt remove cmake).
- 
 
 
 
