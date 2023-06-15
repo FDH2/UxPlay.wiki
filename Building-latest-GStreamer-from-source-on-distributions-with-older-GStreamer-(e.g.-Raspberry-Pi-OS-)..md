@@ -2,7 +2,9 @@ If you want to build the latest GStreamer (such as the development branch or 1.2
 there are a number of workarounds needed to use a GStreamer newer than the one provided by your distribution.
 
 If you start from a system with GStreamer provided by your distribution fully installed, uninstall it: `apt remove gstreamer1.0`.
-This should leave installed the necessary external libraries that your Gstreamer needs.
+This should leave installed the necessary external libraries that your Gstreamer needs.   (This will be OK on a "Lite" version of
+Raspberry Pi OS, but may be a problem on a "Desktop" version, because many things depend on the system GStreamer1.0; whether it is possible
+to build a new GStreamer with the old one in place has not been tested: it may be OK to just temporarily rename (location)/gstreamer-1.0/ to something else while building the new GStreamer, and building UxPlay)
 
 ### Get the lastest meson and ninja. 
 
@@ -17,6 +19,7 @@ sudo apt install pip git bison flex cmake git pkgconf
 
 sudo pip3 install meson
 ```
+(Note: On Raspberry Pi OS Legacy (Buster) "pip" is packaged as "python3-pip")
 
 Also install the latest ninja:
 
