@@ -25,8 +25,8 @@ sudo pip3 install meson
 If  your cmake is too old to build ninja or gstreamer, you can use it to build a more recent one.
 Download the source from  https://github.com/kitware/CMake/releases/
 choose a release, and download the "tar.gz" source code.
-Untar it, cd to the unpacked directory, then "`cmake . ; make ; sudo make install`" (if the old cmake is not installed, replace "cmake" by "./bootstrap") and then uninstall the
-too-old cmake (sudo apt remove cmake).
+Untar it, cd to the unpacked directory, then "`cmake . ; make ; sudo make install`"  and then uninstall the
+too-old cmake (sudo apt remove cmake);(if an old cmake is not installed, replace "cmake ." by "./bootstrap")
  
 
 
