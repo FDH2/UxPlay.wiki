@@ -50,7 +50,7 @@ git clone https://gitlab.freedesktop.org/gstreamer/gstreamer
 cd gstreamer
 git checkout 1.22.0
 ```
-To rebuild a 1.18.x or older version, this becomes
+To rebuild a 1.18.x or older version (for example on Raspberry Pi OS Legacy (Buster)), this becomes
 ```
 git clone https://gitlab.freedesktop.org/gstreamer/gst-build
 cd gst-build
