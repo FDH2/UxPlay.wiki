@@ -29,12 +29,15 @@ git clone https://github.com/ninja-build/ninja
 cd ninja
 cmake .
 make
-sudo make install
+sudo make install 
 ```
 
 If  your cmake is too old, you can use it to build a more recent one.
-Download the source from  https://github.com/kitware/CMake/releases/download/
-
+Download the source from  https://github.com/kitware/CMake/releases/
+and choose `cmake-<release>.tar.gz` where  ``<release>`` is the version you want.  
+Untar it, cd to the unpacke directory, then "`cmake . ; make ; sudo make install" and then uninstall the
+too-old cmake (sudo apt remove cmake).
+ 
 
 
 
