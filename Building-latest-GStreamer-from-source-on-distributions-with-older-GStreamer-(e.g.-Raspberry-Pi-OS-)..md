@@ -16,7 +16,7 @@ The Raspberry Pi OS Bullseye version of meson is too old: if it is installed, un
 
 
 ```
-sudo apt install pip git bison flex cmake git pkgconf
+sudo apt install pip git bison flex cmake git pkgconf libssl-dev
 
 sudo pip3 install meson
 ```
