@@ -50,6 +50,12 @@ git clone https://gitlab.freedesktop.org/gstreamer/gstreamer
 cd gstreamer
 git checkout 1.22.0
 ```
+To rebuild a 1.18.x or older version, this becomes
+```
+git clone https://gitlab.freedesktop.org/gstreamer/gst-build
+cd gst-build
+git checkout 1.18.4
+```
 
 You may wish to now install some optional dependencies: this is an incomplete list,
 and not all may be useful for you:
