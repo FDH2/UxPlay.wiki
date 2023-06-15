@@ -32,6 +32,12 @@ make
 sudo make install
 ```
 
+If  your cmake is too old, you can use it to build a more recent one.
+Download the source from  https://github.com/kitware/CMake/releases/download/
+
+
+
+
 ### Next download the latest gstreamer (this assumes 1.22.0):
 
 ```
