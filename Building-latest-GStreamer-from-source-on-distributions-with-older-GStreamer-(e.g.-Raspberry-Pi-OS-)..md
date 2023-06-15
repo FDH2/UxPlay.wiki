@@ -28,7 +28,7 @@ choose a release, and download the "tar.gz" source code.
 Untar it, cd to the unpacked directory, then "`cmake . "`, and now uninstall the old cmake ("``sudo apt remove cmake``");if an old cmake is not installed, instead run "`./boostrap`" (which takes much longer).   Then build with "`` make ; sudo make install``".
 
 
-Also install the latest ninja; to build it, you may need to install re2c: ("`sudo apt install re2c`):
+Also install the latest ninja; to build it, you may need to install re2c: ("`sudo apt install re2c`"):
 
 ```
 git clone https://github.com/ninja-build/ninja
