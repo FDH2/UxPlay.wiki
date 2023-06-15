@@ -57,7 +57,7 @@ cd gst-build
 git checkout 1.18.4
 ```
 
-If you are build a version older than 1.22.0, apply the [v4l2 patch](https://github.com/FDH2/UxPlay/wiki/Gstreamer-Video4Linux2-plugin-patches)
+If you are building a version older than 1.22.0, apply the [v4l2 patch](https://github.com/FDH2/UxPlay/wiki/Gstreamer-Video4Linux2-plugin-patches)
 (only available for 1.18.4 - 1.20.6)
 
 You may wish to now install some optional dependencies: this is an incomplete list,
