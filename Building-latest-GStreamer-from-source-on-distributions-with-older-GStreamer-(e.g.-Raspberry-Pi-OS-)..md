@@ -118,23 +118,13 @@ OpenGL (for X11 systems)
 
 ```
 
-for Vulkan 3D graphics
-```
- sudo apt-get install libvulkan-dev
-```
-for VAAPI
-```
- sudo apt-get install libva-dev
-```
+
 for Wayland
 ```
  sudo apt-get install wayland-protocols
  
 ```
-other (Firewire interface)
-```
- sudo apt-get-install libraw1394-dev
-```
+
 
 
 ### Building GStreamer
@@ -143,6 +133,18 @@ To complete the installation, which by default is in /usr/local:
 
 ```
 meson setup build
+```
+If you need to apply the v4l2 patch (for GStreamer older than 1.22.0), get it for the version of GStreamer that you are building
+from https://github.com/FDH2/UxPlay/wiki/Gstreamer-Video4Linux2-plugin-patches
+
+```
+cd subprojects/gst-plugins-good
+patch -p1 < (path to patch)
+cd ../..
+```
+
+
+
 cd build
 ninja
 sudo ninja install
