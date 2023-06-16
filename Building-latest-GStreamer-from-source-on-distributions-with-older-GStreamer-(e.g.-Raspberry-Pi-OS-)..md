@@ -50,11 +50,11 @@ git clone https://gitlab.freedesktop.org/gstreamer/gstreamer
 cd gstreamer
 git checkout 1.22.0
 ```
-To rebuild a 1.18.x or older version (for example on Raspberry Pi OS Legacy (Buster)), this becomes
+To rebuild a 1.18.x or older version (for example, for Raspberry Pi OS Legacy (Buster) recommended version is 1.18.6), this becomes
 ```
 git clone https://gitlab.freedesktop.org/gstreamer/gst-build
 cd gst-build
-git checkout 1.18.4
+git checkout 1.18.6
 ```
 
 If you are building a version older than 1.22.0, apply the [v4l2 patch](https://github.com/FDH2/UxPlay/wiki/Gstreamer-Video4Linux2-plugin-patches)
@@ -143,12 +143,15 @@ patch -p1 < (path to patch)
 cd ../..
 ```
 
-
-
+Finally, build and install GStreamer:
+```
 cd build
 ninja
 sudo ninja install
 ```
+Since the installation is in /usr/local/lib, on Debian-based systems, you must now edit /etc/ld.so.conf to add a line "/usr/local/lib",
+save it, and run "sudo ldconfig", to make libraries in /usr/local/lib available.  If GStreamer was previously installed, it is also recommended  to clear its cache in the users' home directories: "rm -rf ~/.cache/gstreamer-1.0/".
+
 
 
 If this fails on Raspberry Pi OS with error messages mentioning "DISPMANX" (should not occur for GStreamer later than 1.20.4), see below:
