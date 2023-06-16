@@ -20,7 +20,7 @@ Install a new build system for gstreamer (meson + ninja)
 sudo apt install bison flex cmake git pkgconf libssl-dev
 
 ```
-On R Pi Os (Legacy, Debain 10 Buster):
+On R Pi Os (Legacy, Debian 10 Buster):
 ```
 sudo apt install python3-pip libmount-dev
 ```
