@@ -1,6 +1,8 @@
 If you want to build the latest GStreamer (such as the development branch or 1.22.0, on Raspberry Pi OS (Bullseye)), 
 there are a number of workarounds needed to use a GStreamer newer than the one provided by your distribution.
 
+* You should also do this if you wish to run UxPlay with GPU support on RPi OS "Legacy" (Buster), which supplies GStreamer-1.14  (too old to be patched for v4l2 support.)
+
 If you start from a system with GStreamer provided by your distribution fully installed, uninstall it if possible: `apt remove gstreamer1.0`.
 This should leave installed the necessary external libraries that your Gstreamer needs.   (This will be OK on a "Lite" version of
 Raspberry Pi OS, but may be a problem on a "Desktop" version, because many things depend on the system GStreamer1.0; whether it is possible
