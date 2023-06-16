@@ -3,11 +3,11 @@ there are a number of workarounds needed to use a GStreamer newer than the one p
 
 * You should also do this if you wish to run UxPlay with GPU support on RPi OS "Legacy" (Buster), which supplies GStreamer-1.14  (too old to be patched for v4l2 support.)
 
-If you start from a system with GStreamer provided by your distribution fully installed, uninstall it if possible: `apt remove gstreamer1.0`.
-This should leave installed the necessary external libraries that your Gstreamer needs.   (This will be OK on a "Lite" version of
-Raspberry Pi OS, but may be a problem on a "Desktop" version, because many things depend on the system GStreamer1.0; whether it is possible
-to build a new GStreamer with the old one in place has not been tested: it may be OK to just temporarily rename (location)/gstreamer-1.0/ to something else while building the new GStreamer, and building UxPlay; (location) is /lib/arm-linux-gnuabihf on 32 bit Debian-based systems,
-and /usr/lib/aarch64-linux-gnu on 64-bit ones.)
+The "Lite" versions of Raspberry Pi OS (both Bulllseye and Buster (Legacy)) don't have GStreamer installed by default: if you have installed it, removed it with "`apt remove gsgtreamer1.0`".
+
+If you start from a desktop system with GStreamer provided by your distribution fully installed, may things dependent on GStreamer may be installed, and it may be too difficult to remove it.    The (untested) suggestion is to (temporarily) rename "(location)/gstreamer-1.0"
+to "(location)/gstreamer-1.0-hidden" where (location) is /lib/arm-linux-gnuabihf on 32 bit Debian-based systems,
+and /usr/lib/aarch64-linux-gnu on 64-bit ones.)   After building and installing the newer  gstreamer and UxPlay in "/usr/local/..." you can restore the original name (location)/gstreamer-1.0
 
 ### Get the lastest meson and ninja. 
 
