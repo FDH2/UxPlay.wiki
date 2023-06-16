@@ -5,9 +5,7 @@ there are a number of workarounds needed to use a GStreamer newer than the one p
 
 The "Lite" versions of Raspberry Pi OS (both Bullseye and Buster (Legacy)) don't have GStreamer installed by default: if you have installed it, remove it with "`apt remove gsgtreamer1.0`".
 
-If you start from a desktop system with GStreamer provided by your distribution fully installed, many things dependent on GStreamer may be installed, and it may be too difficult to remove it.    The (untested) suggestion is to (temporarily) rename "(location)/gstreamer-1.0"
-to "(location)/gstreamer-1.0-hidden" where (location) is /lib/arm-linux-gnueabihf on 32 bit Debian-based systems,
-and /usr/lib/aarch64-linux-gnu on 64-bit ones.)   After building and installing the newer  gstreamer and UxPlay in "/usr/local/..." you can restore the original name "(location)/gstreamer-1.0".
+If you start from a desktop system with GStreamer provided by your distribution fully installed, many things dependent on GStreamer may be installed, and it may be too difficult to remove it.   
 
 ### Get the lastest meson and ninja. 
 
