@@ -54,7 +54,7 @@ The kernel module bcm2835_codec is  maintained by Raspberry Pi at https://github
 
 
 
-#  Patching instructions for GStreamer 1.18.4 and later (backport from GStreamer development, will not be needed for GStreamer-1.22): _tested on R Pi model 4B, also confirmed to work on model 3B+_.
+#  Patching instructions for GStreamer 1.18.4 and later (backport from GStreamer 1.22, will not be needed for GStreamer-1.22 or later): _tested on R Pi model 4B, also confirmed to work on model 3B+_.
 
 * An alternative to patching is to **completely replace your GStreamer with the latest development version built 
 from source**: 
