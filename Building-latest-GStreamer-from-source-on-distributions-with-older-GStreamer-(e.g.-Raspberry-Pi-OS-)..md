@@ -17,7 +17,7 @@ The Raspberry Pi OS Bullseye version of meson is too old to build GStreamer-1.22
 
 Install a new build system for gstreamer (meson + ninja)
 ```
-sudo apt install pip bison flex cmake git pkgconf libssl-dev
+sudo apt install bison flex cmake git pkgconf libssl-dev
 
 ```
 On R Pi Os (Legacy, Debain 10 Buster):
