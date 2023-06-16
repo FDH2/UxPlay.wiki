@@ -94,6 +94,7 @@ audio and video codecs
  sudo apt-get install libdv4-dev
 ```
 
+For framebuffer video
 ```
  sudo apt-get install libdrm-dev 
 
