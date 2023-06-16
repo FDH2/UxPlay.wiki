@@ -64,8 +64,17 @@ You may wish to now install some optional dependencies: this is an incomplete li
 and not all may be useful for you:
 
 #### on Raspberry Pi OS
+various (probably needed)
+``` 
+ sudo apt-get install libsoup2.4-dev
+ sudo apt-get install libunwind-dev
+ sudo apt-get install libdw-dev
 
-```
+ sudo apt-get install libgmp-dev
+ sudo apt-get install libgsl-dev
+ sudo apt-get install libbz2-dev
+ sudo apt-get install libgcrypt-dev
+
  sudo apt-get install libglib2.0-dev
 ```
 audio and video codecs
@@ -108,18 +117,7 @@ OpenGL (for X11 systems)
  sudo apt-get install libglm-dev
 
 ```
-various (probably needed)
-```
- 
- sudo apt-get install libsoup2.4-dev
- sudo apt-get install libunwind-dev
- sudo apt-get install libdw-dev
 
- sudo apt-get install libgmp-dev
- sudo apt-get install libgsl-dev
- sudo apt-get install libbz2-dev
- sudo apt-get install libgcrypt-dev
-```
 for Vulkan 3D graphics
 ```
  sudo apt-get install libvulkan-dev
