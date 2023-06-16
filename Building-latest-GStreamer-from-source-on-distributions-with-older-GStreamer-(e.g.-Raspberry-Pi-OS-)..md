@@ -27,6 +27,8 @@ Download the source from  https://github.com/kitware/CMake/releases/
 choose a release, and download the "tar.gz" source code.
 Untar it, cd to the unpacked directory, then "`cmake . "`, and now uninstall the old cmake ("``sudo apt remove cmake``");if an old cmake is not installed, instead run "`./boostrap`" (which takes much longer).   Then build with "`` make ; sudo make install``".
 
+Since the installation is in /usr/local/lib, on Debian-based systems, you must now edit /etc/ld.so.conf to add a line "/usr/local/lib",
+save it, and run "sudo ldconfig", to make libraries in /usr/local/lib available.  
 
 Also install the latest ninja; to build it, you may need to install re2c: ("`sudo apt install re2c`"):
 
@@ -144,7 +146,7 @@ cd build
 ninja
 sudo ninja install
 ```
-Since the installation is in /usr/local/lib, on Debian-based systems, you must now edit /etc/ld.so.conf to add a line "/usr/local/lib",
+Since the installation is in /usr/local/lib, on Debian-based systems, you may need  edit /etc/ld.so.conf to add a line "/usr/local/lib",
 save it, and run "sudo ldconfig", to make libraries in /usr/local/lib available.  If GStreamer was previously installed, it is also recommended  to clear its cache in the users' home directories: "rm -rf ~/.cache/gstreamer-1.0/".
 
 
