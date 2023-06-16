@@ -1,9 +1,9 @@
 If you want to build the latest GStreamer (such as the development branch or 1.22.0, on Raspberry Pi OS (Bullseye)), 
 there are a number of workarounds needed to use a GStreamer newer than the one provided by your distribution.
 
-* You should also do this if you wish to run UxPlay with GPU support on RPi OS "Legacy" (Buster), which supplies GStreamer-1.14  (too old to be patched for v4l2 support.)
+* You should also do this if you wish to run UxPlay with GPU support on RPi OS "Legacy" (Buster), which supplies GStreamer-1.14  (too old to be patched for v4l2 support.).  In this case the recommended and tested upgrade is to GStreamer-1.18.6, the final release in the 1.18.x series.
 
-The "Lite" versions of Raspberry Pi OS (both Bulllseye and Buster (Legacy)) don't have GStreamer installed by default: if you have installed it, removed it with "`apt remove gsgtreamer1.0`".
+The "Lite" versions of Raspberry Pi OS (both Bullseye and Buster (Legacy)) don't have GStreamer installed by default: if you have installed it, removed it with "`apt remove gsgtreamer1.0`".
 
 If you start from a desktop system with GStreamer provided by your distribution fully installed, may things dependent on GStreamer may be installed, and it may be too difficult to remove it.    The (untested) suggestion is to (temporarily) rename "(location)/gstreamer-1.0"
 to "(location)/gstreamer-1.0-hidden" where (location) is /lib/arm-linux-gnuabihf on 32 bit Debian-based systems,
@@ -22,7 +22,7 @@ sudo apt install pip git bison flex cmake git pkgconf libssl-dev
 
 sudo pip3 install meson
 ```
-* Note: On Debian 10 Buster (e.g. Raspberry Pi OS Legacy)  "pip" is packaged as "python3-pip"; building gstreamer-1.18.4 on Buster also required libmount-dev to be installed.
+* **note: On Debian 10 Buster (e.g. Raspberry Pi OS Legacy)  "pip" is packaged as "python3-pip"; building gstreamer-1.18.4 on Buster also required libmount-dev to be installed.**
 
 If  your cmake is too old to build ninja or gstreamer, you can use it to build a more recent one.
 Download the source from  https://github.com/kitware/CMake/releases/
