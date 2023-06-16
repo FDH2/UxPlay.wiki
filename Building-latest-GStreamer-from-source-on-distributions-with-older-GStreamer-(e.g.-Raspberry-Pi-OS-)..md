@@ -42,7 +42,7 @@ sudo make install
 
 ### Next download GStreamer :
 
-To build 1.20 or later (currently 1.22.3)
+To build 1.20 or later (latest stable release is currently 1.22.3)
 ```
 git clone https://gitlab.freedesktop.org/gstreamer/gstreamer
 cd gstreamer
