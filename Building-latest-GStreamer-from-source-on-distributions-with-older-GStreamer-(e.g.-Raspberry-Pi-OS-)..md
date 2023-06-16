@@ -1,4 +1,4 @@
-If you want to build the latest GStreamer (such as the development branch or 1.22.0, on Raspberry Pi OS (Bullseye)), 
+If you want to build a newer GStreamer (such as the development branch or 1.22.0, on Raspberry Pi OS (Bullseye)), 
 there are a number of workarounds needed to use a GStreamer newer than the one provided by your distribution.
 
 * **You should also do this if you wish to run UxPlay with GPU support on RPi OS "Legacy" (Buster), which supplies GStreamer-1.14.4  (too old to be patched for v4l2 support.).  In this case the recommended and tested upgrade is to GStreamer-1.18.6, the final release in the 1.18.x series.**
@@ -29,7 +29,8 @@ On R Pi OS (Debian 11 Bullseye)
 sudo pip3 install meson
 ```
 
-If  your cmake is too old to build ninja or gstreamer, you can use it to build a more recent one.  For example, GStreamer-1.18.x asks for cmake >= 1.17, but Debian 10 (Buster) only provides cmake-1.16. (You will get a warning about this when you run "`meson setup ...`")
+
+If  your distribution's cmake is too old to build the gstreamer version you selected, you can use it to build a more recent one.  For example, GStreamer-1.18.x asks for cmake >= 1.17, but Debian 10 (Buster) only provides cmake-1.16. (You will get a warning about this when you run "`meson setup ...`")
 
 Download the source from  https://github.com/kitware/CMake/releases/
 choose a release, and download the "tar.gz" source code.
@@ -69,8 +70,14 @@ and not all may be useful for you.  In principle, GStreamer is complete in that 
 to download and build for itself any dependencies that your system does not provide, but it is better to
 use the versions your system provides,  if available (this reduces the chance of build failures when building the external dependencies). If a dependency cannot be satisfied, the corresponding plugin is not built.
 
+```
+sudo apt install libglib2.0-dev libjson-glib-dev libffi-dev libmicrodns-dev libdrm-dev libsoup2.4-dev libxml2-dev 
+
+sudo apt install libx264-dev
+```
+
 #### on Raspberry Pi OS
-various (probably needed)
+various optional dependencies
 ``` 
  sudo apt-get install libsoup2.4-dev
  sudo apt-get install libunwind-dev
@@ -81,7 +88,7 @@ various (probably needed)
  sudo apt-get install libbz2-dev
  sudo apt-get install libgcrypt-dev
 
- sudo apt-get install libglib2.0-dev
+
 ```
 audio and video codecs
 
@@ -108,10 +115,6 @@ audio and video codecs
  sudo apt-get install libgsm1-dev
  sudo apt-get install libdv4-dev
 ```
-
-For framebuffer video
-```
- sudo apt-get install libdrm-dev 
 
 ```
 OpenGL (for X11 systems): don't install on "Lite" systems without X11.
