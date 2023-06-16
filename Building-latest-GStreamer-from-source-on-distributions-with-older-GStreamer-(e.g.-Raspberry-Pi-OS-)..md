@@ -3,7 +3,7 @@ there are a number of workarounds needed to use a GStreamer newer than the one p
 
 * **You should also do this if you wish to run UxPlay with GPU support on RPi OS "Legacy" (Buster), which supplies GStreamer-1.14  (too old to be patched for v4l2 support.).  In this case the recommended and tested upgrade is to GStreamer-1.18.6, the final release in the 1.18.x series.**
 
-The "Lite" versions of Raspberry Pi OS (both Bullseye and Buster (Legacy)) don't have GStreamer installed by default: if you have installed it, removed it with "`apt remove gsgtreamer1.0`".
+The "Lite" versions of Raspberry Pi OS (both Bullseye and Buster (Legacy)) don't have GStreamer installed by default: if you have installed it, remove it with "`apt remove gsgtreamer1.0`".
 
 If you start from a desktop system with GStreamer provided by your distribution fully installed, may things dependent on GStreamer may be installed, and it may be too difficult to remove it.    The (untested) suggestion is to (temporarily) rename "(location)/gstreamer-1.0"
 to "(location)/gstreamer-1.0-hidden" where (location) is /lib/arm-linux-gnuabihf on 32 bit Debian-based systems,
