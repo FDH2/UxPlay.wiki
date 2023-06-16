@@ -115,22 +115,6 @@ audio and video codecs
  sudo apt-get install libdv4-dev
 ```
 
-OpenGL (for X11 systems): don't install on "Lite" systems without X11.
-```
- sudo apt-get install libegl1-mesa-dev
- sudo apt-get install libgbm-dev
- sudo apt-get install libgles2-mesa-dev
- sudo apt-get install libglew-dev
- sudo apt-get install libglm-dev
-
-```
-
-
-for Wayland
-```
- sudo apt-get install wayland-protocols
- 
-```
 
 
 
