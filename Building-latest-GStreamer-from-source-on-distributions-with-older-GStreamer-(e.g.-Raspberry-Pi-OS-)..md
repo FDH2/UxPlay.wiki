@@ -130,11 +130,11 @@ To complete the installation, which by default is in /usr/local:
 meson setup build
 ```
 If you need to apply the v4l2 patch (for GStreamer older than 1.22.0, but not older than 1.18.4), get it for the version of GStreamer that you are building
-from https://github.com/FDH2/UxPlay/wiki/Gstreamer-Video4Linux2-plugin-patches
+from https://github.com/FDH2/UxPlay/wiki/Gstreamer-Video4Linux2-plugin-patches .  For 1.18.6, get it with `wget https://github.com/FDH2/UxPlay/files/9196647/v4l2_1_18_6_diff3.txt`
 
 ```
 cd subprojects/gst-plugins-good
-patch -p1 < (path to patch)
+patch -p1 < (path to patch)/v4l2_1_18_6_diff3.txt
 cd ../..
 ```
 
