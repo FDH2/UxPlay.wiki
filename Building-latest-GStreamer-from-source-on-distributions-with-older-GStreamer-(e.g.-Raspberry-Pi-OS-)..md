@@ -156,8 +156,10 @@ cd build
 ninja
 sudo ninja install
 ```
-Since the installation is in /usr/local/lib, on Debian-based systems, you may need to edit /etc/ld.so.conf to add a line "/usr/local/lib",
-save it, and run "sudo ldconfig", to make libraries in /usr/local/lib available.  If GStreamer was previously installed, it is also recommended  to clear its cache in the users' home directories: "rm -rf ~/.cache/gstreamer-1.0/".
+* Since the installation is in /usr/local/lib, on Debian-based systems, you may need to use sudo to add a line "/usr/local/lib",
+to /etc/ld.so.conf, and then run "sudo ldconfig", to make libraries in /usr/local/lib available.  
+
+* If GStreamer was previously installed, it is also recommended  to clear its cache in the users' home directories: "rm -rf ~/.cache/gstreamer-1.0/".
 
 
 
