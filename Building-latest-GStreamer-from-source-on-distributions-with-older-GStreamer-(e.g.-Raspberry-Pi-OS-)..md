@@ -107,7 +107,9 @@ OpenGL (for X11 systems)
  sudo apt-get install libglew-dev
  sudo apt-get install libglm-dev
 
-
+```
+various (probably needed)
+```
  
  sudo apt-get install libsoup2.4-dev
  sudo apt-get install libunwind-dev
