@@ -57,7 +57,8 @@ The kernel module bcm2835_codec is  maintained by Raspberry Pi at https://github
 #  Patching instructions for GStreamer 1.18.4 and later (backport from GStreamer development, will not be needed for GStreamer-1.22): _tested on R Pi model 4B, also confirmed to work on model 3B+_.
 
 * An alternative to patching is to **completely replace your GStreamer with the latest development version built 
-from source**: see [here](https://github.com/FDH2/UxPlay/wiki/Building-latest-GStreamer-from-source-on-distributions-with-older-GStreamer-(e.g.-Raspberry-Pi-OS).).  However, it is much easier to just patch your distribution's GStreamer package.
+from source**: 
+see [here](https://github.com/FDH2/UxPlay/wiki/Building-latest-GStreamer-from-source-on-distributions-with-older-GStreamer-(e.g.-Raspberry-Pi-OS).).  However, it is much easier to just patch your distribution's GStreamer package.
 
 * **Recipes for patching The GStreamer Video4Linux2 plugin from gstreamer1.0-plugins-good are given here for (1) GStreamer-1.18.4 as used on Debian Bullseye-based systems such as Rapberry Pi OS (2) GStreamer-1.18.5 systems such as Ubuntu 21.20, and (3) GStreamer-1.20.1 systems such as Ubuntu-22.04 (4) GStreamer-1.20.3 systems such as Ubuntu-22.04-1, as well as (5) the Arch-based GStreamer-1.20.4 system Manjaro-Arm-RPi4-22.10. (These are for use until your distribution provides these updates.)**
 
