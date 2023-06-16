@@ -59,7 +59,7 @@ git checkout 1.18.6
 You may wish to now install some optional dependencies: this is an incomplete list,
 and not all may be useful for you.  In principle, GStreamer is complete in that it will attempt
 to download and build for itself any dependencies that your system does not provide, but it is better to
-use the versions your system provides,  if available.
+use the versions your system provides,  if available (this reduces the chance of build failures).
 
 #### on Raspberry Pi OS
 various (probably needed)
