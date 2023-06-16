@@ -57,9 +57,6 @@ cd gst-build
 git checkout 1.18.6
 ```
 
-If you are building a version older than 1.22.0, apply the [v4l2 patch](https://github.com/FDH2/UxPlay/wiki/Gstreamer-Video4Linux2-plugin-patches)
-(only available for 1.18.4 - 1.20.6)
-
 You may wish to now install some optional dependencies: this is an incomplete list,
 and not all may be useful for you:
 
@@ -134,7 +131,7 @@ To complete the installation, which by default is in /usr/local:
 ```
 meson setup build
 ```
-If you need to apply the v4l2 patch (for GStreamer older than 1.22.0), get it for the version of GStreamer that you are building
+If you need to apply the v4l2 patch (for GStreamer older than 1.22.0, but not older that 1.18.4), get it for the version of GStreamer that you are building
 from https://github.com/FDH2/UxPlay/wiki/Gstreamer-Video4Linux2-plugin-patches
 
 ```
