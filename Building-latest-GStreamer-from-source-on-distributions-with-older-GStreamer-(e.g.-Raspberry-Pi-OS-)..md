@@ -5,7 +5,7 @@ there are a number of workarounds needed to use a GStreamer newer than the one p
 
 The "Lite" versions of Raspberry Pi OS (both Bullseye and Buster (Legacy)) don't have GStreamer installed by default: if you have installed it, remove it with "`apt remove gsgtreamer1.0`".
 
-If you start from a desktop system with GStreamer provided by your distribution fully installed, many things dependent on GStreamer may be installed, and it may be too difficult to remove it.   
+If you start from a desktop system with GStreamer provided by your distribution fully installed, many things dependent on GStreamer may be installed, and it may be too difficult to remove and replace it.   
 
 ### Get the lastest meson and ninja. 
 
