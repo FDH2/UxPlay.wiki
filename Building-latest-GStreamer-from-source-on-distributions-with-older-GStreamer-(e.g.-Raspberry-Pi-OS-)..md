@@ -115,7 +115,6 @@ audio and video codecs
  sudo apt-get install libdv4-dev
 ```
 
-```
 OpenGL (for X11 systems): don't install on "Lite" systems without X11.
 ```
  sudo apt-get install libegl1-mesa-dev
