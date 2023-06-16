@@ -13,7 +13,7 @@ These provide the build system used by GStreamer.
 
 #### On Raspberry Pi OS:
 
-The Raspberry Pi OS Bullseye version of meson is too old to build 1.22: if it is installed, uninstall it: `sudo apt remove meson`
+The Raspberry Pi OS Bullseye version of meson is too old to build GStreamer-1.22: if it is installed, uninstall it: `sudo apt remove meson`
 
 Install a new build system for gstreamer (meson + ninja)
 ```
