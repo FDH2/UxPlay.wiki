@@ -17,11 +17,17 @@ The Raspberry Pi OS Bullseye version of meson is too old to build GStreamer-1.22
 
 Install a new build system for gstreamer (meson + ninja)
 ```
-sudo apt install pip git bison flex cmake git pkgconf libssl-dev
+sudo apt install pip bison flex cmake git pkgconf libssl-dev
 
+```
+On R Pi Os (Legacy, Debain 10 Buster):
+```
+sudo apt install python3-pip libmount-dev
+```
+On R Pi OS (Debian 11 Bullseye)
+```
 sudo pip3 install meson
 ```
-* **note: On Debian 10 Buster (e.g. Raspberry Pi OS Legacy)  "pip" is packaged as "python3-pip"; building gstreamer-1.18.6 on Buster also required libmount-dev to be installed.**
 
 If  your cmake is too old to build ninja or gstreamer, you can use it to build a more recent one.  For example, GStreamer-1.18.x asks for cmake >= 1.17, but Debian 10 (Buster) only provides cmake-1.16. (You will get a warning about this when you run "`meson setup ...`")
 
