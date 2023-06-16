@@ -163,7 +163,8 @@ to /etc/ld.so.conf, if that has not yet been done.   Then run "`sudo ldconfig`",
 
 
 
-If this fails on Raspberry Pi OS with error messages mentioning "DISPMANX" (should not occur for GStreamer later than 1.20.4), see below:
+##Troubleshooting:
+If the build fails on Raspberry Pi OS (Bullseye) with error messages mentioning "DISPMANX" (should not occur for GStreamer later than 1.20.4), see below:
 
 ### the "**DISPMANX autoconfiguration problem**" in Raspberry Pi OS and GStreamer-1.20.4 and earlier.
 
