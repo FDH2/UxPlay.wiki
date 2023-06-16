@@ -66,48 +66,71 @@ and not all may be useful for you:
 #### on Raspberry Pi OS
 
 ```
+ sudo apt-get install libglib2.0-dev
+```
+audio and video codecs
+
+```
  sudo apt-get install libfaac-dev
  sudo apt-get install libflac-dev
  sudo apt-get install libasound-dev
- sudo apt-get install libglib2.0-dev
- sudo apt-get install libegl1-mesa-dev
- sudo apt-get install libgbm-dev
- sudo apt-get install libgles2-mesa-dev
- sudo apt-get install libglew-dev
- sudo apt-get install libglm-dev
  sudo apt-get install libvorbis-dev
  sudo apt-get install libtheora-dev
- sudo apt-get install libflac-dev
- sudo apt-get install libdv4-dev
  sudo apt-get install libopus-dev
  sudo apt-get install libwavpack-dev
- sudo apt-get install libdv4-dev
- sudo apt-get install liba52-dev
  sudo apt-get install libmp3lame-dev
  sudo apt-get install libmpeg2-dev
  sudo apt-get install libmpeg2-4-dev
  sudo apt-get install libx264-dev
  sudo apt-get install libx265-dev
+ sudo apt-get install libtwolame-dev
+ sudo apt-get install libcodec2-dev
+ sudo apt-get install libopenal-dev
+ sudo apt-get install libsndio-dev
+ sudo apt-get install libsoxr-dev
+ sudo apt-get install libvpx-dev
+ sudo apt-get install liba52-dev 
+ sudo apt-get install libgsm1-dev
+ sudo apt-get install libdv4-dev
+```
+
+```
+ sudo apt-get install libdrm-dev 
+
+```
+OpenGL (for X11 systems)
+```
+ sudo apt-get install libegl1-mesa-dev
+ sudo apt-get install libgbm-dev
+ sudo apt-get install libgles2-mesa-dev
+ sudo apt-get install libglew-dev
+ sudo apt-get install libglm-dev
+
+
+ 
  sudo apt-get install libsoup2.4-dev
  sudo apt-get install libunwind-dev
  sudo apt-get install libdw-dev
- sudo apt-get-install libraw1394-dev
+
  sudo apt-get install libgmp-dev
  sudo apt-get install libgsl-dev
  sudo apt-get install libbz2-dev
  sudo apt-get install libgcrypt-dev
- sudo apt-get install libgsm1-dev
- sudo apt-get install libvpx-dev
- sudo apt-get install libsndio-dev
- sudo apt-get install libopenal-dev
- sudo apt-get install libcodec2-dev
- sudo apt-get install libvulkan-dev
- sudo apt-get install libsoxr-dev
- sudo apt-get install libtwolame-dev
- sudo apt-get install libva-dev
- sudo apt-get install wayland-protocols
- sudo apt-get install libdrm-dev 
 
+ sudo apt-get install libvulkan-dev
+```
+for VAAPI
+```
+ sudo apt-get install libva-dev
+```
+for Wayland
+```
+ sudo apt-get install wayland-protocols
+ 
+```
+other
+```
+ sudo apt-get-install libraw1394-dev
 ```
 
 
