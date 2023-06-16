@@ -9,6 +9,7 @@ If you start from a desktop system with GStreamer provided by your distribution 
 
 ### First get the lastest meson and ninja (and maybe update cmake)
 
+These provide the build system used by GStreamer.
 
 #### On Raspberry Pi OS:
 
