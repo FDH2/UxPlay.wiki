@@ -40,12 +40,13 @@ sudo make install
 
 
 
-### Next download the latest gstreamer (this assumes 1.22.0):
+### Next download GStreamer :
 
+To build 1.20 or later (currently 1.22.3)
 ```
 git clone https://gitlab.freedesktop.org/gstreamer/gstreamer
 cd gstreamer
-git checkout 1.22.0
+git checkout 1.22.3
 ```
 To rebuild a 1.18.x or older version (for example, for Raspberry Pi OS Legacy (Buster) recommended version is 1.18.6), this becomes
 ```
