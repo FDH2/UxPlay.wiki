@@ -117,7 +117,9 @@ OpenGL (for X11 systems)
  sudo apt-get install libgsl-dev
  sudo apt-get install libbz2-dev
  sudo apt-get install libgcrypt-dev
-
+```
+for Vulkan 3D graphics
+```
  sudo apt-get install libvulkan-dev
 ```
 for VAAPI
@@ -129,7 +131,7 @@ for Wayland
  sudo apt-get install wayland-protocols
  
 ```
-other
+other (Firewire interface)
 ```
  sudo apt-get-install libraw1394-dev
 ```
