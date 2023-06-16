@@ -22,7 +22,7 @@ sudo apt install pip git bison flex cmake git pkgconf libssl-dev
 
 sudo pip3 install meson
 ```
-* **note: On Debian 10 Buster (e.g. Raspberry Pi OS Legacy)  "pip" is packaged as "python3-pip"; building gstreamer-1.18.4 on Buster also required libmount-dev to be installed.**
+* **note: On Debian 10 Buster (e.g. Raspberry Pi OS Legacy)  "pip" is packaged as "python3-pip"; building gstreamer-1.18.6 on Buster also required libmount-dev to be installed.**
 
 If  your cmake is too old to build ninja or gstreamer, you can use it to build a more recent one.
 Download the source from  https://github.com/kitware/CMake/releases/
