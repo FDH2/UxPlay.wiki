@@ -133,7 +133,7 @@ sudo ldconfig
 ###  **Troubleshooting:**
 If the build fails with error messages mentioning "DISPMANX" (should not occur for GStreamer later than 1.20.4), 
 this is because meson has decided that you are building with support for OpenGL (probably because some OpenGL Libraries are installed).
-This error was seen on Raspberry Pi (Bullseye) where some remnants of an obsolete windowing system ("dispmanx") were left behind when it was released.    _It is possible this error only occurs on 64-bit Bullseye systems_.
+This error was seen on Raspberry Pi (Bullseye) where some remnants of an obsolete windowing system ("dispmanx") were left behind when it was released.    _**It is possible this error only occurs on 64-bit Raspberry Pi OS Bullseye systems**_.
  
 The fix is to disable compilation of "DISPMANX", and try the build again.
 ```
@@ -152,7 +152,6 @@ The alternative choice is the default value `auto`, which causes a search of you
 
 Unfortunately, the default choice "auto" will incorrectly attempt to include "dispmanx" on a Raspberry Pi OS system.   This is a deprecated 32-bit windowing system that should no longer be present on the Pi, but enough pieces of it to be detected, but not to build, are left behind in the 64 bit Raspberry Pi OS: this will prevent GStreamer-1.20.3 or earlier from building.    Choices `x11, wayland, egl, gbm` are possible on Raspberry Pi.   The appropriate libraries must be available for the choices you explicitly  make.
 
-* **The problem of incorrect selection of dispmanx  by gl_winsys=auto is probably specific to Raspberry Pi OS**. Just use `meson build` in other cases.
 
 
 
