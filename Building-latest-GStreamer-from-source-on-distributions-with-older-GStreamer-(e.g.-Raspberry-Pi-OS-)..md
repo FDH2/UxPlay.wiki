@@ -12,8 +12,6 @@ The recommended update for the Legacy system is a conservative one: install GStr
 
 These provide the build system used by GStreamer.
 
-#### On Raspberry Pi OS:
-
 Any system-installed version of meson is likely to be too old to build the new version.: if it is installed, uninstall it: `sudo apt remove meson`
 
 Install a new build system for gstreamer (meson + ninja)
