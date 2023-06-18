@@ -85,7 +85,7 @@ sudo apt install libdv4-dev libmpeg-4-dev libsndio-dev liba52-dev libflac-dev
 #### on Raspberry Pi OS
 various optional dependencies
 ``` 
- sudo apt-get install libsoup2.4-dev
+
  sudo apt-get install libunwind-dev
  sudo apt-get install libdw-dev
 
@@ -107,7 +107,7 @@ audio and video codecs
 
  
  sudo apt-get install libtwolame-dev
- sudo apt-get install libcodec2-dev
+ 
  sudo apt-get install libopenal-dev
  
  sudo apt-get install libsoxr-dev
