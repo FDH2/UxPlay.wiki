@@ -1,11 +1,12 @@
-If you want to build a newer GStreamer (such as the development branch or 1.22.0, on Raspberry Pi OS (Bullseye)), 
-there are a number of workarounds needed to use a GStreamer newer than the one provided by your distribution.
+If you want to build a GStreamer that is newer than the one provided by your distribution, it **is** possible, but  the only case where it is recommended to do this is if you wish to use the *unsupported* "Legacy" (Debian-10 "Buster" based) version of Raspberry Pi OS "Lite".
+The reason for doing this would usually be that you wish to run some applications that are not supported on  (Debian-11 "Bullseye" -based) Raspberry Pi OS Lite.
 
-* **You should also do this if you wish to run UxPlay with GPU support on RPi OS "Legacy" (Buster), which supplies GStreamer-1.14.4  (too old to be patched for v4l2 support.).  In this case the recommended and tested upgrade is to GStreamer-1.18.6, the final release in the 1.18.x series.**
+* Only the "Lite" version qualifies for the upgrade  because the distribution-supplied GStreamer (GStreamer-1.14.4 in Debian 10) must be completely removed ("`sudo apt remove gstreamer1.0`") before the upgrade, and this will usually break a "Desktop" system where many things depend on the system GStreamer.  Because of the way GStreamer uses a cache, two different installations of GStreamer cannot both be active on the same system.
 
-The "Lite" versions of Raspberry Pi OS (both Bullseye and Buster (Legacy)) don't have GStreamer installed by default: if you have installed it, remove it with "`apt remove gstreamer1.0`".
+The recommended update for the Legacy system is a conservative one: install GStreamer-1.18.6, the last of the 1.18.x series, on which the Video4Linux2 gstreamer plugin needed to access the Broadcom GPU for hardware-accelerated video decoding can patched to work correctly on the Pi model 4B.    (There is no patch available for GStreamer-1.14.4).  This recommended  update is tested, and works.
 
-If you start from a desktop system with GStreamer provided by your distribution fully installed, many things dependent on GStreamer may be installed, and it may be too difficult to remove and replace it.   Because of the way GStreamer uses a cache, two different installations of GStreamer cannot both be active on the same system.
+
+## 1. Create the meson/ninja build system:
 
 ### First get the lastest meson and ninja (and maybe update cmake)
 
@@ -13,21 +14,21 @@ These provide the build system used by GStreamer.
 
 #### On Raspberry Pi OS:
 
-The Raspberry Pi OS Bullseye version of meson is too old to build GStreamer-1.22: if it is installed, uninstall it: `sudo apt remove meson`
+Any system-installed version of meson is likely to be too old to build the new version.: if it is installed, uninstall it: `sudo apt remove meson`
 
 Install a new build system for gstreamer (meson + ninja)
 ```
 sudo apt install bison flex cmake git pkg-config libssl-dev python3-pip
 ```
 
-Now install meson:
+Now install meson, which is a python3 application.:
 
 ```
 sudo pip3 install meson
 ```
 
 
-Also install the latest ninja:
+Also install the latest ninja, which has replaced "make" in the meson build system:
 
 ```
 git clone https://github.com/ninja-build/ninja
@@ -41,26 +42,22 @@ cd ..
 ### Cmake issues:
 
 GStreamer uses meson to setup its own build, but when meson builds some of Gstreamer's external dependencies it may use cmake;
-meson currently issues a warning that cmake < 3.17 is "deprecated" and will eventually no longer be supported. Raspberry Pi OS (Legacy, Buster) only provides cmake-3.16, which is fine for building the GStreamer-1.18.6 recommended for it, but if a later meson release refuses to build GStreamer using cmake-3.16 you can easily upgrade to a later cmake version.   
+meson currently issues a warning that cmake < 3.17 is "deprecated" and will eventually no longer be supported by meson. Raspberry Pi OS (Legacy, Buster) only provides cmake-3.16, which is fine for building the GStreamer-1.18.6 recommended for it, but if a later meson release refuses to build GStreamer using cmake-3.16 you can easily upgrade to a later cmake version.   
 
 * To upgrade cmake, download the newer cmake source from  https://github.com/kitware/CMake/releases/ .  Choose a release, and download the "tar.gz" source code. Untar it, cd to the unpacked directory, then "`cmake . ; make ; sudo make install "`.  Then uninstall the old cmake ("``sudo apt remove cmake``"). (If an old cmake is not installed, instead run "`./boostrap ; make ; sudo make install`", which takes longer.)  Check that the new cmake (now installed in /usr/local/bin, rather than /usr/bin) is seen, with `cmake --version`.
 
 
 
-### Next download GStreamer :
+## 2. Next download GStreamer :
 
-To build 1.20 or later (latest stable release is currently 1.22.3)
-```
-git clone https://gitlab.freedesktop.org/gstreamer/gstreamer
-cd gstreamer
-git checkout 1.22.3
-```
-To rebuild a 1.18.x or older version (for example, for Raspberry Pi OS Legacy (Buster) recommended version is 1.18.6), this becomes
+To build a 1.18.x or older version (for example, for Raspberry Pi OS Legacy (Buster) recommended version is 1.18.6), this becomes
 ```
 git clone https://gitlab.freedesktop.org/gstreamer/gst-build
 cd gst-build
 git checkout 1.18.6
 ```
+To build a 1.20.x or newer version, replace "gst-build" by "gstreamer" in the above lines, and change the version in "git checkout".
+
 
 You may wish to now install some optional dependencies: this is an incomplete list,
 and not all may be useful for you.  In principle, GStreamer is complete in that it will attempt
@@ -72,7 +69,7 @@ sudo apt install libglib2.0-dev libjson-glib-dev libffi-dev libmicrodns-dev libd
 
 sudo apt install libdw-dev libunwind-dev libgmp-dev libgsl-dev libbz2-dev libgcrypt-dev libmount-dev
 
-sudo apt install libmicrodns-dev libmount-dev  liba52-dev              (for Debian 10 : R Pi OS Legacy (Buster) only)
+sudo apt install libmicrodns-dev libmount-dev  liba52-dev              
 
 ```
 Install support for various audio/video codecs (list is probably incomplete)
@@ -85,24 +82,23 @@ sudo apt install libdv4-dev libmpeg2-4-dev libsndio-dev liba52-dev libflac-dev l
 
 
 ``` 
-This list is sufficient for running UxPlay with GPU support on Debian-10-based Raspberry Pi OS Lite Legacy (Buster) with pulseaudio installed for sound.
-
-For GStreamer-1.22.3 on  Debian-11-based Raspberry Pi OS Lite (Bullseye), in addition add at least these:
-
-```
-sudo apt install lib harfbuzz-dev libfribidi-dev libfontconfig-dev     (for Debian 11 : R Pi OS (Bullseye))
-sudo apt install lame libmp3lame-dev libfdk-aac-dev                    (for Debian 11 : R Pi OS (Bullseye))
-```
+This list is sufficient for running UxPlay with GPU support on Debian-10-based Raspberry Pi OS Lite Legacy (Buster) **with pulseaudio installed for sound**.  
 
 
-### Building GStreamer
 
-To complete the installation, which by default is in /usr/local:
+
+## 3.Build and Install GStreamer
+
+To complete the installation, which by default will be  in /usr/local:
 
 ```
 meson setup build
 ```
-To save the output from "meson setup", replace the above with "`meson setup build > meson.out`", and examine meson.out for other missing  dependencies you might wish to add, such as those needed for openGL support, if you want to add support for video on X11 rather than just framebuffer video.
+To save the output from "meson setup", replace the above with "`meson setup build > meson.out`", **and examine meson.out for other missing  dependencies you might wish to add**, such as those needed for openGL support, if you want to add support for video on X11 rather than just framebuffer video.      
+
+* "meson.out" will show which plugins will be built, and which external dependencies will be built.   From meson's tests which return the answer "NO", you should be able to work out which additional `lib*-dev` packages to install so missing plugins are built, or so that external dependencies are supplied by system-supplied libraries, rather than by private copies built along with GStreamer.
+
+
 
 If you need to apply the v4l2 patch (for GStreamer older than 1.22.0, but not older than 1.18.4), get it for the version of GStreamer that you are building
 from https://github.com/FDH2/UxPlay/wiki/Gstreamer-Video4Linux2-plugin-patches .  For 1.18.6, get it with `wget https://github.com/FDH2/UxPlay/files/9196647/v4l2_1_18_6_diff3.txt`
@@ -117,6 +113,10 @@ Finally, build and install GStreamer:
 ```
 cd build
 ninja
+```
+when ninja has successfully finished, 
+
+```
 sudo ninja install
 ```
 * Since the installation is in /usr/local/lib, on Debian-based systems, you may need to use sudo to add a line "/usr/local/lib",
@@ -130,11 +130,18 @@ sudo ldconfig
 
 
 ###  **Troubleshooting:**
-If the build fails on Raspberry Pi OS (Bullseye) with error messages mentioning "DISPMANX" (should not occur for GStreamer later than 1.20.4), see below:
-
-### the "**DISPMANX autoconfiguration problem**" in Raspberry Pi OS (Bluetooth) and GStreamer-1.20.4 and earlier.
-
- On Raspberry Pi OS with GStreamer-1.20.4 or older, with X11 support, you will need to choose which gl-windowing system to use in gst-plugins-base: the option `gl_winsys` take values that are
+If the build fails with error messages mentioning "DISPMANX" (should not occur for GStreamer later than 1.20.4), 
+this is because meson has decided that you are building with support for OpenGL (probably because some OpenGL Libraries are installed).
+This error was seen on Raspberry Pi (Bullseye) where some remnants of an obsolete windowing system ("dispmanx") were left behind when it was released.
+ 
+The fix is to disable compilation of "DISPMANX", and try the build again.
+```
+cd .. 
+meson build -Dgst-plugins-base:gl_winsys=
+cd build
+ninja
+```
+If you actually _do_ want an  OpenGL windowing System, the option `gl_winsys` take values that are
 _'A comma separated list of opengl windows systems to enable building against'_.
 Supported values are chosen from the list 
 
@@ -142,19 +149,7 @@ Supported values are chosen from the list
 
 The alternative choice is the default value `auto`, which causes a search of your system  for appropriate values.
 
-Unfortunately, the default choice "auto" will incorrectly attempt to include "dispmanx" on a Raspberry Pi OS system.   This is a deprecated 32-bit windowing system that should no longer be present on the Pi, but enough pieces of it to be detected, but not to build, are left behind in Raspberry Pi OS: this will prevent GStreamer from building.    Choices `x11, wayland, egl, gbm` are possible on Raspberry Pi.   The appropriate libraries must be available for the choices you explicitly  make.
-
-
-A choice that works on Raspberry Pi OS (Lite) without X11, is egl,wayland:
-```
-sudo apt-get install bison flex
-cd gstreamer
-meson build -Dgst-plugins-base:gl_winsys=egl,wayland
-
-```
-Other choices for gl_winsys on Raspberry Pi might be x11 or gbm ("Generic Buffer Management:
-GBM is intended to be used as a native platform for EGL on DRM or openwfd"), or maybe just nothing,
-`gl_winsys=`, for no GL windows.
+Unfortunately, the default choice "auto" will incorrectly attempt to include "dispmanx" on a Raspberry Pi OS system.   This is a deprecated 32-bit windowing system that should no longer be present on the Pi, but enough pieces of it to be detected, but not to build, are left behind in Raspberry Pi OS: this will prevent GStreamer-1.20.3 or earlier from building.    Choices `x11, wayland, egl, gbm` are possible on Raspberry Pi.   The appropriate libraries must be available for the choices you explicitly  make.
 
 * **The problem of incorrect selection of dispmanx  by gl_winsys=auto is probably specific to Raspberry Pi OS**. Just use `meson build` in other cases.
 
