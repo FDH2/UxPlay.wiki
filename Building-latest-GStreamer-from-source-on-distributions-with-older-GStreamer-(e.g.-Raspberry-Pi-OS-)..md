@@ -17,36 +17,31 @@ The Raspberry Pi OS Bullseye version of meson is too old to build GStreamer-1.22
 
 Install a new build system for gstreamer (meson + ninja)
 ```
-sudo apt install bison flex cmake git pkg-config libssl-dev
+sudo apt install bison flex cmake git pkg-config libssl-dev python3-pip
+```
 
-```
-On R Pi Os (Legacy, Debian 10 Buster):
-```
-sudo apt install python3-pip libmount-dev
-```
-On R Pi OS (Debian 11 Bullseye)
+Now install meson:
+
 ```
 sudo pip3 install meson
 ```
 
 
-Also install the latest ninja; to build it, you may need to install re2c: ("`sudo apt install re2c`"):
+Also install the latest ninja:
 
 ```
 git clone https://github.com/ninja-build/ninja
 cd ninja
-mkdir build
-cd build
-cmake ..
+cmake .
 make
 sudo make install 
-cd ../..
+cd ..
 ```
 
 ### Cmake issues:
 
 GStreamer uses meson to setup its own build, but when meson builds some of Gstreamer's external dependencies it may use cmake;
-meson-1.12 issues a warning that cmake < 3.17 is "deprecated" and will eventually not be supported. Raspberry Pi OS (Legacy, Buster) only provides cmake-3.16, which is fine for building the GStreamer-1.18.6 recommended for it, but if a later meson release refuses to build with cmake-3.16 you can easily upgrade to a later cmake version.   
+meson currently issues a warning that cmake < 3.17 is "deprecated" and will eventually no longer be supported. Raspberry Pi OS (Legacy, Buster) only provides cmake-3.16, which is fine for building the GStreamer-1.18.6 recommended for it, but if a later meson release refuses to build GStreamer using cmake-3.16 you can easily upgrade to a later cmake version.   
 
 * To upgrade cmake, download the newer cmake source from  https://github.com/kitware/CMake/releases/ .  Choose a release, and download the "tar.gz" source code. Untar it, cd to the unpacked directory, then "`cmake . ; make ; sudo make install "`.  Then uninstall the old cmake ("``sudo apt remove cmake``"). (If an old cmake is not installed, instead run "`./boostrap ; make ; sudo make install`", which takes longer.)  Check that the new cmake (now installed in /usr/local/bin, rather than /usr/bin) is seen, with `cmake --version`.
 
@@ -75,7 +70,10 @@ use the versions your system provides,  if available (this reduces the chance of
 ```
 sudo apt install libglib2.0-dev libjson-glib-dev libffi-dev libmicrodns-dev libdrm-dev libsoup2.4-dev libxml2-dev 
 
-sudo apt install libdw-dev libunwind-dev libgmp-dev libgsl-dev libbz2-dev libgcrypt-dev
+sudo apt install libdw-dev libunwind-dev libgmp-dev libgsl-dev libbz2-dev libgcrypt-dev libmount-dev
+
+sudo apt install libmicrodns-dev libmount-dev  liba52-dev              (for Debian 10 : R Pi OS Legacy (Buster) only)
+
 ```
 Install support for various audio/video codecs (list is probably incomplete)
 ```
@@ -84,8 +82,18 @@ sudo apt install libx264-dev libx265-dev libopus-dev libtheora-dev libvorbis-dev
 
 sudo apt install libdv4-dev libmpeg2-4-dev libsndio-dev liba52-dev libflac-dev libvpx-dev libgsm1-dev
 
+
+
 ``` 
-This list is sufficient for running UxPlay with GPU support on Rasperry Pi OS Lite Legacy (Buster) with pulseaudio installed for sound.
+This list is sufficient for running UxPlay with GPU support on Raspberry Pi OS Lite Legacy (Buster) with pulseaudio installed for sound.
+
+For GStreamer-1.22.3 on  Debian 11 (R Pi OS Lite (Bullseye) add these:
+
+```
+sudo apt install lib harfbuzz-dev libfribidi-dev libfontconfig-dev     (for Debian 11 : R Pi OS (Bullseye))
+sudo apt install lame libmp3lame-dev libfdk-aac-dev                    (for Debian 11 : R Pi OS (Bullseye))
+```
+
 
 ### Building GStreamer
 
