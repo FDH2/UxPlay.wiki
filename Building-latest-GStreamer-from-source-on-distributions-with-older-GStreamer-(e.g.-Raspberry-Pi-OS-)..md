@@ -72,6 +72,10 @@ use the versions your system provides,  if available (this reduces the chance of
 ```
 sudo apt install libglib2.0-dev libjson-glib-dev libffi-dev libmicrodns-dev libdrm-dev libsoup2.4-dev libxml2-dev 
 
+```
+Various audio/video codecs
+```
+
 sudo apt install libx264-dev libx265-dev libopus-dev libtheora-dev libvorbis-dev libogg-dev libasound-dev libpulse-dev 
 
 sudo apt install libdv4-dev libmpeg-4-dev libsndio-dev liba52-dev
