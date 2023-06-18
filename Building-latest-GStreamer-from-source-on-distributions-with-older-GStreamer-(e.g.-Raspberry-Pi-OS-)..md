@@ -43,8 +43,11 @@ sudo make install
 cd ../..
 ```
 
+### Cmake issues:
 
+GStreamer uses meson not cmake to setup its build, but some external dependencies it builds may use cmake.   In GStreamer-1.18.x, some of these require cmake-3.18.6 or greater, but Debian 10 systems such as Raspberry Pi Legacy (Buster)  only provide cmake-3.16
 
+  
 If  your distribution's cmake is too old to build the gstreamer version you selected, you can use it to build a more recent one.
 Download the newer cmake source from  https://github.com/kitware/CMake/releases/
 choose a release, and download the "tar.gz" source code.
