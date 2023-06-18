@@ -71,7 +71,9 @@ sudo apt install libdw-dev libunwind-dev libgmp-dev libgsl-dev libbz2-dev libgcr
 sudo apt install libmicrodns-dev libmount-dev  liba52-dev              
 
 ```
-Install support for various audio/video codecs (list is probably incomplete)
+If you are building on Bullseye, omit the third line.
+
+Next install support for various audio/video codecs (list is probably incomplete)
 ```
 
 sudo apt install libx264-dev libx265-dev libopus-dev libtheora-dev libvorbis-dev libogg-dev libasound-dev libpulse-dev 
