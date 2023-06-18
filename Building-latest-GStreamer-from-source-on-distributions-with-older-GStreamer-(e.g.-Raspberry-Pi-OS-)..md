@@ -107,7 +107,7 @@ audio and video codecs
  
  sudo apt-get install libsoxr-dev
  
- sudo apt-get install libgsm1-dev
+ 
  
 ```
 
