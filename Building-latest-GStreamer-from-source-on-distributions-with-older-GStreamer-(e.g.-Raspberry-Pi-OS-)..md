@@ -13,7 +13,7 @@ The recommended update for the Legacy system is a conservative one: install GStr
 
 These provide the build system used by GStreamer.
 
-Any system-installed version of meson is likely to be too old to build the new version.: if it is installed, uninstall it: `sudo apt remove meson`; also ``sudo apt remove ninja`` if applicable.
+Any system-installed version of meson is likely to be too old to build the new version.: if it is installed, uninstall it: `sudo apt remove meson`; also ``sudo apt remove ninja`` and ```sudo apt remove gstreamer1.0``` if applicable.
 
 Install a new build system for gstreamer (meson + ninja)
 ```
@@ -150,7 +150,7 @@ Supported values are chosen from the list
 
 The alternative choice is the default value `auto`, which causes a search of your system  for appropriate values.
 
-Unfortunately, the default choice "auto" will incorrectly attempt to include "dispmanx" on a Raspberry Pi OS system.   This is a deprecated 32-bit windowing system that should no longer be present on the Pi, but enough pieces of it to be detected, but not to build, are left behind in Raspberry Pi OS: this will prevent GStreamer-1.20.3 or earlier from building.    Choices `x11, wayland, egl, gbm` are possible on Raspberry Pi.   The appropriate libraries must be available for the choices you explicitly  make.
+Unfortunately, the default choice "auto" will incorrectly attempt to include "dispmanx" on a Raspberry Pi OS system.   This is a deprecated 32-bit windowing system that should no longer be present on the Pi, but enough pieces of it to be detected, but not to build, are left behind in the 64 bit Raspberry Pi OS: this will prevent GStreamer-1.20.3 or earlier from building.    Choices `x11, wayland, egl, gbm` are possible on Raspberry Pi.   The appropriate libraries must be available for the choices you explicitly  make.
 
 * **The problem of incorrect selection of dispmanx  by gl_winsys=auto is probably specific to Raspberry Pi OS**. Just use `meson build` in other cases.
 
