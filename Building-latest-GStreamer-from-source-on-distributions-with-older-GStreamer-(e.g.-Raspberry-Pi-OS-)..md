@@ -46,7 +46,7 @@ cd ..
 If  your distribution's cmake is too old to build the gstreamer version you selected, you can use it to build a more recent one.
 Download the newer cmake source from  https://github.com/kitware/CMake/releases/
 choose a release, and download the "tar.gz" source code.
-Untar it, cd to the unpacked directory, then "`cmake . "`, and now uninstall the old cmake ("``sudo apt remove cmake``");if an old cmake is not installed, instead run "`./boostrap`" (which takes much longer).   Then build with "`` make ; sudo make install``".
+Untar it, cd to the unpacked directory, then "`cmake . ; make ; sudo make install "`,  and then uninstall the old cmake ("``sudo apt remove cmake``");if an old cmake is not installed, instead run "`./boostrap`" (which takes much longer), then build with "`` make ; sudo make install``".
 
 * for example, R Pi OS Legacy (Buster) supplies cmake-3.16 but the recommended upgrade to GStreamer-1.18.6 suggests cmake-3.17 or newer  should be used
 
