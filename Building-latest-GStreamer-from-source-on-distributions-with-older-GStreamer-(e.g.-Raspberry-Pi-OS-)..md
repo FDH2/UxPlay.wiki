@@ -79,7 +79,7 @@ Various audio/video codecs
 
 sudo apt install libx264-dev libx265-dev libopus-dev libtheora-dev libvorbis-dev libogg-dev libasound-dev libpulse-dev 
 
-sudo apt install libdv4-dev libmpeg-4-dev libsndio-dev liba52-dev libflac-dev libvpx-dev
+sudo apt install libdv4-dev libmpeg-4-dev libsndio-dev liba52-dev libflac-dev libvpx-dev libgsm1-dev
 
 ```
 
