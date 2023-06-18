@@ -74,6 +74,8 @@ sudo apt install libglib2.0-dev libjson-glib-dev libffi-dev libmicrodns-dev libd
 
 sudo apt install libx264-dev libx265-dev libopus-dev libtheora-dev libvorbis-dev libogg-dev libasound-dev libpulse-dev 
 
+sudo apt install libdv4-dev libmpeg-4-dev libsndio-dev liba52-dev
+
 ```
 
 #### on Raspberry Pi OS
@@ -95,25 +97,20 @@ audio and video codecs
 ```
  sudo apt-get install libfaac-dev
  sudo apt-get install libflac-dev
- sudo apt-get install libasound-dev
- sudo apt-get install libvorbis-dev
- sudo apt-get install libtheora-dev
- sudo apt-get install libopus-dev
+ 
  sudo apt-get install libwavpack-dev
  sudo apt-get install libmp3lame-dev
  sudo apt-get install libmpeg2-dev
- sudo apt-get install libmpeg2-4-dev
- sudo apt-get install libx264-dev
- sudo apt-get install libx265-dev
+
+ 
  sudo apt-get install libtwolame-dev
  sudo apt-get install libcodec2-dev
  sudo apt-get install libopenal-dev
- sudo apt-get install libsndio-dev
+ 
  sudo apt-get install libsoxr-dev
  sudo apt-get install libvpx-dev
- sudo apt-get install liba52-dev 
  sudo apt-get install libgsm1-dev
- sudo apt-get install libdv4-dev
+ 
 ```
 
 
