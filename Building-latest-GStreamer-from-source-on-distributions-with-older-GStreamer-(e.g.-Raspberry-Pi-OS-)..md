@@ -85,9 +85,9 @@ sudo apt install libdv4-dev libmpeg2-4-dev libsndio-dev liba52-dev libflac-dev l
 
 
 ``` 
-This list is sufficient for running UxPlay with GPU support on Raspberry Pi OS Lite Legacy (Buster) with pulseaudio installed for sound.
+This list is sufficient for running UxPlay with GPU support on Debian-10-based Raspberry Pi OS Lite Legacy (Buster) with pulseaudio installed for sound.
 
-For GStreamer-1.22.3 on  Debian 11 (R Pi OS Lite (Bullseye) add these:
+For GStreamer-1.22.3 on  Debian-11-based Raspberry Pi OS Lite (Bullseye), in addition add at least these:
 
 ```
 sudo apt install lib harfbuzz-dev libfribidi-dev libfontconfig-dev     (for Debian 11 : R Pi OS (Bullseye))
@@ -120,7 +120,7 @@ ninja
 sudo ninja install
 ```
 * Since the installation is in /usr/local/lib, on Debian-based systems, you may need to use sudo to add a line "/usr/local/lib",
-to /etc/ld.so.conf, if that has not yet been done.   Then  make the gstreamer libraries in /usr/local/lib available with
+to /etc/ld.so.conf, if that has not yet been done.   Then  make the new GStreamer libraries installed in /usr/local/lib available with
 ```
 sudo ldconfig
 ```  
