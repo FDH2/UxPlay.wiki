@@ -45,15 +45,11 @@ cd ../..
 
 ### Cmake issues:
 
-GStreamer uses meson not cmake to setup its build, but some external dependencies it builds may use cmake.   In GStreamer-1.18.x, some of these require cmake-3.18.6 or greater, but Debian 10 systems such as Raspberry Pi Legacy (Buster)  only provide cmake-3.16
+GStreamer uses meson to setup its own build, but when meson builds some of Gstreamer's external dependencies it may use cmake;
+meson-1.12 issues a warning that cmake < 3.17 is "deprecated" and will eventually not be supported. Raspberry Pi OS (Legacy, Buster) only provides cmake-3.16, which is fine for building the GStreamer-1.18.6 recommended for it, but if a later meson release refuses to build with cmake-3.16 you can easily upgrade to a later cmake version.   
 
-  
-If  your distribution's cmake is too old to build the gstreamer version you selected, you can use it to build a more recent one.
-Download the newer cmake source from  https://github.com/kitware/CMake/releases/
-choose a release, and download the "tar.gz" source code.
-Untar it, cd to the unpacked directory, then "`cmake . ; make ; sudo make install "`,  and then uninstall the old cmake ("``sudo apt remove cmake``");if an old cmake is not installed, instead run "`./boostrap`" (which takes much longer), then build with "`` make ; sudo make install``".
+* To upgrade cmake, download the newer cmake source from  https://github.com/kitware/CMake/releases/ .  Choose a release, and download the "tar.gz" source code. Untar it, cd to the unpacked directory, then "`cmake . ; make ; sudo make install "`.  Then uninstall the old cmake ("``sudo apt remove cmake``"). (If an old cmake is not installed, instead run "`./boostrap ; make ; sudo make install`", which takes longer.)  Check that the new cmake (now installed in /usr/local/bin, rather than /usr/bin) is seen, with `cmake --version`.
 
-* for example, R Pi OS Legacy (Buster) supplies cmake-3.16 but the recommended upgrade to GStreamer-1.18.6 suggests cmake-3.17 or newer  should be used
 
 
 ### Next download GStreamer :
@@ -89,6 +85,7 @@ sudo apt install libx264-dev libx265-dev libopus-dev libtheora-dev libvorbis-dev
 sudo apt install libdv4-dev libmpeg2-4-dev libsndio-dev liba52-dev libflac-dev libvpx-dev libgsm1-dev
 
 ``` 
+This list is sufficient for running UxPlay with GPU support on Rasperry Pi OS Lite Legacy (Buster) with pulseaudio installed for sound.
 
 ### Building GStreamer
 
@@ -97,6 +94,8 @@ To complete the installation, which by default is in /usr/local:
 ```
 meson setup build
 ```
+To save the output from "meson setup", replace the above with "`meson setup build > meson.out`", and examine meson.out for other missing  dependencies you might wish to add, such as those needed for openGL support, if you want to add support for video on X11 rather than just framebuffer video.
+
 If you need to apply the v4l2 patch (for GStreamer older than 1.22.0, but not older than 1.18.4), get it for the version of GStreamer that you are building
 from https://github.com/FDH2/UxPlay/wiki/Gstreamer-Video4Linux2-plugin-patches .  For 1.18.6, get it with `wget https://github.com/FDH2/UxPlay/files/9196647/v4l2_1_18_6_diff3.txt`
 
