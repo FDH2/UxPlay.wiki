@@ -74,45 +74,14 @@ sudo apt install libglib2.0-dev libjson-glib-dev libffi-dev libmicrodns-dev libd
 
 sudo apt install libdw-dev libunwind-dev libgmp-dev libgsl-dev libbz2-dev libgcrypt-dev
 ```
-Various audio/video codecs
+Install support for various audio/video codecs (list is probably incomplete)
 ```
 
 sudo apt install libx264-dev libx265-dev libopus-dev libtheora-dev libvorbis-dev libogg-dev libasound-dev libpulse-dev 
 
 sudo apt install libdv4-dev libmpeg-4-dev libsndio-dev liba52-dev libflac-dev libvpx-dev libgsm1-dev
 
-```
-
-#### on Raspberry Pi OS
-various optional dependencies
 ``` 
-
-
-
-
-```
-audio and video codecs
-
-```
- sudo apt-get install libfaac-dev
- 
- sudo apt-get install libwavpack-dev
- sudo apt-get install libmp3lame-dev
- sudo apt-get install libmpeg2-dev
-
- 
- sudo apt-get install libtwolame-dev
- 
- sudo apt-get install libopenal-dev
- 
- sudo apt-get install libsoxr-dev
- 
- 
- 
-```
-
-
-
 
 ### Building GStreamer
 
