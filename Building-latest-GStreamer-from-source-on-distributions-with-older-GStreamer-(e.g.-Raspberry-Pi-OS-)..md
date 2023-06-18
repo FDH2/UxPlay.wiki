@@ -35,10 +35,12 @@ Also install the latest ninja; to build it, you may need to install re2c: ("`sud
 ```
 git clone https://github.com/ninja-build/ninja
 cd ninja
-cmake .
+mkdir build
+cd build
+cmake ..
 make
 sudo make install 
-cd ..
+cd ../..
 ```
 
 
