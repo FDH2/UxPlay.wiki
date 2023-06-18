@@ -1,5 +1,6 @@
-If you want to build a GStreamer that is newer than the one provided by your distribution, it **is** possible, but  the only case where it is recommended to do this is if you wish to use the *unsupported* "Legacy" (Debian-10 "Buster" based) version of Raspberry Pi OS "Lite".
-The reason for doing this would usually be that you wish to run some applications that are not supported on  (Debian-11 "Bullseye" -based) Raspberry Pi OS Lite.
+If you want to build a GStreamer that is newer than the one provided by your distribution, it **is** possible, but  the only case where it is recommended to do this is if you wish to use the *unsupported* "Legacy" (Debian-10 "Buster" based) version of Raspberry Pi OS "Lite" on  a Pi model 4B, where the firmware breaks Legacy GStreamer omx support.
+
+The reason for doing this would usually be that you wish to run UxPlay along with some applications that are not supported on  (Debian-11 "Bullseye" -based) Raspberry Pi OS Lite.
 
 * Only the "Lite" version qualifies for the upgrade  because the distribution-supplied GStreamer (GStreamer-1.14.4 in Debian 10) must be completely removed ("`sudo apt remove gstreamer1.0`") before the upgrade, and this will usually break a "Desktop" system where many things depend on the system GStreamer.  Because of the way GStreamer uses a cache, two different installations of GStreamer cannot both be active on the same system.
 
