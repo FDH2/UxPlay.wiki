@@ -72,6 +72,7 @@ use the versions your system provides,  if available (this reduces the chance of
 ```
 sudo apt install libglib2.0-dev libjson-glib-dev libffi-dev libmicrodns-dev libdrm-dev libsoup2.4-dev libxml2-dev 
 
+sudo apt install libdw-dev libunwind-dev libgmp-dev libgsl-dev libbz2-dev libgcrypt-dev
 ```
 Various audio/video codecs
 ```
@@ -86,13 +87,7 @@ sudo apt install libdv4-dev libmpeg-4-dev libsndio-dev liba52-dev libflac-dev li
 various optional dependencies
 ``` 
 
- sudo apt-get install libunwind-dev
- sudo apt-get install libdw-dev
 
- sudo apt-get install libgmp-dev
- sudo apt-get install libgsl-dev
- sudo apt-get install libbz2-dev
- sudo apt-get install libgcrypt-dev
 
 
 ```
