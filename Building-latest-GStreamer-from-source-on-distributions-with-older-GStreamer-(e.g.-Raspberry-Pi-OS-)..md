@@ -78,7 +78,7 @@ Various audio/video codecs
 
 sudo apt install libx264-dev libx265-dev libopus-dev libtheora-dev libvorbis-dev libogg-dev libasound-dev libpulse-dev 
 
-sudo apt install libdv4-dev libmpeg-4-dev libsndio-dev liba52-dev
+sudo apt install libdv4-dev libmpeg-4-dev libsndio-dev liba52-dev libflac-dev
 
 ```
 
@@ -100,7 +100,6 @@ audio and video codecs
 
 ```
  sudo apt-get install libfaac-dev
- sudo apt-get install libflac-dev
  
  sudo apt-get install libwavpack-dev
  sudo apt-get install libmp3lame-dev
