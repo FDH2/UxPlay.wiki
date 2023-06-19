@@ -80,7 +80,7 @@ sudo apt install libx264-dev libx265-dev libopus-dev libtheora-dev libvorbis-dev
 
 sudo apt install libdv4-dev libmpeg2-4-dev libsndio-dev  libflac-dev libvpx-dev libgsm1-dev liba52-0.7.4
 
-sudo apt install libpulse-dev libmp3lame-dev libtwolame-dev  libwavpack-dev libmpg123-dev libjack-dev
+sudo apt install libpulse-dev libmp3lame-dev libtwolame-dev  libwavpack-dev libmpg123-dev libjack-jackd2-dev
 
 ``` 
 This list is sufficient for running UxPlay with GPU support on Debian-10-based Raspberry Pi OS Lite Legacy (Buster) **with pulseaudio installed for sound**.  
