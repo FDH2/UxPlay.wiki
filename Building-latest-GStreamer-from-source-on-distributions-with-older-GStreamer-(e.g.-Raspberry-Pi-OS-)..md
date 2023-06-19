@@ -135,7 +135,7 @@ sudo ldconfig
 
 If the build fails with error messages mentioning "DISPMANX" (should not occur for GStreamer later than 1.20.4), 
 this is because meson has decided that you are building with support for OpenGL (probably because some OpenGL Libraries are installed).
-This error was seen on Raspberry Pi (64-bit Bullseye) where some remnants of an obsolete 32-bit-only windowing system ("dispmanx") were left behind when it was released.  
+This error was seen on Raspberry Pi (64-bit Bullseye) where some remnants of an obsolete 32-bit-only windowing system ("dispmanx", used only on older R Pi systems to access the GPU) were left behind when it was released.  
  
 The fix is to disable compilation of "DISPMANX", and try the build again.
 ```
