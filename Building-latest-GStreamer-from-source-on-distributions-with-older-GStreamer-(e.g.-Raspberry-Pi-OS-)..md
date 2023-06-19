@@ -145,7 +145,7 @@ cd build
 ninja
 ```
 If you actually _do_ want an  OpenGL windowing System, the option `gl_winsys` take values that are
-_'A comma separated list of opengl windows systems to enable building against'_.
+_'A comma separated list of opengl window systems to enable building against'_.
 Supported values are chosen from the list 
 
 `x11, wayland, win32, winrt, cocoa, dispmanx, egl, viv-fb, gbm, android`.
