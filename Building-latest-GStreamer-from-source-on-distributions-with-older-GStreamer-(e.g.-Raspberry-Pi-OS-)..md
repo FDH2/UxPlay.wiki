@@ -68,7 +68,7 @@ sudo apt install libglib2.0-dev libjson-glib-dev libffi-dev libmicrodns-dev libd
 
 sudo apt install libdw-dev libunwind-dev libgmp-dev libgsl-dev libbz2-dev libgcrypt-dev libmount-dev
 
-sudo apt install libmicrodns-dev libmount-dev  liba52-dev              
+sudo apt install libmicrodns-dev libmount-dev                
 
 ```
 If you are building on Bullseye, omit the third line.
@@ -78,7 +78,7 @@ Next install support for various audio/video codecs (list is probably incomplete
 
 sudo apt install libx264-dev libx265-dev libopus-dev libtheora-dev libvorbis-dev libogg-dev libasound-dev libpulse-dev 
 
-sudo apt install libdv4-dev libmpeg2-4-dev libsndio-dev  libflac-dev libvpx-dev libgsm1-dev
+sudo apt install libdv4-dev libmpeg2-4-dev libsndio-dev  libflac-dev libvpx-dev libgsm1-dev liba52-0.7.4
 
 
 
