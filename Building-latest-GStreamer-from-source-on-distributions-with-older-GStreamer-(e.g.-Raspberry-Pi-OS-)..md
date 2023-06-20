@@ -4,7 +4,7 @@ The reason for doing this would usually be that you wish to run UxPlay along wit
 
 * Only the "Lite" version qualifies for the upgrade  because the distribution-supplied GStreamer (GStreamer-1.14.4 in Debian 10) must be completely removed ("`sudo apt remove gstreamer1.0`") before the upgrade, and this will usually break a "Desktop" system where many things depend on the system GStreamer.  Because of the way GStreamer uses a cache, two different installations of GStreamer cannot both be active on the same system.
 
-The recommended update for the Legacy system is a conservative one: install GStreamer-1.18.6, the last of the 1.18.x series, on which the Video4Linux2 gstreamer plugin needed to access the Broadcom GPU for hardware-accelerated video decoding can patched to work correctly on the Pi model 4B.    (There is no patch available for GStreamer-1.14.4).  This recommended  update is tested, and works.
+The recommended update for the Legacy system is a conservative one: install GStreamer-1.18.6, the last of the 1.18.x series, on which the Video4Linux2 gstreamer plugin needed to access the Broadcom GPU for hardware-accelerated video decoding can patched to work correctly on the Pi model 4B.    (There is no patch available for GStreamer-1.14.4.)  This recommended  update is tested, and works.
 
 
 ## 1. Create the meson/ninja build system:
@@ -20,7 +20,7 @@ Install a new build system for gstreamer (meson + ninja)
 sudo apt install bison flex cmake git pkg-config libssl-dev python3-pip
 ```
 
-Now install meson, which is a python3 application.:
+Now install meson, which is a python3 application:
 
 ```
 sudo pip3 install meson
