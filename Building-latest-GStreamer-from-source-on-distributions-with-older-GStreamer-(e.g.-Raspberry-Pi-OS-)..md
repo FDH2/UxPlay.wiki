@@ -129,6 +129,15 @@ sudo ldconfig
 * If GStreamer was previously installed, it is also recommended  to clear its cache in the users' home directories: "rm -rf ~/.cache/gstreamer-1.0/".
 
 
+### Adding more plugins after installation
+
+If you find you need some additional plugins which were not built by the above procedure, just install the appropriate `lib*-dev` packages
+needed to build them, and return to the build directory in which you ran ninja.  Then proceed with
+```
+ninja reconfigure
+ninja
+sudo ninja install
+```
 
 ###  **Troubleshooting:**
 *  _**It is possible this error only occurs on 64-bit Raspberry Pi OS Bullseye systems**_.
