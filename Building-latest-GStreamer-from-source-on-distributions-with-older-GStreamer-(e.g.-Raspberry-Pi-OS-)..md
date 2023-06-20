@@ -64,7 +64,7 @@ to download and build for itself any dependencies that your system does not prov
 use the versions your system provides,  if available (this reduces the chance of build failures when building the external dependencies). If a dependency cannot be satisfied, the corresponding plugin is not built.
 
 ```
-sudo apt install libglib2.0-dev libjson-glib-dev libffi-dev libmicrodns-dev libdrm-dev libsoup2.4-dev libxml2-dev 
+sudo apt install libglib2.0-dev libjson-glib-dev libffi-dev libdrm-dev libsoup2.4-dev libxml2-dev 
 
 sudo apt install libdw-dev libunwind-dev libgmp-dev libgsl-dev libbz2-dev libgcrypt-dev libmount-dev
 
