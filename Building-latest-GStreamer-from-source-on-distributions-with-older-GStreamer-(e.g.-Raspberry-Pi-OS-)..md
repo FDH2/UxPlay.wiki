@@ -66,7 +66,7 @@ use the versions your system provides,  if available (this reduces the chance of
 ```
 sudo apt install libglib2.0-dev libjson-glib-dev libffi-dev libdrm-dev libsoup2.4-dev libxml2-dev 
 
-sudo apt install libdw-dev libunwind-dev libgmp-dev libgsl-dev libbz2-dev libgcrypt-dev libmount-dev
+sudo apt install libdw-dev libunwind-dev libgmp-dev libgsl-dev libbz2-dev libgcrypt-dev 
 
 sudo apt install libmicrodns-dev libmount-dev                
 
