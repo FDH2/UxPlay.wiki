@@ -120,7 +120,7 @@ when ninja has successfully finished,
 ```
 sudo ninja install
 ```
-* Since the installation is in /usr/local/lib, on Debian-based systems, you may need to use sudo to add a line "/usr/local/lib",
+* Since the installation is in /usr/local/lib, on Debian-based systems you may need to use sudo to add a line "/usr/local/lib",
 to /etc/ld.so.conf, if that has not yet been done.   Then  make the new GStreamer libraries installed in /usr/local/lib available with
 ```
 sudo ldconfig
