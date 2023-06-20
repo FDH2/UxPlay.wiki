@@ -137,6 +137,7 @@ needed to build them, and return to the build directory in which you ran ninja. 
 ninja reconfigure
 ninja
 sudo ninja install
+sudo ldconfig
 ```
 
 ###  **Troubleshooting:**
