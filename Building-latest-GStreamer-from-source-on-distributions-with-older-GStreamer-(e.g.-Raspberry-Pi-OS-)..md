@@ -49,7 +49,7 @@ meson currently issues a warning that cmake < 3.17 is "deprecated" and will even
 
 ## 2. Next download GStreamer :
 
-To build a 1.18.x or older version (for example, for Raspberry Pi OS Legacy (Buster) recommended version is 1.18.6), this becomes
+To build a 1.18.x or older version (for example, for Raspberry Pi OS Legacy (Buster) recommended version is 1.18.6):
 ```
 git clone https://gitlab.freedesktop.org/gstreamer/gst-build
 cd gst-build
