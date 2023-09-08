@@ -15,7 +15,7 @@ sudo port install glib2-upstream ffmpeg-upstream pango graphene libvorbis libogg
 ```
 (These are needed because if you let the GStreamer build process download and compile them itself, some fail to build.)  The "upstream" versions of glib2 and ffmpeg are more recent than the ones not labeled "upstream".
 
-* now download GStreamer, build and install (this assumes v1.22.5; modify as needed, method is valid for 1.19.0 and later). This installs GStreamer in /usr/local/lib.
+* now download GStreamer, build and install (this assumes v1.22.5; modify as needed, method is valid for 1.20.0 and later). This installs GStreamer in /usr/local/lib.
 
 ```
 git clone https://gitlab.freedesktop.org/gstreamer/gstreamer
