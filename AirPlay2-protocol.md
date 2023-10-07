@@ -1,10 +1,14 @@
 This page collects information on parts of AirPlay2 protocol not implemented in UxPlay.  It could be useful if Apple drops "legacy" protocol support.
 
-
+* 256 byte public key
+ 
+  https://developer.apple.com/documentation/cryptokit/p256/keyagreement/publickey
 
 * Here is information on pair-pin-setup for modern AirPlay2 pairing with encrypted client-server communication.  
 
    https://htmlpreview.github.io/?https://github.com/philippe44/RAOP-Player/blob/master/doc/auth_protocol.html
+
+
 
    https://github.com/philippe44/libraop
 
