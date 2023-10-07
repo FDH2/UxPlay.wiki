@@ -23,4 +23,6 @@ This page collects information on parts of AirPlay2 protocol not implemented in 
 
 * openairplay Unofficial AirPlay1 specs 
 
+  http://nto.github.io/AirPlay.html
+
   https://openairplay.github.io/airplay-spec/
