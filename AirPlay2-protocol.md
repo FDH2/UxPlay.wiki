@@ -7,7 +7,7 @@
 
    https://github.com/openairplay/airplay2-receiver
 
-*  pyatv protocol page
+*  pyatv  (AirPlay2 client) protocol page
 
    https://pyatv.dev/documentation/protocols
 
