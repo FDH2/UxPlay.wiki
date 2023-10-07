@@ -3,3 +3,8 @@
    https://htmlpreview.github.io/?https://github.com/philippe44/RAOP-Player/blob/master/doc/auth_protocol.html
 
    https://github.com/warren-bank/Java-AirPlay2-Receiver
+
+
+* The 2 sec Audio delay in ALAC mode:
+
+  https://www.reddit.com/r/HomePod/comments/su3sh6/why_has_audio_airplay_such_a_big_delay_compared/
