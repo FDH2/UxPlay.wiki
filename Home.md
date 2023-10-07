@@ -1,3 +1,6 @@
+Here are useful links to [Airplay2 protocol information](https://github.com/FDH2/UxPlay/wiki/AirPlay2) that may help if it becomes necessary to update UxPlay's "legacy protocol"
+--------------------------------------------------------------------------------------
+
 Here are [success reports](https://github.com/FDH2/UxPlay/wiki/UxPlay-on-Raspberry-Pi:-success-reports:)  of use of UxPlay on Raspberry Pi
 
 ---------------------------------------------------------------------------------------
