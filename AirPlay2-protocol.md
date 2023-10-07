@@ -6,6 +6,8 @@ This page collects information on parts of AirPlay2 protocol not implemented in 
 
    https://htmlpreview.github.io/?https://github.com/philippe44/RAOP-Player/blob/master/doc/auth_protocol.html
 
+   https://github.com/philippe44/libraop
+
    https://github.com/warren-bank/Java-AirPlay2-Receiver
 
    https://github.com/openairplay/airplay2-receiver
