@@ -7,6 +7,10 @@
 
    https://github.com/openairplay/airplay2-receiver
 
+*  pyatv protocol page
+
+   https://pyatv.dev/documentation/protocols
+
 
 * The 2 sec Audio delay in ALAC mode:
 
