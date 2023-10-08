@@ -30,3 +30,5 @@ This page collects information on parts of AirPlay2 protocol not implemented in 
   http://nto.github.io/AirPlay.html
 
   https://openairplay.github.io/airplay-spec/
+
+  https://git.zx2c4.com/Airtunes2/about/
