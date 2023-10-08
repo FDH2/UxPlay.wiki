@@ -18,6 +18,8 @@ This page collects information on parts of AirPlay2 protocol not implemented in 
 
    https://github.com/openairplay/airplay2-receiver
 
+   https://github.com/cocagne/csrp
+
 *  pyatv  (AirPlay2 client) protocol page
 
    https://pyatv.dev/documentation/protocols
