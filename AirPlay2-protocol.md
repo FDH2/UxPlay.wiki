@@ -18,9 +18,11 @@ This page collects information on parts of AirPlay2 protocol not implemented in 
 
    https://github.com/openairplay/airplay2-receiver
 
-   https://github.com/cocagne/csrp/commits/rfc5054_compat
 
-   https://github.com/cocagne/csrp
+
+   https://github.com/cocagne/csrp/tree/rfc5054_compat
+
+   
     
   OpenSSL: [srp_lib.c](https://github.com/FDH2/UxPlay/files/12871795/srp_lib.c.txt) [srp.h](https://github.com/FDH2/UxPlay/files/12871827/srp.h.txt)
 
