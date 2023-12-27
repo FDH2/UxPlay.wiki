@@ -159,8 +159,7 @@ The content of the message is a "plist" (Apple "Information Property List")  con
 </dict>
 ```
 the first string, described as  _method_,  is "**pin**" (three characters) specifying the requested authentication method,
-and the second string, (17 characters) described as _user_, is the SPR "Username", here the 6-octet true (immutable) hardware MAC address or "DeviceID"
-of the client.
+and the second string, (17 characters) described as _user_, is the SRP "Username", here the 6-octet true (immutable) hardware MAC address or "DeviceID" of the client.
 
 On receiving this, the server uses the SRP library to create a "salted verification key" 
 out of "username" (client DeviceID), "password" (the 4-digit pin), and a random "salt"
