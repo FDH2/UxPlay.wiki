@@ -175,7 +175,7 @@ Server: AirTunes/220.68
 Content-Type: application/x-apple-binary-plist 
 Content-Length: 342
 ```
-The content is labeled _pk_ (i.e., **B**, 256 byes) and _salt_ (**s**, 16 bytes).  Both are encoded as base64 character strings.
+The content is labeled _pk_ (i.e., **B**, 256 bytes) and _salt_ (**s**, 16 bytes).  Both are encoded as base64 character strings.
 
 ```
 <dict>
