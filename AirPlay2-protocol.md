@@ -1,9 +1,10 @@
-This page collects information on parts of AirPlay2 protocol not implemented in UxPlay.  It could be useful if Apple drops "legacy" protocol support.
+This page collects information on parts of AirPlay2 protocol.   It could be useful if Apple drops "legacy" protocol support.
 
-
+* Here is a [description](https://github.com/FDH2/UxPlay/wiki/crypto) of  the initial "Legacy Pairing" protocol  (pair-pin-start + pair-setup-pin + pair-verify) and (pair-setup + pair-verify)
+   implemented in Uxplay 
  
 
-* Here is information on pair-pin-setup for modern AirPlay2 pairing with encrypted client-server communication.  
+* Here are other links to  information on pair-pin-setup for modern AirPlay2 pairing with encrypted client-server communication.  
 
    https://github.com/ejurgensen/pair_ap
 
