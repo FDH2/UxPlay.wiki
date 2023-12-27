@@ -1,6 +1,6 @@
 # AirPlay2 "Legacy Pairing" mode: a full account (both client and server)
 
-* "Legacy Pairing" is activated by bit 27 of The AirPlay "features" code.   If this bit is "off", and if the server does not use HomeKit pairing,the  "Pairing" part of the client-server initialization is omitted, and (if the server uses FairPlay authentication) the client proceeds immediately to "fp-setup" after the initial Get/Info request.  
+* "Legacy Pairing" is activated by bit 27 of The AirPlay "features" code.   If this bit is "off", and if the server does not use HomeKit pairing, the  "Pairing" part of the client-server initialization is omitted, and (if the server uses FairPlay authentication) the client proceeds immediately to "fp-setup" after the initial Get/Info request.  
 
 See https://openairplay.github.io/airplay-spec/features.html
 
