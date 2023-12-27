@@ -481,7 +481,7 @@ It now uses the key and iv to initalize AES CTR 128, and encrypts _encrypted-sig
 that (with the identical  key, iv, and counter value) encrypted-(_encrypted-signature_)  = _signature_.
 Since the client can construct the "message" that was signed, and  has the public part of the Ed25519 server keypair that was used
 to  produce  the _signature_, it can validate the signature, and know that it
-was correcly decrypted. This confims  to the client that the AES CTR 128 communication channel is working.
+was correctly decrypted. This confims  to the client that the AES CTR 128 communication channel is working.
 
 The client then forms the corresponding 64 byte concatenation `PK_ECDH(client)|PK_ECDH(server)`, signs it with its own Ed25519 keypair, and 
 encrypts it with AES CTR 128 to create another 64-byte _encrypted-signature_.    It now adds a 4-byte header to form a 68-byte 
