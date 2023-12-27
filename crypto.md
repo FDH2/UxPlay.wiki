@@ -1,6 +1,6 @@
 # AirPlay2 "Legacy Pairing" mode: a full account (both client and server)
 
-* "Legacy Pairing" is activated by bit 27 of The AirPlay "features" code.   If this bit is "off", the  "Pairing" part of the client-server initialization is omitted, and (if the server is not using HomeKit authentication) the client proceeds immediately to "fp-setup"  (FairPlay authentication) after the initial Get/Info request.  
+* "Legacy Pairing" is activated by bit 27 of The AirPlay "features" code.   If this bit is "off", the  "Pairing" part of the client-server initialization is omitted, and (if the server uses FairPlay authentication) the client proceeds immediately to "fp-setup" after the initial Get/Info request.  
 
 See https://openairplay.github.io/airplay-spec/features.html
 
@@ -370,7 +370,7 @@ If authentication fails, it should disconnect (true Apple clients do disconnect,
 with a non-Apple server that does not correctly update the iv before encrypting its own epk).
 When all is coded correctly, authentication could only fail if there was a transmission error
 in sending the messages.   It seems that most non-Apple open-source clients do not bother
-to check decryption of the server epk, since they already know the unecrypted server pk 
+to check decryption of the server epk, since they already know the unencrypted server pk 
 from its response to their initial  Get /info request.
 
 When both server and client have decrypted and authenticated the other's epk, the AES key and iv can be discarded, and no
@@ -477,11 +477,11 @@ Content-Length: 96
 
 The client now has the server's public ECDH key, and can combine it with its own ECDH private key to build the shared ECDH secret, and then the AES key and iv.
 
-It now uses the key and iv to initalize AES CTR 128, and encrypts _encrypted-signature_.    The symmetric nature of AES CTR means
+It now uses the key and iv to initialize AES CTR 128, and encrypts _encrypted-signature_.    The symmetric nature of AES CTR means
 that (with the identical  key, iv, and counter value) encrypted-(_encrypted-signature_)  = _signature_.
 Since the client can construct the "message" that was signed, and  has the public part of the Ed25519 server keypair that was used
 to  produce  the _signature_, it can validate the signature, and know that it
-was correctly decrypted. This confims  to the client that the AES CTR 128 communication channel is working.
+was correctly decrypted. This confirms  to the client that the AES CTR 128 communication channel is working.
 
 The client then forms the corresponding 64 byte concatenation `PK_ECDH(client)|PK_ECDH(server)`, signs it with its own Ed25519 keypair, and 
 encrypts it with AES CTR 128 to create another 64-byte _encrypted-signature_.    It now adds a 4-byte header to form a 68-byte 
