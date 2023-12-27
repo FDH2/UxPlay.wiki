@@ -500,8 +500,8 @@ User-Agent: AirPlay/745.13.4
 ```
 
 The server now encrypts _encrypted_signature_ to retrieve the unencrypted  _signature_, and uses the client's public Ed25519 key and the "message",
-`PK_ECDH(client)|PK_ECDH(server) `, to validate the signature..   Assuming it is valid, this proves to  the server that
-a secure communication channel has been opened,
+`PK_ECDH(client)|PK_ECDH(server) `, to validate the signature.   Assuming it is valid, this proves to  the server that
+a secure communication channel has been opened.
 
 Then **pair-verify** has been accomplished, and the server sends the empty reply.
 
