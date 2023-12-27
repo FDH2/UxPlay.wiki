@@ -173,7 +173,7 @@ RTSP/1.0 200 OK
 CSeq: 1 
 Server: AirTunes/220.68 
 Content-Type: application/x-apple-binary-plist 
-Content-Length: 34
+Content-Length: 342
 ```
 The content is labeled _pk_ (i.e., **B**, 256 byes) and _salt_ (**s**, 16 bytes).  Both are encoded as base64 character strings.
 
