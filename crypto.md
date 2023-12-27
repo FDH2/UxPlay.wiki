@@ -293,7 +293,7 @@ The strings must be in UTF-8 characters. After building this key and iv, **K** c
 In the AES GCM 128 protocol used by Apple, the iv is updated by adding 1 ("iv[15]++;") to the last byte iv[15] of
 "unsigned char iv[16]" each time a new message is sent between the client and server.
 
-Both client and server must have 32-byte public/private key pairs created with the Ed25519 algorithm (these have no relation to ther SRP6
+Both client and server must have 32-byte public/private key pairs created with the Ed25519 algorithm (these have no relation to the SRP6
 public/private key pairs (a,A) and (b,B) which have already been discarded.)   The client and server Ed25519 key pairs appear to be persistent,
 and should be maintained unchanged.   The server has already provided its own Ed25519 public key in the initial plist it
 sent in response to the client's  GET /info request.
