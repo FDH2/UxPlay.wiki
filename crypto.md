@@ -210,8 +210,8 @@ M1 =   H( X | H(I) | s | PAD(A) | PAD(B) | K )      I = Username, s = salt, K = 
 ```
 PAD (Y) means the "padded" value of Y, defined in the SRP algorithm.    Make sure that your SRP library does _NOT_
 replace **g** by **PAD(g)** when computing X (apparently some do).  Here
-**K** is the 40-byte Apple-variant shared-secret hash.  The client then sends **A**, labeled _pk_, and **M1**, labeled   
-_proof_ , to the server in a plist:
+**K** is the 40-byte Apple-variant shared-secret hash.  The client then 
+sends **A**, labeled _pk_, and **M1**, labeled _proof_ , to the server in a plist:
 
 ```
 POST /pair-setup-pin RTSP/1.0
