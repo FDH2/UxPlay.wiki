@@ -387,7 +387,7 @@ Ed25519 keypair.
 
 ## The "pair-setup" process ("transient", without pin)
 
-If the server's DSN_SD service announcement does **not** include *pw*=true, after the server has responded to the 
+This mode is used if the server's DSN_SD service announcement does **not** include *pw*=true.   After the server has responded to the 
 "Get /info" request,
 the client knows the server's deviceID and public key. It sends its 32-byte Ed25519 public key (as a binary payload, not a plist):
 
