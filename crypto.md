@@ -330,7 +330,7 @@ with content
 The server has also built the AES key and initial iv using the SRP shared secret **K**.  When it receives the client epk and authTag,
 it adds 1 to the last byte of its inital iv, (iv[15]++; in C),  and decrypts epk with authentication by authTag, which
 verifies that the server decrypted epk with the same 
-key and iv used to encrypt it (if the server key and iv were incorrect, it get a different set of 32 random  bytes, and would
+key and iv used to encrypt it (if the server key and iv were incorrect, it would get a different set of 32 random  bytes, and would
 have no way to detect the error without using the authTag).      
 
 If the decryption were invalid, the server would send an error message and disconnect This should not happen because **K** has
