@@ -253,7 +253,7 @@ CSeq: 2                                                                         
 and terminates the connection (an Apple TV 4K Gen. 1 sends "500 Internal Server Error" as the error code).
 
 If the two calculations of **M1** match, the server
-then computes another 20-byte hashed quantity **M2**, also using **K**, and
+then computes another 20-byte hashed quantity **M2** = **H**(**A**,**M1**,**K**), and
 sends that to the client, again labeled as _proof_ in a plist:
 
 ```
