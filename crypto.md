@@ -199,7 +199,7 @@ The client creates its own 32-byte ephemeral secret **a** and generates its 256 
 Using **a** and **B** it creates a shared secret that the server will also  be able to recreate using **A** and **b**,
  once the server has received **A** from the client.
 Using the combination of salt **s**, password (**pin**), and Username (client **DeviceID**)  plus the server SRP public key **B**,
-and its own SRP private key **a** (used in combination with **B** to obtain the 40-bytes Apple-variant shared secret hash **K**), the client uses the SRP algorithm to compute a 20 byte _proof_ **M1**.
+and its own SRP private key **a** (used in combination with **B** to obtain the shared-secret **K**), the client uses the SRP algorithm to compute a 20 byte _proof_ **M1**.
 
 ```
 X =  H(N)^H(g)       (N = NG_2048, g is its "group" g = 2; ^ means "modular exponentiation")
