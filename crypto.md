@@ -333,7 +333,7 @@ verifies that the server decrypted epk with the same
 key and iv used to encrypt it (if the server key and iv were incorrect, it would get a different set of 32 random  bytes, and would
 have no way to detect the error without using the authTag).      
 
-If the decryption were invalid, the server would send an error message and disconnect This should not happen because **K** has
+If the decryption were invalid, the server would send an error message and disconnect (this should not happen because **K** has
 already been verified as known to both parties).
 
 Assuming the decryption is valid, the server now knows the client's Ed25519 public key.
