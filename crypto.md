@@ -426,7 +426,7 @@ has just sent a GET /info request that
 showed the  server reports  a Ed25519 public key that is on the client's list of public keys of  servers it has previously securely pin-paired with.
 (Tests with Apple clients show that it does not matter what  DeviceID the server reports, confirming that  this is not saved in legacy-pairing  pairing  records.)
 
-The client first uses the curve-25519 Elliptic Curve Diffie-Hellman (ECDH) algorithm to build a public/private ECDH keypair  and concatenates
+The client first uses the curve-25519 Elliptic Curve Diffie-Hellman (ECDH) algorithm to build a new public/private ECDH keypair (just for  this pairing session) and concatenates
 4 bytes   {1,0,0,0} with its  ECDH public key (32 bytes) and its Ed25519 public key (32 bytes) to form a 68 byte sequence
 `{1,0,0,0} | ECDH_PK(client) | Ed25519_PK(client)` and sends it to  the server  as binary data (not a plist):
 
