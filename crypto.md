@@ -447,7 +447,7 @@ The server (**optionally**) checks that the client Ed25519 public key is on its 
 transiently-paired
 (without pin) clients, and if it is not found, it sends an error message and disconnects.
 
-If the server decides to allow the client to pair-verify (with either a checked or unchecked Ed25519 public key), it then also generates a ECDH keypair.
+If the server decides to allow the client to pair-verify (with either a checked or unchecked Ed25519 public key), it then also generates a new ECDH keypair.
 With either of the  combinations  (private_key-ECDH(client) + public_key-ECDH(server)) or ((public_key-ECDH(client) +  private_key- ECDH(server)), 
 a shared "ECDH secret" can be derived. Once they have the other party's public ECDH key (PK_ECDH),
 both the client and the  server can build an AES key and iv for 
