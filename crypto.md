@@ -459,7 +459,7 @@ the first 16 bytes of the SHA512 digest of "Pair-Verify-AES-IV" with the ECDH sh
 
 The server now builds a "_signature_".   First form a "message" to sign, which is the 64-byte concatenation
 of the two 32-byte ECDH public keys: `PK_ECDH(server)|PK_ECDH(client)`.
-(This is a "message" that the client can independently reproduce to check the signature.)   Now sign it with the Ed25519 signature algorithm
+(This is a "message" that the client will be able to independently reproduce to check the signature.)   Now sign it with the Ed25519 signature algorithm
 using the server's Ed25519 keypair, which creates a 64-byte _signature_ . 
 The server then uses the  AES key and iv to initialize the AES CTR 128 cipher algorithm, and encrypts the signature, to produce a 64-byte _encrypted_signature_.
 
