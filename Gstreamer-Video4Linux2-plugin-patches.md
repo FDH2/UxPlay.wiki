@@ -168,7 +168,7 @@ sudo cp libgstvideo4linux2.so  (location)/gstreamer-1.0/
 Here
 ```
 (location) = /usr/lib/aarch64-linux-gnu  (64 bit version)
-(location) = /usr/lib/arm-linux-gnuabihf  (32 bit version)
+(location) = /usr/lib/arm-linux-gnueabihf  (32 bit version)
 ```
 and `obj*` is either ``obj-aarch64-linux-gnu`` or ```obj-arm-linux-gnueabihf```.
  
