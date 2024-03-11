@@ -24,7 +24,7 @@ https://github.com/FDH2/UxPlay/files/14551547/gst_videoflip_1_22_0_diff.txt
 * The problem also affects Ubuntu 23.04 which provides GStreamer 1.22.1 (but not Ubuntu 23.10, which supplies the fully-fixed GStreamer-1.22.6)
 
 If you need to use the videoflip (and rotate) feature of UxPlay, use the same patch procedure described
-[here](https://github.com/FDH2/UxPlay/wiki/Gstreamer-Video4Linux2-plugin-patches#debian-based-systems-raspberry-pi-os-ubuntu-patch-the-deb-package-source), for patching Video4Linux2 in GStreamer < 1.22.  The only (obvious) changes are:
+[here](https://github.com/FDH2/UxPlay/wiki/Gstreamer-Video4Linux2-plugin-patches#debian-based-systems-raspberry-pi-os-ubuntu-patch-the-deb-package-source), for patching Video4Linux2 in GStreamer-1.18.4 in Raspberry Pi OS (Bullseye).  The only (obvious) changes are:
 
    * 1.18.4 is replaced by 1.22.0
    * v4l2_1_18_4_diff3.txt is replaced by gst_videoflip_1_22_0_diff.txt
