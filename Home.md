@@ -13,7 +13,7 @@ Compare with your own debug output to see where any problem is shown.
 
 --------------------------------------------------------------------------------------
 
-Here are [instructions](https://github.com/FDH2/UxPlay/wiki/patch-for-broken--%22videoflip-method=%22-in-GStreamer-1.22.0) for patching 
+Here are [instructions](https://github.com/FDH2/UxPlay/wiki/patch-for-broken-videoflip-method-in-GStreamer-1.22.0) for patching 
 gstreamer-plugins-good v1.22.0, 1.22.1, 1.22.2 to fix a broken videoflip feature  (used in -f and -r UxPlay options)
 
 ---------------------------------------------------------------------------------------
