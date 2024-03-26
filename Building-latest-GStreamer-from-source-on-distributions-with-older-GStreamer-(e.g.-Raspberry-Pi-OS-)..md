@@ -132,7 +132,14 @@ sudo ldconfig
 ### Adding more plugins after installation
 
 If you find you need some additional plugins which were not built by the above procedure, just install the appropriate `lib*-dev` packages
-needed to build them, and return to the build directory in which you ran ninja.  Then proceed with
+needed to build them, and return to the build directory in which you ran ninja. Some examples  are
+
+```
+sudo apt install libxv-dev libopengl-dev libpng-dev libavfilter-dev libfreetype-dev libxrender-devc
+
+
+
+ Then proceed with
 ```
 ninja reconfigure
 ninja
