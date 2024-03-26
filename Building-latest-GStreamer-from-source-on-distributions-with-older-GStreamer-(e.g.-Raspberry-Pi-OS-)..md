@@ -78,7 +78,7 @@ Next install support for various audio/video codecs (list is probably incomplete
 
 sudo apt install libx264-dev libx265-dev libopus-dev libtheora-dev libvorbis-dev libogg-dev libasound-dev 
 
-sudo apt install libdv4-dev libmpeg2-4-dev libsndio-dev  libflac-dev libvpx-dev libgsm1-dev liba52-0.7.4
+sudo apt install libdv4-dev libmpeg2-4-dev libsndio-dev  libflac-dev libvpx-dev libgsm1-dev liba52-0.7.4-dev
 
 sudo apt install libpulse-dev libmp3lame-dev libtwolame-dev libwavpack-dev libmpg123-dev libjack-jackd2-dev
 
