@@ -32,3 +32,31 @@ If you need to use the videoflip (and rotate) feature of UxPlay, use the same pa
    * libgstvideo4linux2.so is replaced by libgstvideofilter.so
 
 **If your distribution updates gstreamer1.0-plugins-good, your patched libgstvideofilter.so will be overwritten, and needs to be recopied to the gstreamer-1.0 directory (unless the update fixes the problem).**
+
+-------------------------------------------
+@steveredden has written up the above recipe in full detail, in case it is difficult to follow:
+
+He reports:
+ 
+"Here are the compiled commands I entered:"
+
+    1. mkdir ~/gstream-patch
+    2. cd ~/gstream-patch
+    3. wget https://github.com/FDH2/UxPlay/files/14551547/gst_videoflip_1_22_0_diff.txt
+    4. sudo nano /etc/apt/sources.list
+    5. >> uncomment out the deb-src entries; save; exit <<
+    6. sudo apt update
+    7. sudo apt install devscripts -y
+    8. sudo apt build-dep gstreamer1.0-plugins-good -y
+    9. apt source gstreamer1.0-plugins-good
+    10. cd gst-plugins-good1.0-1.22.0
+    11.debuild
+    12. patch -p1 < ../gst_videoflip_1_22_0_diff.txt
+    13. cd obj*
+    14. ninja
+    15. cd gst/videofilter
+    16. strip libgstvideofilter.so
+    17. sudo cp libgstvideofilter.so /usr/lib/aarch64-linux-gnu/gstreamer-1.0/
+    18. sudo reboot
+
+
