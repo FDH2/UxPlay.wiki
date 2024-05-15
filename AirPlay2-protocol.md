@@ -47,3 +47,8 @@ This page collects information on parts of AirPlay2 protocol.   It could be usef
 
   https://air-display.github.io/airplay-internal/
 
+* Apple docs
+
+  https://developer.apple.com/documentation/avfoundation
+
+
