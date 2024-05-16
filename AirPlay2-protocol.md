@@ -41,6 +41,9 @@ This page collects information on parts of AirPlay2 protocol.   It could be usef
 
   http://nto.github.io/AirPlay.html
 
+  https://emanuelecozzi.net/docs/airplay2/features
+
+
   https://openairplay.github.io/airplay-spec/
 
   https://git.zx2c4.com/Airtunes2/about/
