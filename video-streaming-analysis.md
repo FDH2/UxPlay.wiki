@@ -1,5 +1,8 @@
 from a [working code example(apsdk)](https://github.com/FDH2/apsdk-public/tree/older)
 
+uses https://github.com/frejoel/hlsparse for hlsparsing
+
+
 * casting content parser items:
 1. get_volume_value
 2. get_progress_values
