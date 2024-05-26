@@ -63,9 +63,9 @@ now   go to line 587 (with "^/587 followed by [enter], ^ = Ctrl key), change `un
 
 8.   `cd obj*; ninja `
 
-9.  This will build the fixed library.    Then  for the videoflip fix `cd gst/videofilter` and for the ximagesink fix, ``cd sys/ximage``.
+9.  This will build the fixed library.    Then  for the videoflip fix `cd gst/videofilter` and for the ximagesink fix, ``cd sys/ximage``, followed by ```strip *.so```.
 
-10. now `strip *.so ` and ``sudo cp libgst<name>.so /usr/<libdir>/gstreamer-1.0/``  where ```<name>``` is either "videofilter"
+10. now install the fixed library with  ``sudo cp libgst<name>.so /usr/<libdir>/gstreamer-1.0/``  where ```<name>``` is either "videofilter"
  or "ximagesink" and `<libdir>` is either "aarch64-linux-gnu" (64 bit systems) or  "arm-linux-gnueabihf"  (32 bit systems).
 
-
+* if gstreamer1.0-plugins-good or  plugins-base is updated without these fixes, you will need to repeat #10
