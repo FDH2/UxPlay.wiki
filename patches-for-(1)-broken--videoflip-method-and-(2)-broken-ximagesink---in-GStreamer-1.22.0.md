@@ -51,6 +51,8 @@ https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/6631/diffs
 ```
 wget https://github.com/FDH2/UxPlay/files/14551547/gst_videoflip_1_22_0_diff.txt
 
+or
+
 wget https://github.com/FDH2/UxPlay/files/15464514/gst_ximagesink_1_22_0.diff.txt
 ```
 6 Then, _without using sudo_, `apt source gstreamer1.0-plugins-<name>`, and then ``cd gst-plugins*-1.22.0``, followed by ```debuild```. Wait while debuild rebuilds the package; ignore any error messages.     When it stops, you can optionally verify that it rebuilt correctly with: ```cd obj* ; ninja ; cd .. ```.    This should give the response "ninja: no work to do".
