@@ -1,0 +1,11 @@
+# towards a UxPlay that supports video streaming.
+
+* a working model (in C++) is provided [here](https://github.com/FDH2/apsdk-public/tree/older)   Code from this will not be used, but it provides an open-source  model that demonstrates how the protocols work, and allows them to be observed while working.
+
+In UxPlay: 
+
+1.   httpd.c handles client connection requests, and accepts or rejects them.   Each time it acceps a new connection, it call conn_init in raop.c.   This returns a pointer to a new instance of the structure conn_raop_s.   This knows about the port the request came in on and the local and remote ip addresses used. conn_raop_s will be give a new entry , an  enum session_type_e session_type,  which will take three values:  SESSION_TYPE_UNKNOWN, SESSION_TYPE_RAOP and SESSION_TYPE_CASTING   On creation, session type will be SESSION_TYPE_UNKNOWN.   The struct conn_raop_t also contains a pointer to a struct paring_session_t pairing which contains information about whether secure client-server paring has been set up on the connection. 
+
+2.  In current UxPlay, only two connections are set up this way (1) the initial TCP connection that handles mirror and adio setup, and (2) an UDP connection for NTP time signals.      The first of these will become SESSION_TYPE_RAOP, and the the second will remain SESSION_TYPE_UNKNOWN.   The session type will be determined the first time a TCP connection request is received from the client in raop.c conn_req.   In previous UxPlay with only mirror and audio support, the requests have a CSeq sequence number in their request header.  Allowing them to be set to SESSION_TYPE_RAOP.  (The UDP second (NTP timing) connection never receives any TCP conn_req requests, so its session type will remain SESSION_TYPE_UNKNOWN.)
+
+3.  Older UxPlay rejects any TCP messages **without** a CSeq sequence number in the header.   The messages with a CSeq are all RTSP/1.0 messages.     When the rejection was removed, it was found that messages without CSeq come from a third connection (TCP) that related to video streaming.   These are accepted if the AirPlay  FEATURES bit 0 "AirPlay video supported" is swicth on.  (This was switched off in its predecessor RPiPlay).
