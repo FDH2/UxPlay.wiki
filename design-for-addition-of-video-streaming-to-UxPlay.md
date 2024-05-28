@@ -8,4 +8,12 @@ In UxPlay:
 
 2.  In current UxPlay, only two connections are set up this way (1) the initial TCP connection that handles mirror and adio setup, and (2) an UDP connection for NTP time signals.      The first of these will become SESSION_TYPE_RAOP, and the the second will remain SESSION_TYPE_UNKNOWN.   The session type will be determined the first time a TCP connection request is received from the client in raop.c conn_req.   In previous UxPlay with only mirror and audio support, the requests have a CSeq sequence number in their request header.  Allowing them to be set to SESSION_TYPE_RAOP.  (The UDP second (NTP timing) connection never receives any TCP conn_req requests, so its session type will remain SESSION_TYPE_UNKNOWN.)
 
-3.  Older UxPlay rejects any TCP messages **without** a CSeq sequence number in the header.   The messages with a CSeq are all RTSP/1.0 messages.     When the rejection was removed, it was found that messages without CSeq come from a third connection (TCP) that related to video streaming.   These are accepted if the AirPlay  FEATURES bit 0 "AirPlay video supported" is swicth on.  (This was switched off in its predecessor RPiPlay).
+3.  Older UxPlay rejects any TCP messages **without** a CSeq sequence number in the header.   The messages with a CSeq are all RTSP/1.0 messages.     When the rejection was removed, it was found that messages without CSeq come from a third connection (TCP) that related to video streaming.   These are accepted if the AirPlay  FEATURES bit 0 "AirPlay video supported" is switched on.  (This was switched off in its predecessor RPiPlay).   Another Features bit  is bit 5, support HLS, which is used in video streaming.
+
+4.  The TCP protocol in SESSION_TYPE_CASTING sessions is mainly HTTP/1.1, with RTSP/1.0  used for authentication.   In SESSION_TYPE_RAOP, it is entirely RTSP/1.0
+
+5.  When a SESSION_TYPE_CASTING session starts, the first HTTP request and RTSP pair_setup and pair_verify  is GET server_info, to which a plist with server details is replied.    Then the is a request POST reverse, asking for the HTTP connnection to be reversed.
+
+6. A POST play HTTP request follows, supplying a uuid and "Content Location" uri  for the video.    Then a GET playback info, whic requirs a plist with playback info to be returned.   This seems to require a playback_info struct to be attached to the conn_raop_s struct associated with the connection.   We don't yet understand how the reverse HTTP connection works.
+
+
