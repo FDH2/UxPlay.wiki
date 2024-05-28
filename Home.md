@@ -13,8 +13,7 @@ Compare with your own debug output to see where any problem is shown.
 
 --------------------------------------------------------------------------------------
 
-Here are [instructions](https://github.com/FDH2/UxPlay/wiki/patch-for-broken--videoflip-method-in-GStreamer-1.22.0) for patching 
-gstreamer-plugins-good v1.22.0, 1.22.1, 1.22.2 to fix a broken videoflip feature  (used in -f and -r UxPlay options)
+Here are [instructions](https://github.com/FDH2/UxPlay/wiki/patches-for-(1)-broken--videoflip-method-and-(2)-broken-ximagesink---in-GStreamer-1.22.0) for patching gstreamer-plugins-good v1.22.0, 1.22.1, 1.22.2 to fix a broken videoflip feature  (used in -f and -r UxPlay options)
 
 * They also contain instructions to fix the broken ximagesink in gstreamer-1.22.0 - 1.22.9  (also 1.24.0-1.24.3)
 
