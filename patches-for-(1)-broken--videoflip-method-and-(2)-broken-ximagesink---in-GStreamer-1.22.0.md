@@ -28,6 +28,10 @@ https://github.com/FDH2/UxPlay/files/14551547/gst_videoflip_1_22_0_diff.txt
 
 ### 2. ximagesink support
 
+The patch is:
+
+https://github.com/FDH2/UxPlay/files/15464514/gst_ximagesink_1_22_0.diff.txt
+
 The changes in GStreamer-1.22 to ximagesink videosink (but not the better xvimagesink videosink with XV support) needs a one-line fix to correct a missing initialization which causes a segmentation fault on some systems, when ximagesink starts rendering video.   No patch is supplied, but you can fix it by editing line 587 of gst-plugins-base/sysximage/ximagesink.c: ( change "`unsigned char mask[2];`" to
 "``unsigned char mask[2] = {0};``".    The bug is now fixed in GStreamer 1.22.10 and later, and 1.24.3 and later.
 
@@ -43,10 +47,11 @@ https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/6631/diffs
 
 4. install the build dependencies for the packages to be patched:  `sudo apt build-dep gstreamer1.0-plugins-<name>`, where ``plugins-<name>`` is "plugins-good" for the videoflip fix, and "plugins-base" for the ximagesink fix.
 
-5. Now create a directory in your user space where you will rebuild the package, and cd to it.  For the videoflip fix, get the patch:
+5. Now create a directory in your user space where you will rebuild the package, and cd to it.  For the videoflip or ximagesink fixes, get the patch:
 ```
 wget https://github.com/FDH2/UxPlay/files/14551547/gst_videoflip_1_22_0_diff.txt
 
+wget https://github.com/FDH2/UxPlay/files/15464514/gst_ximagesink_1_22_0.diff.txt
 ```
 6 Then, _without using sudo_, `apt source gstreamer1.0-plugins-<name>`, and then ``cd gst-plugins*-1.22.0``, followed by ```debuild```. Wait while debuild rebuilds the package; ignore any error messages.     When it stops, you can optionally verify that it rebuilt correctly with: ```cd obj* ; ninja ; cd .. ```.    This should give the response "ninja: no work to do".
 
