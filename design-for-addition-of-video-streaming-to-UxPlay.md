@@ -14,6 +14,6 @@ In UxPlay:
 
 5.  When a SESSION_TYPE_CASTING session starts, the first HTTP request and RTSP pair_setup and pair_verify  is GET server_info, to which a plist with server details is replied.    Then the is a request POST reverse, asking for the HTTP connnection to be reversed.
 
-6. A POST play HTTP request follows, supplying a uuid and "Content Location" uri  for the video.    Then a GET playback info, whic requirs a plist with playback info to be returned.   This seems to require a playback_info struct to be attached to the conn_raop_s struct associated with the connection.   We don't yet understand how the reverse HTTP connection works.
+6. A POST play HTTP request follows, supplying a uuid and "Content Location" uri  for the video.    Next client request is a GET playback info, which requires a plist with playback info to be returned.   This seems to require a playback_info struct to be attached to the conn_raop_s struct associated with the connection, to provide the data.   We don't yet understand how the reverse HTTP connection works.
 
 
