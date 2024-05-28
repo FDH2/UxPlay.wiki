@@ -58,15 +58,10 @@ wget https://github.com/FDH2/UxPlay/files/15464514/gst_ximagesink_1_22_0.diff.tx
 7. Now (a) apply the patch (videoflip) or (b) edit the source  (ximagesink):
 
 ``` 
-patch -p1 < ../gst_videoflip_1_22_0_diff.txt
+patch -p1 < ../gst_<name>_1_22_0_diff.txt     (<name> = videoflip or ximagesink)
 ```
-or
-```
-nano sys/ximage/ximagesink.c    
-```
-now   go to line 587 (with "^/587 followed by [enter], ^ = Ctrl key), change `unsigned char mask[2];` in line 587 to ``unsigned char mask[2] = {0};``, then exit, saving your changes.
 
-8.   `cd obj*; ninja `
+8. Now rebuild (just the changed file) with `cd obj*; ninja `
 
 9.  This will build the fixed library.    Then  for the videoflip fix `cd gst/videofilter` and for the ximagesink fix, ``cd sys/ximage``, followed by ```strip *.so```.
 
