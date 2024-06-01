@@ -33,7 +33,7 @@ The patch is:
 https://github.com/FDH2/UxPlay/files/15464514/gst_ximagesink_1_22_0.diff.txt
 
 The changes in GStreamer-1.22 to ximagesink videosink (but not the better xvimagesink videosink with XV support) needs a one-line fix to correct a missing initialization which causes a segmentation fault on some systems, when ximagesink starts rendering video.   No patch is supplied, but you can fix it by editing line 587 of gst-plugins-base/sysximage/ximagesink.c: ( change "`unsigned char mask[2];`" to
-"``unsigned char mask[2] = {0};``".    The bug is now fixed in GStreamer 1.22.10 and later, and 1.24.3 and later.
+"``unsigned char mask[2] = {0};``".    The bug is now fixed in GStreamer 1.22.12 and later, and 1.24.3 and later.
 
 https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/6631/diffs
 
