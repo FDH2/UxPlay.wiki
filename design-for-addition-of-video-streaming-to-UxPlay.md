@@ -32,7 +32,7 @@ In UxPlay:
 
 ### internal (protected)
 
-* app_id get appi_id (string uri )  distinguished youtube and netflix HLS (mlhls or nfhls)
+* app_id get_appi_id (string uri )  distinguished youtube and netflix HLS (mlhls or nfhls)
 
 * void add_media_data (string uri, string data)
 
@@ -83,7 +83,7 @@ This puts stuff int the string "media_data" which it returns.
 will the returned output be put into media_data_?
 
 * string query_media_data ( string path)
-## associated variables   (put into a struct?)
+
 
 looks for path in media_data, need to find definition of media_data structure
 
@@ -91,6 +91,7 @@ looks for path in media_data, need to find definition of media_data structure
 
 destroys all data in media_data_
 
+## associated variables   (put into a struct?)
 
 1. app_id_    (enum, distinguishes yout ube from netflix)
 
