@@ -48,12 +48,53 @@ In UxPlay:
 
 * string adjust_nfhls_data( string data)   for netflix
 
+* get (c++ class element), also constructor, destructor
 
+* void set_store_root (uint16_t port)   sets host_ equal to localhost:port
+
+* bool request_media_data( string primary_uri, string session_id).   what this does is:
+
+#ifdef PERSISTANT_STREAM_DATA  calls create_session_folder session_id)
+
+gets app_id; 
+
+if it is not  youtube or netflix type, then return false, otherwise
+
+sets app_id_; sets session_id_;sets primary_uri_ by adjusting primary_uri, and then
+"send_fcup_request(primary_uri)" and return true.
+
+* string process_media_data( string uri, string data)  what this does is:
+
+if uri is the primary uri:
+
+```
+#include <hlsparser/hlsparse.h>
+master_t master_playlist   (is this defined in the hlsparser code?)
+if (HLS_OK hlsparse_master_init(&master_playlist) {
+ if (hlsparse_master(....., &master_playlist)
+
+iterates over uri's in uri_stack
+for each one, calls send_fcup_request(next_uri)
+ etc
+```
+
+This puts stuff int the string "media_data" which it returns.
+
+will the returned output be put into media_data_?
+
+* string query_media_data ( string path)
 ## associated variables   (put into a struct?)
+
+looks for path in media_data, need to find definition of media_data structure
+
+* reset
+
+destroys all data in media_data_
+
 
 1. app_id_    (enum, distinguishes yout ube from netflix)
 
-2. request_id  seuenctial increases: 0, 1, 2... as hls data is received.
+2. request_id  sequential increases: 0, 1, 2... as hls data is received.
 
 3. session_id   (apple's one)
 
