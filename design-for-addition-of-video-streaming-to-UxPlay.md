@@ -17,3 +17,39 @@ In UxPlay:
 6. A POST play HTTP request follows, supplying a uuid and "Content Location" uri  for the video.    Next client request is a GET playback info, which requires a plist with playback info to be returned.   This seems to require a playback_info struct to be attached to the conn_raop_s struct associated with the connection, to provide the data.   We don't yet understand how the reverse HTTP connection works.
 
 
+
+# (apsdk:) ap_casting_media_data_store
+
+## functions defined
+
+* void set_store_root(uint16_t port)  : called to set the TCP port    (local or remote?)
+
+* bool request_media_data( string uri, string sessionid)  
+
+* string process_media_data(string uri,string data)   (
+
+* string query_media_data (string path)   (
+
+### internal (protected)
+
+* app_id get appi_id (string uri )  distinguished youtube and netflix HLS (mlhls or nfhls)
+
+* void add_media_data (string uri, string data)
+
+* string adjust primary_uri (string uri)  convert mlhls to http, convert localhost to localhost:port
+
+* string extrac_uri_path(string uri_
+
+* string adjust_primary_media_data( string data)
+
+* string adjust_secondary_media_data (string data)
+
+* string adjust_mlhls_data(string data)   for youtube
+
+* string adjust_nfhls_data( string data)   for netflix
+
+
+## associated variables   (put into a struct?)
+
+1 app_id_    (enum, distinguishes yout ube from netflix)
+2 request_id  seuenctial increases: 0, 1, 2... as hls data is received.
