@@ -51,5 +51,19 @@ In UxPlay:
 
 ## associated variables   (put into a struct?)
 
-1 app_id_    (enum, distinguishes yout ube from netflix)
-2 request_id  seuenctial increases: 0, 1, 2... as hls data is received.
+1. app_id_    (enum, distinguishes yout ube from netflix)
+
+2. request_id  seuenctial increases: 0, 1, 2... as hls data is received.
+
+3. session_id   (apple's one)
+
+4. primary uri
+
+5. (std stack??)  uri_stack_  (? what is this)
+
+6.  host_    
+
+7. media_data_
+
+8. (mutex) mtx_
+
