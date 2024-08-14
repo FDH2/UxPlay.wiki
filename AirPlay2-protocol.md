@@ -54,4 +54,4 @@ This page collects information on parts of AirPlay2 protocol.   It could be usef
 
   https://developer.apple.com/documentation/avfoundation
 
-
+* HLS  version 7 (2017): https://datatracker.ietf.org/doc/html/rfc8216
