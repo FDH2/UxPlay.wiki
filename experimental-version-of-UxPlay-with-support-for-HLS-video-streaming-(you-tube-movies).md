@@ -11,6 +11,6 @@ This supports version 7 HLS  (August 2017): https://datatracker.ietf.org/doc/htm
 
 In particular, if youtube plays an advertisement first, it is not understood how to pass to the main video after the ad has finished or been skipped.   The GStreamer pipeline for HLS video is playbin3  Run UxPlay -d to see what is happening.   Open the youtube app on the iOS client, click on the airplay button, and select a video.
 
-## the HLS AirPlay protocal:
+## the HLS AirPlay protocol:
 
 (More to come)
