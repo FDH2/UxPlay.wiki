@@ -7,4 +7,4 @@ This supports version 7 HLS  (August 2017): https://datatracker.ietf.org/doc/htm
 
 * **The experimental version works, but need work in terminating after the yutube video has finished and reached EOS  (end of stream)** .
 
-In particular, if youtube plays an advertisement first, it is not understood how to pass to the main video after the ad has finished or been skipped.
+In particular, if youtube plays an advertisement first, it is not understood how to pass to the main video after the ad has finished or been skipped.   The GStreamer pipeline for HLS video is playbin3  Run UxPlay -d to see what is happening..
