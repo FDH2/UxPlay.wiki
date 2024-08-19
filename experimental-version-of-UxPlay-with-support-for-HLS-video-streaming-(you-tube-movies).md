@@ -28,9 +28,33 @@ In particular, if youtube plays an advertisement first, it is not understood how
 
 ## the HLS AirPlay protocol:
 
-* When UxPlay starts, a standard RAOP  RTSP connection is made.
+* There are four kind of RTSP/HTTP connections:   You can see them with the -d option when UxPlay is running.
+  1. "RAOP": a RTSP connection from the client to the server (UxPlay)
+  2.  AirpPlay : a HTTP connection from the client to the server
+  3.  Airplay (reversed): a HTTP conection from the server to the client.
+  4.  HLS: a HTTP connection from the media player (Gstreamer) running on the server host to the server. 
 
-* starting a HLS video , opens an Airplay HTTP connection.   This is then "reversed" (to provide an "Event" HTTP connection) that allows UxPlay  to send http requests to the client.    A second Airplay http connection is then opened to allow the client to send requests to the server (UxPlay).  
+* When UxPlay initially connects with a client, a standard RAOP  RTSP connection is made from the client. GET /info and SETUP RTSP requests are made.   The standard airplay mirror services (raop_ntp, raop_rtp, raop_rtp_mirror) are initialized, and raop_ntp time service  (UDP) is started.
+
+* starting a HLS video opens an Airplay HTTP connection. The raop_ntp,rtpm rtp_mirrow services are closed, and  a new pair_setup occurs.
+
+* After authentication, a GET /server-info request is made, to provide Airplay server options to the client.
+
+* Next a second AirPlay HTTP connection is made with a, "Upgrade /PTTH1.0" request, after which it is then "reversed" (to provide an "Event" HTTP connection) that allows UxPlay  to send http requests to the client.   The connection type changes from "AirPlay" to "AirPlay (reversed)".
+
+* The client sends a POST /play HTTP request to the server, which starts the HLS process.   The server then makes a Post /event  HTTP request ("fcup_request") on the AirPlay (reverse) connection to ask the client for the HLS Playlist data. 
+
+* After each "FCUP request" from the server, the client sends a POST /action http request containing the requested item.     The first FCUP request is for "the master playlist" (master.m3u8), which lists the "INDEPENDENT-SEGMENTS" of the playlist, each labeled "itag/xxx/mediadata.m3u8", where xxx is a label.  Subsequent FCUP requests are for each of the independent segments, one-by-one.
+Each independent segment is either a possible choice of video or of audio for the same media item, but in different quality levels that can be chosen to optimise network transmission.   Each independent segment breaks the media content down into a series of chunks of about 5 seconds duration.
+
+*After the final independent segment is received by the server, the server requests the media player to start.   In UxPlay, this is a call to "**on_video_play**".
+
+
+
+The client now makes a series of POST /action http requests on the AirPlay connection, which send the HLS Playlist data ("FCUP Response data") to the server, beginning with a master playlist, followed by the listed items, one-by-one.
+
+
+
 
 * The HLS Playlist is sent from the client on the  unreversed Airplay connection.
 
