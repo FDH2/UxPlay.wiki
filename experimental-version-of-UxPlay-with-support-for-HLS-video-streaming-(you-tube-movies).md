@@ -40,7 +40,7 @@ In particular, if youtube plays an advertisement first, it is not understood how
 
 * After authentication, a GET /server-info HTTP request is made, to provide Airplay server options to the client.
 
-* Next a second AirPlay HTTP connection is made with a, "Upgrade /PTTH1.0" request, after which it is then "reversed" (to provide an "Event" HTTP connection) that allows UxPlay  to send http requests to the client.   The connection type changes from "AirPlay" to "AirPlay (reversed)".
+* Next, a second AirPlay HTTP connection is made with an "Upgrade /PTTH1.0" request, after which the connectionis "reversed" (to provide an "Event" HTTP connection) that allows UxPlay  to send http requests to the client.   The connection type changes from "AirPlay" to "AirPlay (reversed)".
 
 * The client sends a POST /play HTTP request to the server, which starts the HLS process.   The server then makes a Post /event  HTTP request ("fcup_request") on the AirPlay (reverse) connection to ask the client for the HLS Playlist data. 
 
