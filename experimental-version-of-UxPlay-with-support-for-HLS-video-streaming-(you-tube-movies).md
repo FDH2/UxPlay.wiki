@@ -40,11 +40,11 @@ In particular, if youtube plays an advertisement first, it is not understood how
 
 * After authentication, a GET /server-info HTTP request is made, to provide Airplay server options to the client.
 
-* Next, a second AirPlay HTTP connection is made with an "Upgrade /PTTH1.0" request, after which the connectionis "reversed" (to provide an "Event" HTTP connection) that allows UxPlay  to send http requests to the client.   The connection type changes from "AirPlay" to "AirPlay (reversed)".
+* Next, a second AirPlay HTTP connection is made with an "Upgrade /PTTH1.0" request, after which the connection is "reversed" (to provide an "Event" HTTP connection) that allows UxPlay  to send HTTP requests to the client.   The connection type changes from "AirPlay" to "AirPlay (reversed)".
 
-* The client sends a POST /play HTTP request to the server, which starts the HLS process.   The server then makes a Post /event  HTTP request ("fcup_request") on the AirPlay (reverse) connection to ask the client for the HLS Playlist data. 
+* The client sends a POST /play HTTP request to the server, which starts the HLS process.   The server then makes a Post /event  HTTP request ("fcup_request") on the AirPlay (reverse) connection to ask the client for the HLS Playlist data ("FCUP requests").
 
-* After each "FCUP request" from the server, the client sends a POST /action http request containing the requested item.     The first FCUP request is for "the master playlist" (master.m3u8), which lists the "INDEPENDENT-SEGMENTS" of the playlist, each labeled "itag/xxx/mediadata.m3u8", where xxx is a label.  Subsequent FCUP requests are for each of the independent segments, one-by-one, in reverse order.
+* After each "FCUP request" from the server on the AirPlay (reverse) conbnection, the client sends a POST /action http request on the AirPlay connection, containing the requested item.     The first FCUP request is for "the master playlist" (master.m3u8), which lists the "INDEPENDENT-SEGMENTS" of the playlist, each labeled "itag/xxx/mediadata.m3u8", where xxx is a label.  Subsequent FCUP requests are for each of the independent segments, one-by-one, in reverse order.
 Each independent segment is either a possible choice of video or of audio for the same media item, but in different quality levels that can be chosen to optimise network transmission.   Each independent segment breaks the media content down into a series of chunks of about 5 seconds duration.
 
 *After the final independent segment is received by the server, the server requests the media player to start.   In UxPlay, this is a call to "**on_video_play**".
