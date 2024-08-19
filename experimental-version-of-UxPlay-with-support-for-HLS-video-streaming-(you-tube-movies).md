@@ -38,7 +38,7 @@ In particular, if youtube plays an advertisement first, it is not understood how
 
 * starting a HLS video opens an Airplay HTTP connection. The raop_ntp,raop_rtp, raop_rtp_mirror services are closed, and  a new pair_setup occurs.
 
-* After authentication, a GET /server-info request is made, to provide Airplay server options to the client.
+* After authentication, a GET /server-info HTTP request is made, to provide Airplay server options to the client.
 
 * Next a second AirPlay HTTP connection is made with a, "Upgrade /PTTH1.0" request, after which it is then "reversed" (to provide an "Event" HTTP connection) that allows UxPlay  to send http requests to the client.   The connection type changes from "AirPlay" to "AirPlay (reversed)".
 
