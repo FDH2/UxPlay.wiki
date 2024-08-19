@@ -44,18 +44,16 @@ In particular, if youtube plays an advertisement first, it is not understood how
 
 * The client sends a POST /play HTTP request to the server, which starts the HLS process.   The server then makes a Post /event  HTTP request ("fcup_request") on the AirPlay (reverse) connection to ask the client for the HLS Playlist data. 
 
-* After each "FCUP request" from the server, the client sends a POST /action http request containing the requested item.     The first FCUP request is for "the master playlist" (master.m3u8), which lists the "INDEPENDENT-SEGMENTS" of the playlist, each labeled "itag/xxx/mediadata.m3u8", where xxx is a label.  Subsequent FCUP requests are for each of the independent segments, one-by-one.
+* After each "FCUP request" from the server, the client sends a POST /action http request containing the requested item.     The first FCUP request is for "the master playlist" (master.m3u8), which lists the "INDEPENDENT-SEGMENTS" of the playlist, each labeled "itag/xxx/mediadata.m3u8", where xxx is a label.  Subsequent FCUP requests are for each of the independent segments, one-by-one, in reverse order.
 Each independent segment is either a possible choice of video or of audio for the same media item, but in different quality levels that can be chosen to optimise network transmission.   Each independent segment breaks the media content down into a series of chunks of about 5 seconds duration.
 
 *After the final independent segment is received by the server, the server requests the media player to start.   In UxPlay, this is a call to "**on_video_play**".
 
+* The media player (in UxPlay, GStreamer's playbin) starts running on the server's host, an opens a new HTTP connection to the server, labeled "HLS".  It then sends a "GET /master.m3u8" request to the server, which replies on the HLS connection with the master playlist.
+This is followed by a "GET /itag/xxx/mediadata.m3u8" request for one of the video independent segments, and then a second one for one of the audio independent segments  (there might be a third such request for one of the subtitles, if implemented).
 
 
-The client now makes a series of POST /action http requests on the AirPlay connection, which send the HLS Playlist data ("FCUP Response data") to the server, beginning with a master playlist, followed by the listed items, one-by-one.
 
 
 
 
-* The HLS Playlist is sent from the client on the  unreversed Airplay connection.
-
-* when it is fully sent, an internal http connection (the "HLS connection")  from the player is set up .  Then the "on_video_play" command is issued, and playing starts.
