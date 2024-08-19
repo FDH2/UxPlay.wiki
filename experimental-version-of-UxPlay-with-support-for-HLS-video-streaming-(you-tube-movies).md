@@ -47,7 +47,7 @@ In particular, if youtube plays an advertisement first, it is not understood how
 * After each "FCUP request" from the server on the AirPlay (reverse) connection, the client sends a POST /action http request on the AirPlay connection, containing the requested item.     The first FCUP request is for "the master playlist" (master.m3u8), which lists the "INDEPENDENT-SEGMENTS" of the playlist, each labeled "itag/xxx/mediadata.m3u8", where xxx is a label.  Subsequent FCUP requests are for each of the independent segments, one-by-one, in reverse order.
 Each independent segment is either a possible choice of video or of audio for the same media item, but in different quality levels that can be selected to optimise network transmission.   Each independent segment breaks the media content down into a series of chunks of about 5 seconds duration.
 
-*After the final independent segment is received by the server, the server requests the media player to start.   In UxPlay, this is a call to "**on_video_play**".
+After the final independent segment is received by the server, the server requests the media player to start.   In UxPlay, this is a call to "**on_video_play**".
 
 * The media player (in UxPlay, GStreamer's playbin) starts running on the server's host, an opens a new HTTP connection to the server, labeled "HLS".  It then sends a "GET /master.m3u8" request to the server, which replies on the HLS connection with the master playlist.
 This is followed by a "GET /itag/xxx/mediadata.m3u8" request for the selected video independent segment, and then a second one for the selected audio independent segment  (there might be a third such request for subtitles, if implemented).
