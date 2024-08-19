@@ -36,7 +36,7 @@ In particular, if youtube plays an advertisement first, it is not understood how
 
 * When UxPlay initially connects with a client, a standard RAOP  RTSP connection is made from the client. GET /info and SETUP RTSP requests are made.   The standard airplay mirror services (raop_ntp, raop_rtp, raop_rtp_mirror) are initialized, and raop_ntp time service  (UDP) is started.
 
-* starting a HLS video opens an Airplay HTTP connection. The raop_ntp,rtpm rtp_mirrow services are closed, and  a new pair_setup occurs.
+* starting a HLS video opens an Airplay HTTP connection. The raop_ntp,raop_rtp, raop_rtp_mirror services are closed, and  a new pair_setup occurs.
 
 * After authentication, a GET /server-info request is made, to provide Airplay server options to the client.
 
