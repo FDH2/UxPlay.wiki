@@ -58,4 +58,4 @@ This page collects information on parts of AirPlay2 protocol.   It could be usef
 
 * HLS (slighly older) supported by hlsparse https://datatracker.ietf.org/doc/html/draft-pantos-http-live-streaming-23
 
-* https://developer.apple.com/documentation/http-live-streaming/video-on-demand-playlist-construction
+* https://developer.apple.com/documentation/http-live-streaming
