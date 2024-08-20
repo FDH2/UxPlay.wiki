@@ -62,4 +62,6 @@ This page collects information on parts of AirPlay2 protocol.   It could be usef
 
 * https://developer.apple.com/documentation/avfoundation/avplayer/actionatitemend
 
+* https://developer.apple.com/documentation/avfoundation/avplayeritem/1385622-forwardplaybackendtime
+
 
