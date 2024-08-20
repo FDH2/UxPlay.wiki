@@ -52,7 +52,9 @@ After the final independent segment is received by the server, the server reques
 * The media player (in UxPlay, GStreamer's playbin) starts running on the server's host, an opens a new HTTP connection to the server, labeled "HLS".  It then sends a "GET /master.m3u8" request to the server, which replies on the HLS connection with the master playlist.
 This is followed by a "GET /itag/xxx/mediadata.m3u8" request for the selected video independent segment, and then a second one for the selected audio independent segment  (there might be a third such request for subtitles, if implemented).
 
-The media player uses the playlists information to download the media data from the internet (i.e., the YouTube server, as only Youtube from the YouTube app on the iOS client is supported).  _NetFlix would also be supported, except that NetFlix no longer provides HLS services to non-Apple servers_.
+The media player uses the playlists information to download the media data from the internet (i.e., the YouTube server, as only Youtube from the YouTube app on the iOS client is supported).  _NetFlix would also be supported, except that NetFlix no longer provides HLS services to non-Apple servers_.   There is an initial period where buffers are being filled with downloaded media content.   Once the buff filling reaches 100%, the video starts.
+
+* Initially, at one-second  intervals, the client sends a request on the AirPlay channel for "playback_data", which the server gets from the media player, including the current playing position relative to total duration, which it reports to the client.   After about 2 minutes of playing, the request interval appears to change to  once every thirty seconds.
 
 
 
