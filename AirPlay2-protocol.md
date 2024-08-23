@@ -67,3 +67,6 @@ This page collects information on parts of AirPlay2 protocol.   It could be usef
 * https://www.toptal.com/apple/introduction-to-http-live-streaming-hls
 
 * https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/StreamingMediaGuide/UsingHTTPLiveStreaming/UsingHTTPLiveStreaming.html
+
+* https://github.com/VKCOM/m3u8/tree/master/sample-playlists
+
