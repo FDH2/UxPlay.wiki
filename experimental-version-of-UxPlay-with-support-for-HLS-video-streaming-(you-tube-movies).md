@@ -50,7 +50,7 @@ In particular, if youtube plays an advertisement first, it is not understood how
 
 * the client then sends various PUT /SetProperty?... POST /getProperty?... ,POST /rate?value=1.0000 , and GET playback-info HTTP requests.
 
-* next it sends a POST /action request that contain (in plist form) the master playlist mlhls://localhost/master.m3u8.  The master playlist lists the media playlists and their locations (e.g. mlhls://localhost/itag/604/mediadata.m3u8).   These can be EXT-X-STREAM_INF video playlists  or EXT-X-MEDIA playlists (audio, subtitles, etc).
+* next it sends a POST /action request that contain (in plist form) the master playlist mlhls://localhost/master.m3u8.  The master playlist lists the media playlists and their locations (e.g. mlhls://localhost/itag/604/mediadata.m3u8).   These can be EXT-X-STREAM-INF video playlists  or EXT-X-MEDIA playlists (audio, subtitles, etc).
 
 The client then sends a series of  reverse-http POST /event "fcup" requests for each of the media playlists listed in the master playlist. The client sends each of them with a POST /action http request after receiving the fcup request.  These may be either in regular form, or in YT-EXT-CONDENSED form (in which case they need to be adjusted before use by adding the BASE-URI specified in the YT-EXT-CONDENSED line  to each #EXTINF entry).   The server should only make the next fcup request after the client has responded to the previous request.
 
