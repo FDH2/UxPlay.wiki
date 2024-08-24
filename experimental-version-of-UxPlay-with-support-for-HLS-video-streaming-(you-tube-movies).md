@@ -31,7 +31,7 @@ In particular, if youtube plays an advertisement first, it is not understood how
 
 * There are four kind of RTSP/HTTP connections:   You can see them with the -d option when UxPlay is running.
   1. "RAOP": a RTSP connection from the client to the server (UxPlay)
-  2.  AirpPlay : a HTTP connection from the client to the server
+  2.  AirPlay : a HTTP connection from the client to the server
   3.  Airplay (reversed): a HTTP conection from the server to the client.
   4.  HLS: a HTTP connection from the media player (Gstreamer) running on the server host to the server. 
 
@@ -57,7 +57,7 @@ The client then sends a series of  reverse-http POST /event "fcup" requests for 
 
 * once the server has received all the media playlists from the client, it is ready to start the media player.     The "mlhls://localhost/.." in the URI's in the master playlist must be adjusted to "http://localhost:xxxxx/...." where xxxx is the server port for the AirPlay connection.  The  master playlist location "http://locahost:xxx/master.m3u8" and start-position should be sent to the media player.
 
-* the media player will open its own http connection to the server, and make requests like GET /master.m3u8 for the (adjusted) master playlist; media playlists are requested by e.g. GET /itag/609/mediadata.m3u8.   (Note a few of the STREAM-INF playlists have duplicate itag entries, but combine with different MEDIA playlists; it is not clear how to choose which one to send.)   Only one STREAM-INF video playlist and the MEDIA playlists it references will be requested initially.  Other STREAM-INF playlists (with the associated MEDIA playlists) may be requested if the video player optimizes for the internet connection.
+* the media player will open its own http connection ("HLS")  to the server, and make requests like GET /master.m3u8 for the (adjusted) master playlist; media playlists are requested by e.g. GET /itag/609/mediadata.m3u8.   (Note a few of the STREAM-INF playlists have duplicate itag entries, but combine with different MEDIA playlists; it is not clear how to choose which one to send.)   Only one STREAM-INF video playlist and the MEDIA playlists it references will be requested initially.  Other STREAM-INF playlists (with the associated MEDIA playlists) may be requested if the video player optimizes for the internet connection.
 
 
 *   There is an initial period where the media player buffers are being filled with downloaded media content from the internet.   Once the buffer filling reaches 100%, the video starts.
