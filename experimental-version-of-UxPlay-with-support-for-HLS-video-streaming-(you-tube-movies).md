@@ -8,7 +8,8 @@ The experimental version of UxPlay-1.69 can be found at https://github.com/FDH2/
 ## issues:
 * "scrub"   (changing position in the video with the slider bar on the  client) is not working properly.
 
-* a smooth transtion from advertisements to the video isnt implemented.   The video sups when the ad ends.   You need to restart the video with the airplay button after  the ad plays.
+* a smooth transition from advertisements to the video isnt implemented.   The video stops when the advertisement ends.  
+  Let the advertisement play on the iOS client, and just start video streaming when the content you want starts to play.
 
 * sometimes the audio restarts from the beginning, midway in the video.
 
@@ -42,10 +43,24 @@ In particular, if youtube plays an advertisement first, it is not understood how
 
 * Next, a second AirPlay HTTP connection is made with an "Upgrade /PTTH1.0" request, after which the connection is "reversed" (to provide an "Event" HTTP connection) that allows UxPlay  to send HTTP requests to the client.   The connection type changes from "AirPlay" to "AirPlay (reversed)".
 
-* The client sends a POST /play HTTP request to the server, which starts the HLS process.  The request contains a plist containing "**Content-Location**" (for YouTube it is "mlhls://localhost/master.mu38") and "**Start-Postion-Seconds**"  (a float), a **uuid** as well as other information.
+* The client sends a POST /play HTTP request to the server, which starts the HLS process.  The request contains a plist containing "**Content-Location**" for the master playlist (for YouTube it is  "mlhls://localhost/master.mu38") and "**Start-Position-Seconds**"  (a float), a **uuid** as well as other information.
 
 
-The server then makes a Post /event  HTTP request ("fcup_request") on the AirPlay (reverse) connection to ask the client for the HLS Playlist data ("FCUP requests").
+* The server then makes a Post /event  HTTP request ("fcup_request") on the AirPlay (reverse) connection to ask the client for the HLS master Playlist data ("FCUP requests").   The client 
+
+
+* the client then sends various PUT /SetProperty?... POST /getProperty?... ,POST /rate?value=1.0000 , and GET playback-info HTTP requests.
+
+* next it sends a POST /action requests that contain (in plist form) the master playlist mlhls://localhost/master.m3u8.  The master playlist lists the media playlists and their locations (e.g. mlhls://localhost/itag/604/mediadata.m3u8).   These can be EXT-X-STREAM_INF video playlists  or EXT-X-MEDIA playlists (audio, subtitles, etc).
+
+The client then sends a series of  reverse-http POST /event "fcup" requests for each of the media playlists listed in the master playlist. The client sends each of them with a POST /action http request after receiving the fcup request.  These may be either in regular form, or in YT-EXT-CONDENSED form (in which case they need to be adjusted before use by adding the BASE-URI specified in the YT-EXT_CONDENSED line  to each #EXTINF entry).   The server should only make the next fcup request after the client has responded to the previous request.
+
+* once the server has received all the media playlists from the client, it is ready to start the media player.     The "mlhls://localhost/.." in the URI's in the master playlist must be adjusted to "http://localhost:xxxxx/...." where xxxx is the server port for the AirPlay connection.  The  master playlist location "http://locahost:xxx/master.m3u8" and start-position should be sent to the media player.
+
+* the media player will open its own http connection to the server, and make requests like GET /master.m3u8 for the (adjusted) master playlist; media playlists are requested by e.g. GET /itag/609/mediadata.m3u8.   (Note a few of the STREAM-INF playlists have duplate itag entries, but combine with different MEDIA playlists; it is not clear how to choose which one to send.)
+
+
+
 
 * After each "FCUP request" from the server on the AirPlay (reverse) connection, the client sends a POST /action http request on the AirPlay connection, containing the requested item.     The first FCUP request is for "the master playlist" (master.m3u8), which lists the "INDEPENDENT-SEGMENTS" of the playlist, each labeled "itag/xxx/mediadata.m3u8", where xxx is a label.  Subsequent FCUP requests are for each of the independent segments, one-by-one, in reverse order.
 Each independent segment is either a possible choice of video or of audio for the same media item, but in different quality levels that can be selected to optimise network transmission.   Each independent segment breaks the media content down into a series of chunks of about 5 seconds duration.
