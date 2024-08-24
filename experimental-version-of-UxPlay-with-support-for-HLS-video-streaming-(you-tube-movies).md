@@ -57,22 +57,12 @@ The client then sends a series of  reverse-http POST /event "fcup" requests for 
 
 * once the server has received all the media playlists from the client, it is ready to start the media player.     The "mlhls://localhost/.." in the URI's in the master playlist must be adjusted to "http://localhost:xxxxx/...." where xxxx is the server port for the AirPlay connection.  The  master playlist location "http://locahost:xxx/master.m3u8" and start-position should be sent to the media player.
 
-* the media player will open its own http connection to the server, and make requests like GET /master.m3u8 for the (adjusted) master playlist; media playlists are requested by e.g. GET /itag/609/mediadata.m3u8.   (Note a few of the STREAM-INF playlists have duplate itag entries, but combine with different MEDIA playlists; it is not clear how to choose which one to send.)
+* the media player will open its own http connection to the server, and make requests like GET /master.m3u8 for the (adjusted) master playlist; media playlists are requested by e.g. GET /itag/609/mediadata.m3u8.   (Note a few of the STREAM-INF playlists have duplicate itag entries, but combine with different MEDIA playlists; it is not clear how to choose which one to send.)   Only one STREAM-INF video playlist and the MEDIA playlists it references will be requested initially.  Other STREAM-INF playlists (with the associated MEDIA playlists) may be requested if the video player optimizes for the internet connection.
 
 
+*   There is an initial period where the media player buffers are being filled with downloaded media content from the internet.   Once the buffer filling reaches 100%, the video starts.
 
-
-* After each "FCUP request" from the server on the AirPlay (reverse) connection, the client sends a POST /action http request on the AirPlay connection, containing the requested item.     The first FCUP request is for "the master playlist" (master.m3u8), which lists the "INDEPENDENT-SEGMENTS" of the playlist, each labeled "itag/xxx/mediadata.m3u8", where xxx is a label.  Subsequent FCUP requests are for each of the independent segments, one-by-one, in reverse order.
-Each independent segment is either a possible choice of video or of audio for the same media item, but in different quality levels that can be selected to optimise network transmission.   Each independent segment breaks the media content down into a series of chunks of about 5 seconds duration.
-
-After the final independent segment is received by the server, the server requests the media player to start.   In UxPlay, this is a call to "**on_video_play**".
-
-* The media player (in UxPlay, GStreamer's playbin) starts running on the server's host, an opens a new HTTP connection to the server, labeled "HLS".  It then sends a "GET /master.m3u8" request to the server, which replies on the HLS connection with the master playlist.
-This is followed by a "GET /itag/xxx/mediadata.m3u8" request for the selected video independent segment, and then a second one for the selected audio independent segment  (there might be a third such request for subtitles, if implemented).
-
-The media player uses the playlists information to download the media data from the internet (i.e., the YouTube server, as only Youtube from the YouTube app on the iOS client is supported).  _NetFlix would also be supported, except that NetFlix no longer provides HLS services to non-Apple servers_.   There is an initial period where buffers are being filled with downloaded media content.   Once the buff filling reaches 100%, the video starts.
-
-* Initially at one-second  intervals, the client sends a request on the AirPlay channel for "playback_data", which the server gets from the media player, including the current playing position relative to total duration, which it reports to the client.   After about 2 minutes of playing, the request interval appears to change to  once every thirty seconds.
+* Initially at one-second  intervals, the client sends a GET /playback-info request on the AirPlay channel for "playback_data", which the server gets from the media player, including the current playing position relative to total duration, which it reports to the client.   After about 2 minutes of playing, the request interval appears to change to  once every thirty seconds.
 
 
 
