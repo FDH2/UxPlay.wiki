@@ -19,7 +19,7 @@ The experimental version of UxPlay-1.69 can be found at https://github.com/FDH2/
 
 ~~The experimental UxPlay uses a third-party HLS parsing library with MIT license written in C : https://github.com/frejoel/hlsparse.  The code is in UxPlay subdirectory lib/hlsparse.~~ (REMOVED)
 
-This supports version 7 HLS  (August 2017): https://datatracker.ietf.org/doc/html/rfc8216
+~~This supports version 7 HLS  (August 2017): https://datatracker.ietf.org/doc/html/rfc8216~~
 
 
 * ~~a C++ interface to this HLS parser is adapted  from the C++ library https://github.com/air-display/apsdk-public , and is in UxPlay subdirectory lib/media_data_store.  The license is GPL v3+, like UxPlay.~~  (REMOVED)  
