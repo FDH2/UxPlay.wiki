@@ -17,7 +17,7 @@ The experimental version of UxPlay-1.69 can be found at https://github.com/FDH2/
 
 ## Design:
 
-The experimental UxPlay uses a third-party HLS parsing library with MIT license written in C : https://github.com/frejoel/hlsparse.  The code is in UxPlay subdirectory lib/hlsparse.
+~~The experimental UxPlay uses a third-party HLS parsing library with MIT license written in C : https://github.com/frejoel/hlsparse.  The code is in UxPlay subdirectory lib/hlsparse.~~
 This supports version 7 HLS  (August 2017): https://datatracker.ietf.org/doc/html/rfc8216
 
 
