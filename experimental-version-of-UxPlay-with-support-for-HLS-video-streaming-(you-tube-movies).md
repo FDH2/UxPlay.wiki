@@ -1,6 +1,6 @@
 ## PLEASE TEST! Help welcomed in getting the experimental version with HLS support working well!    GStreamer and HLS expertise would be useful, especially!
 
-The experimental version of UxPlay-1.69 can be found at https://github.com/FDH2/UxPlay/tree/video.
+The experimental version of UxPlay-1.69 can be found at https://github.com/FDH2/UxPlay/tree/video1.
 
 * it will play a youtube video from the youtube app on an iOS client. using the airplay button.    The protocol is HLS  (Http Live  Streaming).     
 
@@ -20,7 +20,7 @@ The experimental version of UxPlay-1.69 can be found at https://github.com/FDH2/
 ~~The experimental UxPlay uses a third-party HLS parsing library with MIT license written in C : https://github.com/frejoel/hlsparse.  The code is in UxPlay subdirectory lib/hlsparse.~~ (REMOVED)
 
 ~~This supports version 7 HLS  (August 2017): https://datatracker.ietf.org/doc/html/rfc8216~~
-
+* HLS support is supplied by GStreamer: all uxplay-experimental does is receive HSL playlists from the iOS client, and pass them to GStreamer (hlsdemux) for playing (playbin2).  Eventually  GStreamer's playbin3 may be used.
 
 * ~~a C++ interface to this HLS parser is adapted  from the C++ library https://github.com/air-display/apsdk-public , and is in UxPlay subdirectory lib/media_data_store.  The license is GPL v3+, like UxPlay.~~  (REMOVED)  
 
