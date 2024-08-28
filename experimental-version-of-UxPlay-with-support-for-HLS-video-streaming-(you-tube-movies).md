@@ -6,6 +6,9 @@ The experimental version of UxPlay-1.69 can be found at https://github.com/FDH2/
 
 
 ## issues:
+
+* **Only Youtube video  streaming from the YouTube app is tested**
+
 * "scrub"   (changing position in the video with the slider bar on the  client) is not working properly.
 
 * a smooth transition from advertisements to the video isnt implemented.   The video stops when the advertisement ends.  
