@@ -517,3 +517,13 @@ Content-Length: 0
 * All is now in place for a switch to encrypted server-client communication using AES CTR 128, but it is not yet known what
 the server must do to trigger the client to start using it.   The "CSeq"  numbers in the message headers appear to indicate the AES CTR counter number when encryption is being used.
     
+
+(from pyatv docs:)
+>Encryption
+
+>After verification has finished, all following messages are encrypted using the derived shared key. Chacha20Poly1305 is used for encryption (just like HAP) with the following attributes:
+
+    Salt: empty string
+    Info: ServerEncrypt-main for decrypting (incoming), ClientEncrypt-main for encrypting (outgoing)
+
+>Sequence number (starting from zero) is used as nonce, incremented by one for each sent or received message and encoded as little endian (12 bytes). Individual counters are used for each direction. AAD should be set to the frame header. Do note that encrypting data will add a 16 byte authentication tag at the end, increasing the size by 16 bytes. 
