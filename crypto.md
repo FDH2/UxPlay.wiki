@@ -515,7 +515,7 @@ Content-Length: 0
 ## Encrypted client-server communication.
 
 * All is now in place for a switch to encrypted server-client communication using AES CTR 128, but it is not yet known what
-the server must do to trigger the client to start using it (perhaps the Server RTSP response should be encrypted?).   The "CSeq"  numbers in the message headers appear to indicate the AES CTR counter number when encryption is being used.
+the server must do to trigger the client to start using it:perhaps the final Server RTSP response (above)should be sent encrypted?.   The "CSeq"  numbers in the message headers appear to indicate the AES CTR counter number when encryption is being used.
     
 
 (from pyatv docs:)
