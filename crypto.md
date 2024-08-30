@@ -511,7 +511,7 @@ Server: AirTunes/220.68
 Content-Type: application/octet-stream 
 Content-Length: 0
 ```
-**EDIT: It now seems that the reply should not be empty, to trigger the start of encryption: see**  https://github.com/openairplay/ap2-sender/blob/master/pairing.txt
+**EDIT 2024-08-30: It now seems that the reply should not be empty, to trigger the start of encryption: see**  https://github.com/openairplay/ap2-sender/blob/master/pairing.txt  (but what should the be binary bit(s) sent  be?)
 
 ## Encrypted client-server communication.
 
