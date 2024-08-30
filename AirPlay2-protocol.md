@@ -6,7 +6,9 @@ This page collects information on parts of AirPlay2 protocol.   It could be usef
 
 * Here are other links to  information on pair-pin-setup for modern AirPlay2 pairing with encrypted client-server communication.  
 
-   https://github.com/ejurgensen/pair_ap
+  
+
+
 
    https://htmlpreview.github.io/?https://github.com/philippe44/RAOP-Player/blob/master/doc/auth_protocol.html
 
@@ -46,6 +48,7 @@ This page collects information on parts of AirPlay2 protocol.   It could be usef
 
   https://openairplay.github.io/airplay-spec/
 
+
   https://git.zx2c4.com/Airtunes2/about/
 
   https://air-display.github.io/airplay-internal/
@@ -64,9 +67,17 @@ This page collects information on parts of AirPlay2 protocol.   It could be usef
 
 * https://developer.apple.com/documentation/avfoundation/avplayeritem/1385622-forwardplaybackendtime
 
+
+
+
 * https://www.toptal.com/apple/introduction-to-http-live-streaming-hls
 
 * https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/StreamingMediaGuide/UsingHTTPLiveStreaming/UsingHTTPLiveStreaming.html
 
 * https://github.com/VKCOM/m3u8/tree/master/sample-playlists
 
+* homekit pairing implementations
+
+https://github.com/openairplay/airplay2-receiver/tree/master
+
+ https://github.com/ejurgensen/pair_ap
