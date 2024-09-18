@@ -1,6 +1,6 @@
 ## PLEASE TEST! Help welcomed in getting the experimental version with HLS support working well!    GStreamer and HLS expertise would be useful, especially!
 
-The experimental version of UxPlay-1.69 can be found at https://github.com/FDH2/UxPlay/tree/video1.
+The experimental version of UxPlay-1.69 can be found at https://github.com/FDH2/UxPlay/tree/video2.
 
 * it will play a youtube video from the youtube app on an iOS client. using the airplay button.    The protocol is HLS  (Http Live  Streaming).     
 
@@ -14,7 +14,7 @@ The experimental version of UxPlay-1.69 can be found at https://github.com/FDH2/
 * a smooth transition from advertisements to the video isnt implemented.   The video stops when the advertisement ends.  
   Let the advertisement play on the iOS client, and just start video streaming when the content you want starts to play.
 
-* sometimes the audio restarts from the beginning, midway in the video.
+* ~~sometimes the audio restarts from the beginning, midway in the video~~.
 
 * use uxplay -d to see what is happening as the video plays.
 
