@@ -136,7 +136,7 @@ needed to build them, and return to the build directory in which you ran ninja. 
 
 ```
 sudo apt install libxv-dev libopengl-dev libpng-dev libavfilter-dev libfreetype-dev libxrender-devc
-
+```
 
 
  Then proceed with
