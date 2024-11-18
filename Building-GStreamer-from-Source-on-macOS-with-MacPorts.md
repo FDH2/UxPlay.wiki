@@ -1,7 +1,7 @@
 ## This is useful because MacPorts does not currently supply an up-to-date  GStreamer.
 
-GStreamer 1.24.9 (most recent stable release) can be successfully built from source on MacOS systems using MacPorts 2.8.1 (this 
-was tested on macOS 10.15.7 Catalina and macOS 13.3.1 Ventura):
+GStreamer 1.24.9 (most recent stable release) can be successfully built from source on MacOS systems using MacPorts 2.10.4 (this 
+was tested on macOS 14.7.1 Sonoma with Xcode 16.1):
 
 * install the build system:
 
