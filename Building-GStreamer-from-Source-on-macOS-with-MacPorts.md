@@ -8,25 +8,29 @@ was tested on macOS 10.15.7 Catalina and macOS 13.3.1 Ventura):
 ```
 sudo port install meson ninja bison flex cmake git pkgconfig
 ```
-* Install some of the external libraries used by GStreamer:
+* Optionally install some of the external libraries used by GStreamer:
 
 ```
-sudo port install glib2-upstream ffmpeg-upstream pango graphene libvorbis libogg libopus libdv libjpeg-turbo 
+sudo port install glib2 libvorbis libogg libopus libdv libjpeg-turbo flac
 ```
-(These are needed because if you let the GStreamer build process download and compile them itself, some fail to build.)  The "upstream" versions of glib2 and ffmpeg are more recent than the ones not labeled "upstream".
+(This prevent these libraries from being dowloaded and built: this reduces compile time
+ may be  needed because if you let the GStreamer build process download and compile them itself, some may fail to build.)
 
-* now download GStreamer, build and install (this assumes v1.22.6; modify as needed, method is valid for 1.20.0 and later). This installs GStreamer in /usr/local/lib.
+* now download GStreamer, build and install (this assumes v1.24.9; modify as needed, method is valid for 1.20.0 and later). This installs GStreamer in /usr/local/lib.
 
 ```
 git clone https://gitlab.freedesktop.org/gstreamer/gstreamer
 cd gstreamer
-git checkout 1.22.6
+git checkout 1.24.9
 export LIBRARY_PATH=/opt/local/lib:$LIBRARY_PATH
-meson setup build
+meson setup build -Dgst_plugins=base:gl_winsys=cocoa -Dqt5=disabled -Dqt6=disabled -Dpython=disabled
 cd build
 ninja
 sudo ninja install
 
 ```
+_(the -D options above were to stop compilation of unnecessary components that failed to compile; you may have to identify and
+remove similar but different errors when you attempt your own GStreamer build)_.
+
 On systems using MacPorts, it is important that LIBRARY_PATH points first to the MacPorts libraries in /opt/local/lib during
  compilation of GStreamer, because MacPorts has modified symbols in libiconv, and you must prevent the macOS version of libiconv in /usr/lib from being used. (This leads to build failures with the error "`_iconv not found`".)
