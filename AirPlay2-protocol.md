@@ -39,6 +39,50 @@ This page collects information on parts of AirPlay2 protocol.   It could be usef
 
   https://www.reddit.com/r/HomePod/comments/su3sh6/why_has_audio_airplay_such_a_big_delay_compared/
 
+
+* warren banks digest https://github.com/warren-bank/Android-AirPlay-Client/issues/7
+
+```
+function process_http_response() {
+  http_status=$(echo "$http_response" | head -n 1 | grep -s -o -P '\d{3}')
+  echo "$http_status"
+
+  if [ "$http_status" == '200' ];then
+    echo 'OK'
+    return 0
+  fi
+
+  if [ "$http_status" == '401' ];then
+    nonce=$(echo "$http_response" | grep -i 'WWW-Authenticate' | grep -s -o -P 'nonce="[^"]+')
+    nonce=${nonce:7}
+    #echo "$nonce"
+
+    HA1=$(MD5 "${username}:AirPlay:${password}")
+    HA2=$(MD5 "${http_method}:${http_uri}")
+    response=$(MD5 "${HA1}:${nonce}:${HA2}")
+
+    http_auth_header="Authorization: Digest username=\"${username}\", realm=\"AirPlay\", nonce=\"${nonce}\", uri=\"${http_uri}\", response=\"${response}\""
+    echo "$http_auth_header"
+    sendRequest
+    return $?
+  fi
+
+  return 1
+}
+
+function MD5() {
+  text="$1"
+  hash=$(echo -n "$text" | md5sum | awk '{print $1}')
+  echo "$hash"
+}
+
+http_auth_header='X-Foo: Bar'
+sendRequest
+exit $?
+
+
+```
+
 * openairplay Unofficial AirPlay1 specs 
 
   http://nto.github.io/AirPlay.html
