@@ -7,7 +7,7 @@ This page collects information on parts of AirPlay2 protocol.   It could be usef
 * Here are other links to  information on pair-pin-setup for modern AirPlay2 pairing with encrypted client-server communication.  
 
   
-
+* warren banks digest https://github.com/warren-bank/Android-AirPlay-Client/issues/7
 
 
    https://htmlpreview.github.io/?https://github.com/philippe44/RAOP-Player/blob/master/doc/auth_protocol.html
