@@ -40,6 +40,7 @@ This page collects information on parts of AirPlay2 protocol.   It could be usef
 
   https://www.reddit.com/r/HomePod/comments/su3sh6/why_has_audio_airplay_such_a_big_delay_compared/
 
+*  RTSP  https://datatracker.ietf.org/doc/html/rfc2326
 
 
 * openairplay Unofficial AirPlay1 specs 
