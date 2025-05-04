@@ -13,9 +13,11 @@ sudo port install meson ninja bison flex cmake git pkgconfig
 ```
 sudo port install glib2 libvorbis libogg libopus libdv libjpeg-turbo flac harfbuzz fribidi 
        pango graphene glib-networking libsoup nasm json-glib libvpx libfdk-aac soundtouch
+       openh264 gtest
 ```
 (This prevent these libraries from being downloaded and built: this reduces compile time and
  may be  needed because if you let the GStreamer build process download and compile them itself, some may fail to build.)
+With these installed, gstreamer will only download and  build these dependencies: FFmpeg, orc, lame, pcre2, openh264
 
 * now download GStreamer, build and install (this assumes v1.24.9; modify as needed, method is valid for 1.20.0 and later). This installs GStreamer in /usr/local/lib.
 
