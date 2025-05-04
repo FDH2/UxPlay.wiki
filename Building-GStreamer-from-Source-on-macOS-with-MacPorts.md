@@ -21,6 +21,7 @@ With these installed, gstreamer will only download and  build these external dep
 
 * now download GStreamer, build and install (this assumes v1.24.9; modify as needed, method is valid for 1.20.0 and later). This installs GStreamer in /usr/local/lib.
 
+Note in GStreamer-1.26.1, gst-plugins-bad the plugin "decklink" failed to build , so is disabled below.
 ```
 git clone https://gitlab.freedesktop.org/gstreamer/gstreamer
 cd gstreamer
