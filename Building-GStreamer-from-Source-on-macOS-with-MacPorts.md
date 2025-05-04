@@ -26,7 +26,7 @@ git clone https://gitlab.freedesktop.org/gstreamer/gstreamer
 cd gstreamer
 git checkout 1.24.9
 export LIBRARY_PATH=/opt/local/lib:$LIBRARY_PATH
-meson setup build -Dgst-plugins-base:gl_winsys=cocoa -Dqt5=disabled -Dqt6=disabled -Dpython=disabled
+meson setup build -Dgst-plugins-base:gl_winsys=cocoa -Dqt5=disabled -Dqt6=disabled -Dpython=disabled -Dgst-plugins-bad:decklink=disabled
 cd build
 ninja
 sudo ninja install
