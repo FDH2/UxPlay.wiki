@@ -11,8 +11,8 @@ sudo port install meson ninja bison flex cmake git pkgconfig
 * Optionally install some of the external libraries used by GStreamer:
 
 ```
-sudo port install glib2 libvorbis libogg libopus libdv libjpeg-turbo flac harfbuzz fribidi lame 
-       pango graphene glib-networking libsoup nasm orc
+sudo port install glib2 libvorbis libogg libopus libdv libjpeg-turbo flac harfbuzz fribidi 
+       pango graphene glib-networking libsoup nasm 
 ```
 (This prevent these libraries from being downloaded and built: this reduces compile time and
  may be  needed because if you let the GStreamer build process download and compile them itself, some may fail to build.)
