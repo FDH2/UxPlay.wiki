@@ -6,7 +6,7 @@ was tested on macOS 14.7.1 Sonoma with Xcode 16.1 (Apple Silicon)):
 * install the build system:
 
 ```
-sudo port install meson ninja bison flex cmake git pkgconfig gitlint
+sudo port install meson ninja bison flex cmake git pkgconfig gitlint pre-commit
 ```
 * Optionally install some of the external libraries used by GStreamer:
 
