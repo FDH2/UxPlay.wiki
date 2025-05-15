@@ -95,8 +95,8 @@ To complete the installation, which by default will be  in /usr/local:
 ```
 meson setup build
 ```
-(You may have issues if you default gcc/g++ compilers used to compile the kernel) are too old: if so specify newer ones
- that are installed  by e.g,
+On some  distributions, you may have issues if your default gcc/g++ compilers (used to compile the kernel) are too old: 
+if so specify newer ones that are installed  by e.g,
 
 ```
 CC=gcc-14 CXX=g++-14 meson setup build
