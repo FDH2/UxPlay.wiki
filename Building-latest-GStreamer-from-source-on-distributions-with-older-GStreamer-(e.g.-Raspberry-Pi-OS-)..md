@@ -95,6 +95,12 @@ To complete the installation, which by default will be  in /usr/local:
 ```
 meson setup build
 ```
+(You may have issues if you default gcc/g++ compilers used to compile the kernel) are too old: if so specify newer ones
+ that are installed  by e.g,
+
+```
+CC=gcc-14 CXX=g++-14 meson setup build
+``` 
 To save the output from "meson setup", replace the above with "`meson setup build > meson.out`", **and examine meson.out for other missing  dependencies you might wish to add**, such as those needed for openGL support, if you want to add support for video on X11 rather than just framebuffer video.      
 
 * "meson.out" will show which plugins will be built, and which external dependencies will be built.   From meson's tests which return the answer "NO", you should be able to work out which additional `lib*-dev` packages to install so missing plugins are built, or so that external dependencies are supplied by system-supplied libraries, rather than by private copies built along with GStreamer.
