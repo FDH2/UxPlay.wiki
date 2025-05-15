@@ -1,6 +1,6 @@
 ## This is useful because MacPorts does not currently supply a  GStreamer that supports OpenGl.  _EDIT  (2025-05-01: MacPorts now supplies recent GStreamer)_
 
-GStreamer 1.24.9 (most recent stable release) can be successfully built from source on MacOS systems using MacPorts 2.10.4 (this 
+GStreamer 1.26.1 (most recent stable release) can be successfully built from source on MacOS systems using MacPorts 2.10.4 (this 
 was tested on macOS 14.7.1 Sonoma with Xcode 16.1 (Apple Silicon)):
 
 * install the build system:
@@ -25,7 +25,7 @@ Note in GStreamer-1.26.1, gst-plugins-bad the plugin "decklink" failed to build 
 ```
 git clone https://gitlab.freedesktop.org/gstreamer/gstreamer
 cd gstreamer
-git checkout 1.24.9
+git checkout 1.26
 export LIBRARY_PATH=/opt/local/lib:$LIBRARY_PATH
 meson setup build -Dgst-plugins-base:gl_winsys=cocoa -Dqt5=disabled -Dqt6=disabled -Dpython=disabled -Dgst-plugins-bad:decklink=disabled
 cd build
