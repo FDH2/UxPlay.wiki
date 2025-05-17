@@ -6,7 +6,7 @@ was tested on macOS 14.7.1 Sonoma with Xcode 16.1 (Apple Silicon)):
 * install the build system:
 
 ```
-sudo port install meson ninja bison flex cmake git pkgconfig gitlint pre-commit libatomic-ops
+sudo port install meson ninja bison flex cmake git pkgconfig gitlint pre-commit
 ```
 * Optionally install some of the external libraries used by GStreamer:
 
@@ -23,7 +23,7 @@ With these installed, gstreamer will only download and  build these external dep
 
 Note in GStreamer-1.26.1, gst-plugins-bad the plugin "decklink" failed to build , so is disabled below.
 ```
-git clone https://gitlab.freedesktop.org/gstreamer/gstreamer
+git clone https://gitlab.freedesktop.org/gstreamer/gstreamer.git
 cd gstreamer
 git checkout 1.26
 export LIBRARY_PATH=/opt/local/lib:$LIBRARY_PATH
