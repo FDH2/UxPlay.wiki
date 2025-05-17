@@ -1,4 +1,4 @@
-## This is useful because MacPorts does not currently supply a  GStreamer that supports OpenGl.  _EDIT  (2025-05-01: MacPorts now supplies recent GStreamer)_
+##  _EDIT  (2025-05-01: MacPorts now supplies recent GStreamer)_ but it may still be sometimes useful to build gstreamer from source.
 
 GStreamer 1.26.1 (most recent stable release) can be successfully built from source on MacOS systems using MacPorts 2.10.4 (this 
 was tested on macOS 14.7.1 Sonoma with Xcode 16.1 (Apple Silicon)):
