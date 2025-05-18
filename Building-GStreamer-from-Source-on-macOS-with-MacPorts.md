@@ -36,5 +36,7 @@ sudo ninja install
 _(the -D options above were to stop compilation of unnecessary components that failed to compile; you may have to identify and
 remove similar but different errors when you attempt your own GStreamer build)_.
 
+* after installing  (but before testing)  run `gst-inspect-1.0` to rebuild the gstreamer cache $HOME/.cache/gstreamer-1.0/  (this may take some time).
+
 On systems using MacPorts, it is important that LIBRARY_PATH points first to the MacPorts libraries in /opt/local/lib during
  compilation of GStreamer, because MacPorts has modified symbols in libiconv, and you must prevent the macOS version of libiconv in /usr/lib from being used. (This leads to build failures with the error "`_iconv not found`".)
