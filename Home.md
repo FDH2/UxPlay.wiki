@@ -2,6 +2,9 @@
 Here are useful links to [Airplay2 protocol information](https://github.com/FDH2/UxPlay/wiki/AirPlay2-protocol) that may help if it becomes necessary to update UxPlay's "legacy protocol"
 
 --------------------------------------------------------------------------------------
+[Here is information](https://github.com/FDH2/wiki/Bluetooth_LE_beacon) about the Bluetooth LE beacon for Service-Discovery (an alternative to DNS_SD)
+
+------------------------------------------------------------------------------------------------
 
 Here are [success reports](https://github.com/FDH2/UxPlay/wiki/UxPlay-on-Raspberry-Pi:-success-reports:)  of use of UxPlay on Raspberry Pi
 
