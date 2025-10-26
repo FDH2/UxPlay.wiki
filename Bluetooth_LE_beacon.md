@@ -1,3 +1,9 @@
+For Windows, it seems that winrt may be thebest approach?
+https://pypi.org/project/winrt-Windows.Devices.Bluetooth.Advertisement/#history
+
+
+
+
 Bluetooth LE beacon setup
 
 To allow UxPlay to work with Bluetooth Low Energy (LE) Service Discovery, as an alternative to DNS-SD (Bonjour/Rendezvous) service discovery, start it with the option "-ble <path-to-writeable-file>", which at startup writes a data file containing the uxplay TCP port for receiving replies to the advertisement, plus the uxplay process ID and process name, and is deleted when uxplay terminates normally. This file is not used in the simple manual method for creating a beacon described below.
