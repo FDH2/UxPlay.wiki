@@ -1,7 +1,7 @@
-For Windows, it seems that winrt may be thebest approach?
+For Windows, it seems that winrt may be the best approach?
 https://pypi.org/project/winrt-Windows.Devices.Bluetooth.Advertisement/#history
 
-
+https://github.com/pywinrt/pywinrt
 
 
 Bluetooth LE beacon setup
