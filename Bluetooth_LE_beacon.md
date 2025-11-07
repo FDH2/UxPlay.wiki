@@ -4,7 +4,8 @@ Uxplay new provides python3 scripts for setting up Bluetooh LEService discovery 
 First  we document the Apple Manufacturer specific data of Apple TV's  
 Apple manufacturer code is 0x004c   = 4c 00
 
-1.   Apple TV 3rd gen Manufacturer data:09060330c0a801fd    does not support peer-to-peer wifi connection
+1.   Apple TV 3rd gen Manufacturer data:09060330c0a801fd    
+does not support peer-to-peer wifi connection
 
 ```
 09 Apple Continuity code 0x09 = AirPlay
@@ -14,7 +15,8 @@ Apple manufacturer code is 0x004c   = 4c 00
 c0 a8 01 fd   = 192 168 1 253       the ipv4 address   uses default port 7000
 ```
 
-2.  Apple TV 4k  Manufacturer data 0908132dc0a801fd1b58      1608002c5eedb811afec   supports peer to peer AWDL (Apple Wireless  Direct Link)
+2.  Apple TV 4k  Manufacturer data 0908132dc0a801fd1b58      1608002c5eedb811afec   
+supports peer to peer AWDL (Apple Wireless  Direct Link)
 
 ```
 09 Apple continuity code 0x09 = AirPlay
