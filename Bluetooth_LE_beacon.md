@@ -40,7 +40,7 @@ second item : AWDL peer-to-peer ad-hoc wifi connection info
 
 The Apple TV  periodically changes the BLE "Advertising Address" which is a fake 6 byte MAC address, as a security feature in order to avoid "tracking"  .   The "seed" in the continuity type 0x09  AirPlay message is updated by 1 when this happens.
 
- The 7 byte ADWL link message also changes whenever this happens, so it is probably a hash of some fixed data with the Advertising address.
+ The 7 byte ADWL link message also changes whenever this happens, so it is probably a hash of some fixed data with the Advertising Address.
 
 * If we discover what data this is, and what the hash is, and we advertise using the fixed hardware MAC address of the bluetooth device, then the message could be fixed when uxplay starts, if an implementation of AWDL peer-to-peer wifi was attempted.
 
