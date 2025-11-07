@@ -34,7 +34,7 @@ second item
 16  Apple continuity code 0x16  (undocumented, for peer-to-peer AWDL ad-hoc wifi connection)
 08   length of following data
 00   0000 0000  flags   (none)
-2c 5e ed b8 11 af ec     7 bytes  (used to establish AWDL link, we dont yet know how this works.)
+2c 5e ed b8 11 af ec     7 bytes  (used by client to establish AWDL link, we dont yet know how this works.)
 
 ```
 
