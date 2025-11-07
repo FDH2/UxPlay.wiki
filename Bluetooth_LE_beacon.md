@@ -1,10 +1,39 @@
-For Windows, it seems that winrt may be the best approach?
-https://pypi.org/project/winrt-Windows.Devices.Bluetooth.Advertisement/#history
-
-https://github.com/pywinrt/pywinrt
+Uxplay new provides python3 scripts for setting up Bluetooh LEService discovery on Linux/*BSD and Windows.
 
 
-Bluetooth LE beacon setup
+First  we document the Apple Manufacturer specific data of Apple TV's  
+Apple manufacturer code is 0x004c   = 4c 00
+
+1.   Apple TV 3rd gen Manufacturer data:09060330c0a801fd    does not support peer-to-peer wifi connection
+
+09 Apple Continuity code 0x09 = AirPlay
+06  length of following data
+03 = 0000 0011   Apple Flags
+30  a seed
+c0 a8 01 fd   = 192 168 1 253       the ipv4 address   uses default port 7000
+
+AWDL
+2.  Apple TV 4k  Manufacturer data 0908132dc0a801fd1b58      1608002c5eedb811afec   supports peer to peer AWDL (Apple Wireless  Direct Link)
+
+09 Apple continuity code 0x09 = AirPlay
+08 length of following data
+13 Apple Flags  0001 0011   bit 4 of these flags indicates the port will be specified
+2d  a seed
+c0 a8 01 fd   192 168 1 253   the ipv4 address
+1b 58    0x1b58 = 7000 decimal = port
+
+16  Apple continuity code 0x16  (undocumented, for peer-to-peer AWDL ad-hoc wifi connection)
+08   length of following data
+00   0000 0000  flags   (none)
+2c 5e ed b8 11 af ec     7 bytes  (used to establish AWDL link, we dont yet know how this works.)
+
+
+
+
+
+=================================================================
+
+Manual Bluetooth LE beacon setup (Linux)
 
 To allow UxPlay to work with Bluetooth Low Energy (LE) Service Discovery, as an alternative to DNS-SD (Bonjour/Rendezvous) service discovery, start it with the option "-ble <path-to-writeable-file>", which at startup writes a data file containing the uxplay TCP port for receiving replies to the advertisement, plus the uxplay process ID and process name, and is deleted when uxplay terminates normally. This file is not used in the simple manual method for creating a beacon described below.
 
