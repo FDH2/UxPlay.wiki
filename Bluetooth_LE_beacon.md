@@ -43,7 +43,7 @@ The Apple TV  periodically changes the BLE "Advertising Address" which is a fake
  The 7 byte ADWL link message also changes whenever this happens, so it is probably a hash of some fixed data with the Advertising Address.
 
 * If we discover what data this is, and what the hash is, and we advertise using the fixed hardware MAC address of the bluetooth device, then the message could be fixed when uxplay starts, if an implementation of AWDL peer-to-peer wifi was attempted. This would have to be based
- on https://github.com/seemoo-lab/owl, _but this project is dormant, and probably unneeded now Apple supports the open WI FI Aware protocol since  iOS 26._
+ on https://github.com/seemoo-lab/owl, _but this project is dormant, and likely to stay so, as it is probably unneeded now that Apple supports the open WI FI Aware protocol since  iOS 26._
 
 
 =================================================================
