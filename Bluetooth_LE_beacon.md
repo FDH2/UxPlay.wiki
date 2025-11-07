@@ -1,4 +1,4 @@
-Uxplay new provides python3 scripts `uxplay-beacon.py` for setting up Bluetooth LE Service discovery on Linux/*BSD and Windows.
+Uxplay now provides python3 scripts `uxplay-beacon.py` for setting up Bluetooth LE Service discovery on Linux/*BSD and Windows.
 
 
 First  we document the Apple Manufacturer specific data of Apple TV's  BLE Advertisements.
