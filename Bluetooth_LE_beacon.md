@@ -1,7 +1,7 @@
 Uxplay new provides python3 scripts for setting up Bluetooh LEService discovery on Linux/*BSD and Windows.
 
 
-First  we document the Apple Manufacturer specific data of Apple TV's  
+First  we document the Apple Manufacturer specific data of Apple TV's  BLE Advertisements
 Apple manufacturer code is 0x004c   = 4c 00
 
 1.   Apple TV 3rd gen Manufacturer data:09060330c0a801fd    
