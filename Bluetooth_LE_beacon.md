@@ -16,7 +16,7 @@ does not support peer-to-peer wifi connection
 c0 a8 01 fd   = 192 168 1 253       the ipv4 address   uses default port 7000
 ```
 
-2.  Apple TV 4k  Manufacturer data 0908132dc0a801fd1b58      1608002c5eedb811afec   
+2.  Apple TV 4k  Manufacturer data 09081330c0a801fd1b58      1608002c5eedb811afec   
 supports peer to peer AWDL (Apple Wireless  Direct Link)
 
 first item
@@ -24,7 +24,7 @@ first item
 09 Apple continuity code 0x09 = AirPlay
 08 length of following data
 13 Apple Flags  0001 0011   bit 4 of these flags indicates the port will be specified
-2d  a seed
+30  a seed
 c0 a8 01 fd   192 168 1 253   the ipv4 address
 1b 58    0x1b58 = 7000 decimal = port
 ```
