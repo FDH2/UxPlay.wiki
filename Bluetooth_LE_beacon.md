@@ -6,15 +6,17 @@ Apple manufacturer code is 0x004c   = 4c 00
 
 1.   Apple TV 3rd gen Manufacturer data:09060330c0a801fd    does not support peer-to-peer wifi connection
 
+```
 09 Apple Continuity code 0x09 = AirPlay
 06  length of following data
 03 = 0000 0011   Apple Flags
 30  a seed
 c0 a8 01 fd   = 192 168 1 253       the ipv4 address   uses default port 7000
+```
 
-AWDL
 2.  Apple TV 4k  Manufacturer data 0908132dc0a801fd1b58      1608002c5eedb811afec   supports peer to peer AWDL (Apple Wireless  Direct Link)
 
+```
 09 Apple continuity code 0x09 = AirPlay
 08 length of following data
 13 Apple Flags  0001 0011   bit 4 of these flags indicates the port will be specified
@@ -27,7 +29,7 @@ c0 a8 01 fd   192 168 1 253   the ipv4 address
 00   0000 0000  flags   (none)
 2c 5e ed b8 11 af ec     7 bytes  (used to establish AWDL link, we dont yet know how this works.)
 
-
+```
 
 
 
