@@ -66,66 +66,73 @@ Instead, a simple Linux-only low-level manual method is given below, using the h
 
 First verify that a Bluetooth HCI interface is available:
 
+```
 $hcitool dev
 Devices:
         hci1    E8:EA:6A:7C:3F:CC
         hci0    08:BE:AC:40:A9:DC
 
+```
 This shows two devices with their MAC addresses. You can use "hciconfig -a" to see which versions of Bluetooth they implement: we require Bluetooth v4.0 or later; you may need to use a cheap USB Bluetooth dongle if your system does not have it, or will not let you use it for LE (Low Energy) transmissions.
 Choose which interface to use (we will use hci0), and reset it.
 
+```
 $ sudo hciconfig hci0 reset
-
+```
 Step 1. Configure the beacon by sending a configure command 0x0006 to the Bluetooth LE stack 0x08. hcitool echoes the HCI command and the 4-byte "HCI Event" response. The only important part of the response is that the last byte is "00" (= "success": other values are error codes):
 
-
+```
 $ sudo hcitool -i hci0 cmd 0x08 0x0006 0xa0 0x00 0xa0 0x00 0x03 0x00 0x00  0x00 0x00 0x00 0x00 0x00 0x00 0x07 0x00 
 
 < HCI Command: ogf 0x08, ocf 0x0006, plen 15
   A0 00 A0 00 03 00 00 00 00 00 00 00 00 07 00 
 > HCI Event: 0x0e plen 4
   02 06 20 00 
-
+```
 The first "0xa0 0x00" sets AdvMin = 0x00a0 = 100 msec. The second "0xa0 0x00" sets AdvMax = 0x00a0 = 100 msec. Then "0x03" sets the Advertising Type to ADV_NONCONN_IND. The other non-zero entry (0x07 = 0000 0111) is the flag for using all three advertising channels.
 
 An Apple TV (Gen 3) seems to use AdvMin = AdvMax = 180 msec = 0x0120 ("0x20 0x01").
 
 Step 2. Set the advertising message with HCI LE command 0x0008. For this command, hcitool requires a 32 octet message after sudo hcitool -i hci0 cmd 0x08 0x0008: The first octet is the length 0E = 0x0e = 14 of the "significant part" of the following 31 octets, followed by the 14 octets of the advertisement, then padded with 17 zeroes to a total length of 32 octets. The example below sends an IPv4 address 192.168.1.253 as "0xc0 0xa8 0x01 0xfd" and the TCP port as 0x1b 0x58 (port 7000 = 0x1b58):
 
+```
 $ sudo hcitool -i hci0 cmd 0x08 0x0008 0x0e 0x0d 0xff 0x4c 0x00 0x09 0x08 0x13 0x30  0xc0 0xa8 0x01 0xfd  0x1b 0x58 0x00 0x00  0x00 0x00 0x00 0x00  0x00 0x00 0x00 0x00  0x00 0x00 0x00 0x00  0x00 0x00 0x00
 < HCI Command: ogf 0x08, ocf 0x0008, plen 32
   0E 0D FF 4C 00 09 08 13 30 C0 A8 01 FD 1B 58 00 00 00 00 00 
   00 00 00 00 00 00 00 00 00 00 00 00 
 > HCI Event: 0x0e plen 4
   01 08 20 00 
-
+```
 Step 3. Start the beacon with a 1-byte message "0x01" = "on", sent with HCI LE command 0x000a = 10:
 
+```
 $ sudo hcitool -i hci0 cmd 0x08 0x000a 0x01
 < HCI Command: ogf 0x08, ocf 0x000a, plen 1
   01 
 > HCI Event: 0x0e plen 4
   02 0A 20 00 
-
+```
 The full length of the broadcasted beacon message is 46 bytes. To stop the beacon, use this command to send the 1-byte message "0x00" = "off".
 
     For testing Bluetooth beacon Service Discovery on Linux, you will need to suppress the avahi-daemon which provides DNS-SD Service Discovery on UxPlay's Host system (replace mask and stop below by unmask and start to restore DNS-SD service):
 
+```
 $ sudo systemctl mask avahi-daemon.socket
 $ sudo systemctl stop avahi-daemon
-
+```
 
 
 This method above creates a beacon that identifies itself with a "public Advertising Address" (the MAC hardware address of the Bluetooth device). An Apple TV uses a private random address. If you wish to do that, change the sixth octet (the one following 0x03) in Step 1 from "TxAdd" = 0x00 to TxAdd = 0x01, and add an intermediate "step 1.5":
 
 Step 1.5 Choose 6 random bytes r1, r2, r3, r4, r5, r6, such as "0x52 0xaa, 0xaa, 0x3a, 0xb4, 0x2f", and use HCI LE command 0x0005 to set the random address:
 
+```
 $sudo hcitool -i hci0 cmd 0x08 0x0005 0x52 0xaa 0xaa 0x3a 0xb4 0x2f 
 < HCI Command: ogf 0x08, ocf 0x0005, plen 6
   52 AA AA 3A B4 2F 
 > HCI Event: 0x0e plen 4
   02 05 20 00 
-
+```
 On a Bluetooth packet sniffer with wireshark, this address displays as: Advertising Address: 2f:b4:3a:aa:aa:52. In principle, random byte r6 should be masked with 0x03 (r6 = r6 | 0x03) to mark the address as a "static random private address", but Apple TV does not do this. In fact it updates to a new random Advertising Address every 20 mins or so, increasing the seed in the Apple Data by 1 each time. Apple TV's also add a length 2 type 0x01 ("Flags") Advertising PDU "0x02 0x01 0x1a" in front of the main type 0xff "Manufacturer-Specific Data" Advertising PDU in Step 2. This is "optional" for ADV_NONCONN_IND advertisement type, and testing shows that it can be dropped without affecting Service Discovery, which is fortunate because the high-level Linux and Windows interfaces mentioned earlier do not permit users to send a "Flags"-type PDU.
 
-    * Our current understanding is that Bluetooth LE AirPlay Service Discovery only supports broadcast of IPv4 addresses.
+* Our current understanding is that Bluetooth LE AirPlay Service Discovery only supports broadcast of IPv4 addresses.
