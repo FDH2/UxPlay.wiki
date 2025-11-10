@@ -6,7 +6,7 @@ First  we document the Apple Manufacturer specific data of Apple TV's  BLE Adver
 Apple manufacturer code is 0x004c   = 4c 00
 
 1.   Apple TV 3rd gen Manufacturer data:09060330c0a801fd    
-does not support peer-to-peer wifi connection
+does not support peer-to-peer wifi connection, uses fixed port 7000.
 
 ```
 09 Apple Continuity code 0x09 = AirPlay
