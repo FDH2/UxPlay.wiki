@@ -10,8 +10,8 @@ does not support peer-to-peer wifi connection, uses fixed port 7000.
 
 ```
 09 Apple Continuity code 0x09 = AirPlay
-06  length of following data (6 bytes)
-03 = 00000011   Apple Flags
+06 length of following data (6 bytes)
+03 Apple Flags 00000011
 30 a seed
 c0 a8 01 fd   = 192 168 1 253       the ipv4 address   uses default port 7000
 ```
@@ -33,7 +33,7 @@ second item : AWDL peer-to-peer ad-hoc wifi connection info
 ```
 16 Apple continuity code 0x16  (undocumented, for peer-to-peer AWDL ad-hoc wifi connection)
 08 length of following data (8 bytes)
-00 00000000  flags   (none set)
+00 Apple Flags 00000000  flags   (none set)
 2c 5e ed b8 11 af ec     7 bytes  (used by client to establish AWDL link, we don't know how this works.)
 
 ```
