@@ -52,6 +52,7 @@ This page collects information on parts of AirPlay2 protocol.   It could be usef
 
   https://openairplay.github.io/airplay-spec/
 
+  https://github.com/watson/airplay-protocol
 
   https://git.zx2c4.com/Airtunes2/about/
 
