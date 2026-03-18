@@ -4,6 +4,9 @@ Here are useful links to [Airplay2 protocol information](https://github.com/FDH2
 --------------------------------------------------------------------------------------
 [Here is information](https://github.com/FDH2/UxPlay/wiki/Bluetooth_LE_beacon) about the Bluetooth LE beacon for Service-Discovery (an alternative to DNS_SD)
 
+---------------------------------------------------------------------------------------------------
+[here is a patch](https://github.com/FDH2/UxPlay/wiki/hccontrol-patch-for-FreeBSD-15.0) to allow /usr/sbin/hccontrol on FreeBSD (15.0 or earlier) to support UxPlay's Bluetooth LE beacon for Service Discovery
+
 ------------------------------------------------------------------------------------------------
 
 Here are [success reports](https://github.com/FDH2/UxPlay/wiki/UxPlay-on-Raspberry-Pi:-success-reports:)  of use of UxPlay on Raspberry Pi
