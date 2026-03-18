@@ -1,4 +1,6 @@
-Here is a patch so hccontrol can be used for generic legacy (31 byte) Bluetooth LE advertising on FreeBSD 15.0 (and older).
+Here is a patch so hccontrol can be used for generic legacy (31 byte) Bluetooth LE advertising on FreeBSD 15.0 (and older).*
+
+* It is needed for uxplay-beacon.py to work on FreeBSD with its HCI module uxplay_beacon_module_HCI.py
 
 Apply the patch with `sudo patch -p 1 < *.patch` when you are in the FreeBsd src directory
 `/usr/src/usr.sbin/bluetooth/hccontrol/`.  Only the file hcconfig/le.c is patched.
