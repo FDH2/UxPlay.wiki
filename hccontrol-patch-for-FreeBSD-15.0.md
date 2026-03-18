@@ -7,3 +7,5 @@ Apply the patch with `sudo patch -p 1 < *.patch` when you are in the FreeBsd src
 
 
 [hccontrol_FreeBSD_15_0_patch.txt](https://github.com/user-attachments/files/26074904/hccontrol_FreeBSD_15_0_patch.txt)
+
+* This patch will be submitted, and hopefully accepted, for inclusion in the FreeBSD source tree.
