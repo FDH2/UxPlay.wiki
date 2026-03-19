@@ -5,12 +5,11 @@ Here is a patch so hccontrol can be used for generic legacy (31 byte) Bluetooth 
 Apply the patch with `sudo patch -p 1 < hccontrol_FreeBSD_15_0_patch.txt when you are in the FreeBSD src directory
 `/usr/src/usr.sbin/bluetooth/hccontrol/`.  Only the file hcconfig/le.c is patched.
 
+[hccontrol_FreeBSD_15_0_patch.txt](https://github.com/user-attachments/files/26121962/hccontrol_FreeBSD_15_0_patch.txt)
 
-[hccontrol_FreeBSD_15_0_patch.txt](https://github.com/user-attachments/files/26074904/hccontrol_FreeBSD_15_0_patch.txt)
-
-
-   or `wget https://github.com/user-attachments/files/26074904/hccontrol_FreeBSD_15_0_patch.txt`
+   or `wget `https://github.com/user-attachments/files/26121962/hccontrol_FreeBSD_15_0_patch.txt
 
 * This [patch](https://github.com/freebsd/freebsd-src/pull/2082) has been submitted in github for inclusion in the FreeBSD source tree (and hopefully will eventually be accepted)
+
 
      
