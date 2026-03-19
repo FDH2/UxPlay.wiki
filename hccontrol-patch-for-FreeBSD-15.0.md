@@ -11,4 +11,6 @@ Apply the patch with `sudo patch -p 1 < hccontrol_FreeBSD_15_0_patch.txt when yo
 
    or `wget https://github.com/user-attachments/files/26074904/hccontrol_FreeBSD_15_0_patch.txt`
 
-* This patch will be submitted, and hopefully accepted, for inclusion in the FreeBSD source tree.
+* This patch has been submitted in github for inclusion in the FreeBSD source tree (and hopefully will eventually be accepted)
+
+       https://github.com/freebsd/freebsd-src/pull/2082
