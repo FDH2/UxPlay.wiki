@@ -9,7 +9,7 @@ Apply the patch with `sudo patch -p 1 < hccontrol_FreeBSD_15_0_patch.txt when yo
 
    or `wget https://github.com/user-attachments/files/26121962/hccontrol_FreeBSD_15_0_patch.txt`
 
-* This [patch](https://github.com/freebsd/freebsd-src/pull/2082) has been accepted (2026-04-11)  into the FreeBSD source tree (you may need to apply it if it is not incleded in the FreeBSD Release you are using)
+* This [patch](https://github.com/freebsd/freebsd-src/pull/2082) has been accepted (2026-04-11)  into the FreeBSD source tree (you may need to apply it if it is not included in the FreeBSD Release you are using)
 
 
      
